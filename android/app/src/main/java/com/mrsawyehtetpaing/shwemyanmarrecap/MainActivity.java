@@ -16,6 +16,8 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
@@ -54,6 +56,16 @@ public class MainActivity extends Activity {
 
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
         webView.setWebViewClient(new WebViewClient() {
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri u = request.getUrl();
+                if ("shwe.local".equals(u.getHost())) {
+                    try {
+                        return new WebResourceResponse("text/html", "UTF-8",
+                                getAssets().open("index.html"));
+                    } catch (Exception e) { return null; }
+                }
+                return null;
+            }
             @Override public void onPageFinished(WebView view, String url) {
                 injectDownloadHook(view);
             }
@@ -82,7 +94,7 @@ public class MainActivity extends Activity {
         });
 
         if (savedInstanceState != null) webView.restoreState(savedInstanceState);
-        else webView.loadUrl("file:///android_asset/index.html");
+        else webView.loadUrl("https://shwe.local/index.html");
     }
 
     private void injectDownloadHook(WebView view) {
