@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>ရွှေမြန်မာ Recap Studio v1.4.0</title>
+<title>ရွှေမြန်မာ Recap Studio v1.5.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -247,6 +247,16 @@ canvas.render.on{display:block}
 .output{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
 .output video{width:100%;max-height:46vh;background:#000;border-radius:12px}
 .kv{font-size:13.5px;color:var(--muted);margin:8px 0}
+.dialogue-panel{border:1px solid var(--gold);background:var(--gold-soft);border-radius:16px;padding:14px 16px;margin:10px 0 16px}
+.dialogue-panel h3{margin:0 0 6px;font-size:16px}
+.dialogue-panel p{margin:6px 0;color:var(--muted);font-size:14px}
+.character-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px;margin:10px 0 16px}
+.character-card{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px}
+.character-card .who{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.character-avatar{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:var(--gold);color:var(--gold-ink);font-weight:800}
+.character-card .field{margin-bottom:9px}
+.scene .speaker-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+@media(max-width:560px){.scene .speaker-row{grid-template-columns:1fr}.character-list{grid-template-columns:1fr}}
 .kv b{color:var(--ink)}
 footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0;line-height:1.85}
 .hidden{display:none!important}
@@ -391,7 +401,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <div class="appbar-in">
     <div class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-film"/></svg></div>
     <div class="brand-text"><b>ရွှေမြန်မာ Recap Studio</b><span>မြန်မာ Movie Recap ဖန်တီးရန်</span></div>
-    <span class="version-badge">v1.4.0</span>
+    <span class="version-badge">v1.5.0</span>
     <button class="icon-btn" type="button" data-install-open aria-label="ဖုန်းထဲ Install လုပ်ရန်" title="ဖုန်းထဲ Install လုပ်ရန်"><svg class="ic"><use href="#i-install"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="အလင်း/အမှောင် ပြောင်းရန်"><svg class="ic"><use href="#i-theme"/></svg></button>
     <button class="icon-btn" type="button" data-goto="p-settings" aria-label="ဆက်တင်"><svg class="ic"><use href="#i-gear"/></svg></button>
@@ -399,8 +409,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
 </header>
 <div class="wrap">
   <div class="intro">
-    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.4.0</span></h1>
-    <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ် — Key မသုံးရင် ဖိုင်က စက်ထဲကပဲ မထွက်ပါဘူး။</p>
+    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.5.0</span></h1>
+    <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်၊ ဇာတ်ကောင်စကားပြောဆိုရင် မူရင်းအသံအပိုင်းတွေ) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ် — Key မသုံးရင် ဖိုင်က စက်ထဲကပဲ မထွက်ပါဘူး။</p>
     <div class="flow">
       <span><b>၁</b> ကားတင်</span><span><b>၂</b> ဆန်းစစ်</span><span><b>၃</b> Script</span>
       <span><b>၄</b> အသံ</span><span><b>၅</b> Render</span>
@@ -409,8 +419,11 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <button class="btn primary" type="button" data-install-open><svg class="ic"><use href="#i-install"/></svg>ဖုန်းထဲ Install လုပ်ရန် — နည်းလမ်းကြည့်မယ်</button>
     </div>
     <details class="whatsnew">
-      <summary>v1.4.0 မှာ အသစ်ပါတာများ</summary>
+      <summary>v1.5.0 မှာ အသစ်ပါတာများ</summary>
       <ul>
+        <li><b>Character စနစ်အပြည့်အစုံ (v1.5.0)</b> — “ဇာတ်ကောင်စကားပြော ဘာသာပြန်” က အခုဆို ဇာတ်လမ်းပြော Prompt နဲ့ မရောတော့ဘဲ သီးခြား Dialogue Pipeline ဖြစ်သွားပါပြီ။ မူရင်းအသံကို Gemini က နားထောင်ပြီး (ဖိုင်ကြီးရင် အသံကို Browser ထဲမှာပဲ ခွဲထုတ်ပြီး အပိုင်းလိုက် ပို့ပါမယ်) ပြောသူတစ်ယောက်ချင်း၊ စချိန်/ဆုံးချိန်၊ မူရင်းစကား၊ မြန်မာဘာသာပြန်နဲ့ ခံစားချက်ကို သီးခြား ထုတ်ပေးပါမယ်။ Hook နဲ့ ဇာတ်ကြေညာဟန် (“တွေ့ရပါတယ်” စသည်) မပါရအောင် စစ်ပြီး ပါနေရင် AI ကို တစ်ကြိမ် အလိုအလျောက် ပြန်ရေးခိုင်းပါမယ်။</li>
+        <li><b>Transcript / စာတန်းဖိုင်</b> — SRT / VTT / TXT ဖိုင် တင်နိုင်ပြီး စာသား ကပ်ထည့်လို့လည်း ရပါတယ်။ အသံ မရနိုင်ရင် (Claude တစ်ခုတည်း၊ Key မရှိ၊ ဖိုင်အရမ်းကြီး) ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးဘဲ ရှင်းရှင်းလင်းလင်း ရပ်ပြီး Transcript တောင်းပါမယ်။</li>
+        <li><b>ဇာတ်ကောင်အလိုက် အသံ</b> — ဇာတ်ကောင်စာရင်းမှာ နာမည်ပြောင်းနိုင်ပြီး တစ်ယောက်ချင်းစီကို အသံ Preset သီးခြား ပေးနိုင်ပါတယ်။ TTS က ပြောသူရဲ့ အသံနဲ့ ခံစားချက်အတိုင်း ထုတ်ပေးပြီး စာတန်းထိုး/SRT မှာ ပြောသူနာမည် ပြမပြ ရွေးနိုင်ပါတယ်။</li>
         <li><b>Script စတိုင် ၈ မျိုး ရွေးနိုင်ပြီ (အဆင့် ၃)</b> — ဇာတ်လမ်းပြော (ပုံမှန်)၊ ဟာသ၊ ကြောက်စရာ/စိတ်လှုပ်ရှား၊ ဒရာမာ၊ အက်ရှင်၊ ဇာတ်ကောင်စကားပြော ဘာသာပြန်၊ ကလေးပုံပြင်နဲ့ ကိုယ်တိုင်ညွှန်ကြားချက် (ကိုယ်ရေးချင်တဲ့ပုံစံ ကိုယ်တိုင်ရိုက်ထည့်)။ ရွေးထားတဲ့စတိုင်ကို ဒီဖုန်း Browser ထဲမှာ မှတ်ထားပြီး Project JSON ထဲလည်း ပါသွားပါမယ်။ AI နဲ့ရေးတာရော Prompt ကူးယူတဲ့နည်းရော စတိုင်အတိုင်း ရေးပေးပါမယ်။</li>
         <li><b>Script Model အသစ်တွေ</b> — ပုံမှန် Model ကို <b>gemini-3.5-flash-lite</b> ပြောင်းထားပြီး <b>gemini-3.1-flash-lite</b>၊ <b>gemini-helium</b> နဲ့ ကိုယ်တိုင်ရိုက်ထည့်တဲ့ Custom Model ရွေးနိုင်ပါပြီ (အဆင့် ၃ · API Key များ ထဲမှာ)။ အရင် <b>gemini-flash-latest</b> / <b>gemini-2.5-flash</b> သိမ်းထားမိရင် အလိုအလျောက် gemini-3.5-flash-lite ကို ပြောင်းပေးပါမယ် — API Key တွေ မပျက်ပါ။</li>
         <li><b>503 ဖြစ်ရင် အလိုအလျောက် ပြန်ကြိုးစား + Model ပြောင်း</b> — Gemini ဆာဗာ လူများလို့ HTTP 503 (သို့) 404/429/500/502/504/Network ပြဿနာ ဖြစ်ရင် 3s → 8s စောင့်ပြီး ပြန်ပို့၊ မရသေးရင် 20s စောင့်ပြီး နောက် Model ကို အစဉ်လိုက် ပြောင်းသုံးပါမယ်။ ဘယ် Model / Key / အကြိမ်မြောက် သုံးနေတယ်၊ ဘယ်နှစ်စက္ကန့် စောင့်နေတယ်ဆိုတာ မြန်မာလို ပြပေးပြီး <b>ရပ်မယ်</b> ခလုတ်နဲ့ အချိန်မရွေး ရပ်နိုင်ပါတယ်။ တစ်ကြိမ်ပို့တာ 120 စက္ကန့်ထက် ကြာရင် Timeout အဖြစ် သတ်မှတ်ပြီး နောက်တစ်နည်း ဆက်ကြိုးစားပါမယ်။</li>
@@ -525,7 +538,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <!-- ============ 3 SCRIPT ============ -->
   <section class="panel" id="p-script">
     <h2>၃ · မြန်မာ Script ဖန်တီးပါ</h2>
-    <p class="sub">အရင်ဆုံး Script စတိုင် ရွေးပါ။ Key ရှိရင် AI က Frame ပုံတွေကြည့်ပြီး ရွေးထားတဲ့စတိုင်နဲ့ မြန်မာစကားပြော Script ရေးပေးပါမယ်။ Key မရှိရင် Prompt ကို ကူးယူပြီး claude.ai / Gemini မှာ မေးကာ အဖြေကို ပြန်ကပ်ထည့်လို့ ရပါတယ် (Prompt ထဲမှာ စတိုင်ပါသွားပါမယ်)။</p>
+    <p class="sub">အရင်ဆုံး Script စတိုင် ရွေးပါ။ ပုံမှန်စတိုင်တွေက Frame ပုံတွေကြည့်ပြီး ဇာတ်ကြေညာ Script ရေးပေးပါမယ်။ <b>ဇာတ်ကောင်စကားပြော</b> ကတော့ သီးခြားစနစ်ပါ — မူရင်းအသံကို နားထောင်ပြီး (သို့) Transcript/SRT ကို ဖတ်ပြီး ပြောသူအလိုက် ဘာသာပြန်ပေးပါမယ်၊ ဇာတ်လမ်းပြောဟန် မရေးပါ။</p>
 
     <div class="field" style="margin-bottom:4px"><label id="scriptStyleLabel">Script စတိုင် ရွေးပါ</label>
       <div class="radio-cards style-cards" role="radiogroup" aria-labelledby="scriptStyleLabel">
@@ -534,13 +547,27 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
         <label><input type="radio" name="scriptStyle" value="horror"><span class="card"><b>ကြောက်စရာ / စိတ်လှုပ်ရှား</b><span>တင်းမာ၊ လျှို့ဝှက်ပြီး ရင်ခုန်အောင် ပြောမယ်</span></span></label>
         <label><input type="radio" name="scriptStyle" value="drama"><span class="card"><b>ဒရာမာ</b><span>ခံစားချက်နဲ့ ဆက်ဆံရေးကို လေးလေးနက်နက် ပြောမယ်</span></span></label>
         <label><input type="radio" name="scriptStyle" value="action"><span class="card"><b>အက်ရှင်</b><span>မြန်မြန်၊ အားပါပါ၊ စိတ်လှုပ်ရှားစရာ ပြောမယ်</span></span></label>
-        <label><input type="radio" name="scriptStyle" value="dialogue"><span class="card"><b>ဇာတ်ကောင်စကားပြော ဘာသာပြန်</b><span>ဇာတ်ကောင်တွေ ပြောတဲ့စကားကို မြန်မာလို ပြန်ပြောမယ်</span></span></label>
+        <label><input type="radio" name="scriptStyle" value="dialogue"><span class="card"><b>ဇာတ်ကောင်စကားပြော ဘာသာပြန်</b><span>မူရင်းအသံ နားထောင်ပြီး ပြောသူအလိုက် မြန်မာလို ဘာသာပြန်မယ် (ဇာတ်ကြေညာ မဟုတ်)</span></span></label>
         <label><input type="radio" name="scriptStyle" value="kids"><span class="card"><b>ကလေးပုံပြင်</b><span>စကားလုံးလွယ်လွယ်၊ နူးနူးညံ့ညံ့ ပုံပြင်လို ပြောမယ်</span></span></label>
         <label><input type="radio" name="scriptStyle" value="custom"><span class="card"><b>ကိုယ်တိုင်ညွှန်ကြားချက်</b><span>ကိုယ်လိုချင်တဲ့ ရေးပုံစံကို ကိုယ်တိုင် ရိုက်ထည့်မယ်</span></span></label>
       </div>
       <div class="field" id="scriptStyleCustomWrap" hidden><label for="scriptStyleCustom">ကိုယ်တိုင် ညွှန်ကြားချက် (ဘယ်လိုပုံစံ ရေးစေချင်လဲ ရိုက်ထည့်ပါ)</label>
         <textarea id="scriptStyleCustom" rows="3" maxlength="1000" placeholder="ဥပမာ — သူငယ်ချင်းကို ပြောပြသလို ရင်းရင်းနှီးနှီး ပြောပါ၊ မေးခွန်းတွေ ထည့်မေးပါ၊ အဆုံးမှာ သင်ခန်းစာ တစ်ကြောင်း ထည့်ပါ"></textarea></div>
       <p class="style-status" id="scriptStyleStatus" role="status"></p>
+      <div class="note warn" id="styleChangeWarn" hidden></div>
+      <div class="dialogue-panel" id="dialoguePanel" hidden>
+        <h3>ဇာတ်ကောင်စကားပြော စနစ် — အသံ (သို့) Transcript လိုပါတယ်</h3>
+        <p>ဒီစတိုင်က ပုံကြည့်ပြီး ဇာတ်လမ်းပြောတာ <b>မဟုတ်ပါ</b>။ Gemini Key ရှိရင် မူရင်းအသံကို နားထောင်ပြီး ပြောသူခွဲ၊ မူရင်းစကားနဲ့ မြန်မာဘာသာပြန်ကို ထုတ်ပေးပါမယ်။ ဖိုင်ကြီးရင် အသံကိုပဲ Browser ထဲမှာ 16kHz အပိုင်းတွေ ခွဲထုတ်ပြီး အပိုင်းလိုက် ပို့ပါမယ် (ပုံတွေ မပို့ပါ)။</p>
+        <p>Claude က အသံ နားမထောင်နိုင်လို့ <b>Transcript / SRT / VTT</b> ရှိမှပဲ ဇာတ်ကောင်စကား ဘာသာပြန်ပေးပါမယ်။ အသံရော စာသားရော မရရင် ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးဘဲ ရပ်ပြီး အကြောင်းပြချက် ပြပါမယ်။</p>
+        <div class="grid2">
+          <div class="field"><label for="subtitleFile">Transcript / စာတန်းဖိုင် တင်ရန် (SRT · VTT · TXT)</label>
+            <input type="file" id="subtitleFile" accept=".srt,.vtt,.txt,text/plain"></div>
+          <div class="field"><label>စာတန်းထိုးမှာ ပြောသူနာမည်</label>
+            <label class="check"><input type="checkbox" class="subtitle-speaker" checked>
+            <span><b>ပြောသူနာမည် ပြမယ်</b> — Render စာတန်းနဲ့ SRT မှာ “နာမည်: စကား” လို့ ပေါ်ပါမယ်</span></label></div>
+        </div>
+        <div class="kv" id="subtitleStatus" role="status"></div>
+      </div>
     </div>
 
     <details class="keys">
@@ -578,8 +605,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <div class="log" id="log-keys"></div>
     </details>
 
-    <div class="field"><label for="transcript">မူရင်း စကားပြော စာသား (Transcript) — ရှိရင် ကပ်ထည့်ပါ (မရှိလည်း ရပါတယ်)</label>
-      <textarea id="transcript" rows="3" placeholder="ဥပမာ — [00:01:20] …"></textarea></div>
+    <div class="field"><label for="transcript">မူရင်း စကားပြော စာသား (Transcript / SRT / VTT) — ဇာတ်ကောင်စကားပြောဆိုရင် ဒါရှိရင် အသံနားထောင်စရာ မလိုပါ</label>
+      <textarea id="transcript" rows="4" placeholder="ဥပမာ — [00:01:20] JOHN: Where are you going?  (SRT/VTT အတိုင်း ကပ်ထည့်လို့လည်း ရပါတယ်)"></textarea></div>
 
     <div class="btnrow">
       <button class="btn primary" id="genScriptBtn" type="button">AI နဲ့ Script ဖန်တီးမယ်</button>
@@ -595,7 +622,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <div class="log" id="log-script"></div>
 
     <div id="promptWrap" hidden>
-      <div class="field"><label for="promptText">Prompt (Frame Sheet ပုံနဲ့အတူ AI ကို ပို့ပါ)</label>
+      <div class="field"><label for="promptText">Prompt (ပုံမှန်စတိုင်: Frame Sheet နဲ့အတူ · ဇာတ်ကောင်စကား: မူရင်းဗီဒီယို/အသံ (သို့) Transcript နဲ့အတူ AI ကို ပို့ပါ)</label>
         <textarea id="promptText" rows="8" readonly></textarea></div>
       <div class="btnrow">
         <button class="btn small" id="copyPromptBtn" type="button">Prompt ကူးယူမယ်</button>
@@ -624,6 +651,11 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       </div>
     </details>
 
+    <div id="characterPanel" hidden>
+      <h3 style="margin:16px 0 4px">ဇာတ်ကောင်များ — နာမည်နဲ့ အသံ</h3>
+      <p class="sub" style="margin-bottom:6px">နာမည်ပြောင်းရင် အဲဒီဇာတ်ကောင် ပြောတဲ့ Scene အားလုံး လိုက်ပြောင်းပါမယ်။ အသံပြောင်းရင် ထုတ်ပြီးသား အသံတွေ ပြန်ထုတ်ရပါမယ်။</p>
+      <div class="character-list" data-character-list></div>
+    </div>
     <div id="sceneList"></div>
     <div class="note" id="noScenes">Scene မရှိသေးပါ။ အပေါ်က AI နဲ့ ဖန်တီးပါ၊ Prompt အဖြေ ကပ်ထည့်ပါ၊ ဒါမှမဟုတ် Scene ကိုယ်တိုင် ထည့်ပါ။ အဆင့် ၂ က ပုံတစ်ပုံကို နှိပ်ရင်လည်း Scene အဖြစ် ထည့်ပေးပါမယ်။</div>
     <div class="btnrow"><button class="btn primary" data-goto="p-voice" type="button">နောက်အဆင့် — အသံ →</button></div>
@@ -632,12 +664,17 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <!-- ============ 4 VOICE ============ -->
   <section class="panel" id="p-voice">
     <h2>၄ · မြန်မာ အသံထုတ်ပါ</h2>
-    <p class="sub">Gemini Key ရှိရင် Scene တစ်ခုချင်းစီအတွက် မြန်မာအသံ ထုတ်ပေးပါမယ်။ အသံမရရင် တိတ်တဆိတ် အစားမထိုးပါဘူး — အောက်က ရွေးချယ်မှုအတိုင်းပဲ လုပ်ပါမယ်။</p>
+    <p class="sub">Gemini Key ရှိရင် Scene တစ်ခုချင်းစီအတွက် မြန်မာအသံ ထုတ်ပေးပါမယ်။ ဇာတ်ကောင်စကားပြော Scene ဆိုရင် ပြောသူကို ပေးထားတဲ့အသံနဲ့ ခံစားချက်အတိုင်း ထုတ်ပါမယ်။ အသံမရရင် တိတ်တဆိတ် အစားမထိုးပါဘူး — အောက်က ရွေးချယ်မှုအတိုင်းပဲ လုပ်ပါမယ်။</p>
     <div class="grid2">
       <div class="field"><label for="voicePreset">အသံ ရွေးပါ</label>
         <select id="voicePreset"></select></div>
       <div class="field"><label>အသံ စမ်းနားထောင်ရန်</label>
         <button class="btn" id="voicePreviewBtn" type="button" style="width:100%">အသံစမ်း နားထောင်မယ်</button></div>
+    </div>
+    <div id="voiceCharacterPanel" hidden>
+      <h3 style="margin:14px 0 4px">ဇာတ်ကောင်အလိုက် အသံ</h3>
+      <p class="sub" style="margin-bottom:6px">ဇာတ်ကောင်တစ်ယောက်ချင်းစီကို အသံသီးခြား ပေးထားရင် TTS က အဲဒီအသံနဲ့ ခံစားချက်အတိုင်း ထုတ်ပေးပါမယ်။ အပေါ်က အသံက ဇာတ်ကောင် မသတ်မှတ်ထားတဲ့ Scene တွေအတွက်ပါ။</p>
+      <div class="character-list" data-character-list></div>
     </div>
     <div class="note" id="voiceNote">မြန်မာအသံအစစ်က ယောက်ျား/မ ၂ မျိုးပဲ ရှိပြီး Preset တွေက အနိမ့်အမြင့်/အမြန်နှေး ပြောင်းထားတာပါ — လူအသစ် မဟုတ်ပါဘူး။ Gemini TTS မှာ မြန်မာအသံ ရမရက သင့် Key/Model ပေါ် မူတည်ပါတယ်။</div>
     <div id="voicePreviewAudio"></div>
@@ -735,6 +772,10 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
         <input type="range" id="subSize" min="60" max="160" value="100"></div>
     </div>
 
+    <div style="margin-bottom:12px">
+      <label class="check"><input type="checkbox" class="subtitle-speaker" checked>
+        <span><b>စာတန်းထိုးမှာ ပြောသူနာမည် ပြမယ်</b> — ဇာတ်ကောင်စကားပြော Scene တွေမှာ “နာမည်: စကား” လို့ ပေါ်ပါမယ် (SRT ထုတ်ရင်လည်း ပါပါမယ်)</span></label>
+    </div>
     <div>
       <label class="check"><input type="checkbox" id="normalize" checked>
         <span><b>အသံအတိုးအကျယ် ညှိမယ်</b> — Compressor နဲ့ အသံမကွဲအောင် ထိန်းမယ်</span></label>
@@ -799,8 +840,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <p class="sub">အသွင်အပြင်၊ စာလုံးအရွယ်နဲ့ App အကြောင်း ဒီမှာ ပြောင်းနိုင်ပါတယ်။</p>
 
     <div class="version-hero">
-      <div><div class="v-num">v1.4.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
-      <p>Script စတိုင် ၈ မျိုး (ဇာတ်လမ်းပြော၊ ဟာသ၊ ကြောက်စရာ/စိတ်လှုပ်ရှား၊ ဒရာမာ၊ အက်ရှင်၊ ဇာတ်ကောင်စကားပြော ဘာသာပြန်၊ ကလေးပုံပြင်၊ ကိုယ်တိုင်ညွှန်ကြားချက်) ကို အဆင့် ၃ မှာ ရွေးနိုင်ပါပြီ။ Script Model ရွေးချယ်မှုနဲ့ 503 ဖြစ်ရင် Model အလိုအလျောက် ပြောင်းသုံးတာလည်း ဆက်ပါပါတယ်။</p>
+      <div><div class="v-num">v1.5.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
+      <p>Character စနစ်အပြည့်အစုံ ပါလာပါပြီ — ဇာတ်ကောင်စကားပြောက မူရင်းအသံ နားထောင်ပြီး (သို့) Transcript/SRT ဖတ်ပြီး ပြောသူအလိုက် ဘာသာပြန်ပေးပြီး ဇာတ်ကောင်တစ်ယောက်ချင်းစီကို အသံသီးခြား ပေးနိုင်ပါတယ်။ ကျန် Script စတိုင် ၇ မျိုး၊ Model Fallback နဲ့ Render အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
     </div>
 
     <div class="install-card" id="installCard">
@@ -861,6 +902,15 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <label class="check" style="flex:0 0 auto"><input type="checkbox" class="remember-keys" checked><span>မှတ်ထားမယ်</span></label>
       <button class="btn small danger clear-keys" type="button">Key အားလုံး ဖျက်မယ်</button>
     </div>
+    <h3 style="margin:22px 0 8px">v1.5.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <ul class="changelog">
+      <li><b>ဇာတ်ကောင်စကားပြော = သီးခြား Dialogue Pipeline</b> — အရင်က ဇာတ်လမ်းပြော Prompt ထဲ ညွှန်ကြားချက်တစ်ခုအဖြစ်ပဲ ပါလို့ ဇာတ်ကြေညာဟန် ထွက်နေတာကို ပြင်ပြီးပါပြီ။ အခုဆို Hook၊ Recap ကြာချိန် ရည်မှန်း၊ “မြင်တွေ့ရပါတယ်” ဆိုတဲ့ ဖော်ပြချက်တွေ လုံးဝ မပါဘဲ ပြောသူတစ်ယောက် တစ်ကြိမ်ပြောတိုင်း Scene တစ်ခုအဖြစ် speaker / start / end / originalText (မူရင်းစကား) / မြန်မာဘာသာပြန် / emotion ထုတ်ပေးပါမယ်။</li>
+      <li><b>အသံ နားထောင်မယ်</b> — ဗီဒီယိုအသေးဆိုရင် Gemini ဆီ တိုက်ရိုက်ပို့ပြီး ဖိုင်ကြီးရင် Browser ထဲမှာပဲ အသံကို 16kHz Mono WAV အပိုင်းတွေ ခွဲထုတ်ပြီး အပိုင်းလိုက် နားထောင်ခိုင်းကာ အချိန်တွေ ပြန်ပေါင်းပေးပါမယ်။ အသံထုတ်မရရင် (Codec/မှတ်ဉာဏ်) ဇာတ်လမ်းပြော အစားထိုး မရေးဘဲ Transcript/SRT တောင်းပြီး ရပ်ပါမယ်။</li>
+      <li><b>Transcript / SRT / VTT</b> — ဖိုင်တင်နိုင်ပြီး စာသား ကပ်ထည့်လို့လည်း ရပါတယ်။ အချိန်နဲ့ ပြောသူနာမည် ပါရင် အဲဒီအတိုင်း သုံးပါမယ်။ Claude နဲ့ Prompt ကူးယူနည်းက အသံ နားမထောင်နိုင်လို့ Transcript ရှိမှပဲ (Prompt ဆိုရင် မူရင်းဗီဒီယို/အသံဖိုင် ပူးတွဲပို့မှပဲ) ဇာတ်ကောင်စကား ရပါမယ် — Frame ပုံသက်သက်နဲ့ ဇာတ်ကြေညာ အစားထိုး မရေးပါ။</li>
+      <li><b>စစ်ဆေးမှု + အလိုအလျောက် ပြန်ရေး</b> — ပြောသူနာမည် ပျောက်နေတာ၊ မူရင်းစကား မပါတာ၊ ဇာတ်ကြေညာဟန် စာသားတွေ ပါနေတာကို စစ်ပြီး တွေ့ရင် AI ကို တစ်ကြိမ် ပြန်ရေးခိုင်းပါမယ်။ မရသေးရင် ဘာတွေ ကျန်နေလဲ မြန်မာလို ရှင်းပြပြီး Scene ထဲမှာ ကိုယ်တိုင် ပြင်နိုင်အောင် ထားပေးပါမယ်။</li>
+      <li><b>ဇာတ်ကောင်စာရင်း + အသံခွဲ</b> — ဇာတ်ကောင်နာမည် ပြောင်းနိုင်ပြီး တစ်ယောက်ချင်းစီကို အသံ Preset သီးခြား ပေးနိုင်ပါတယ် (ဒီဖုန်းမှာ မှတ်ထားပြီး Project JSON ထဲလည်း ပါပါမယ်)။ TTS က ပြောသူရဲ့အသံနဲ့ ခံစားချက်အတိုင်း ထုတ်ပေးပြီး နာမည်ကို အသံထွက် မဖတ်ပါ။ စာတန်းထိုး/SRT မှာ ပြောသူနာမည် ပြမပြ ရွေးနိုင်ပါတယ်။</li>
+      <li><b>စတိုင်ပြောင်းရင် သတိပေးမယ်</b> — Scene တွေ ရှိပြီးမှ စတိုင်ပြောင်းရင် ရှိပြီးသား Scene တွေ မပြောင်းသေးကြောင်း သတိပေးပြီး Script ပြန်ဖန်တီးမှ စတိုင်အသစ် သက်ရောက်ပါမယ်။ ကျန်စတိုင် ၇ မျိုး၊ API Key/Model Fallback၊ Blur Mask၊ Rights နဲ့ Render (Smooth 720p · 30 FPS) အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။ Project အဟောင်းတွေလည်း ပြန်ဖွင့်လို့ ရပါတယ်။</li>
+    </ul>
     <h3 style="margin:22px 0 8px">v1.4.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
     <ul class="changelog">
       <li><b>Script စတိုင် ၈ မျိုး (အဆင့် ၃)</b> — <b>ဇာတ်လမ်းပြော</b> (ပုံမှန်)၊ <b>ဟာသ</b>၊ <b>ကြောက်စရာ/စိတ်လှုပ်ရှား</b>၊ <b>ဒရာမာ</b>၊ <b>အက်ရှင်</b>၊ <b>ဇာတ်ကောင်စကားပြော ဘာသာပြန်</b>၊ <b>ကလေးပုံပြင်</b> နဲ့ <b>ကိုယ်တိုင်ညွှန်ကြားချက်</b> (ကိုယ်လိုချင်တဲ့ပုံစံ စာရိုက်ထည့်) ရွေးနိုင်ပါပြီ။ စတိုင်ပြောင်းရင် Script ရေးပုံ၊ Title/Description/Hashtag ပုံစံနဲ့ ခံစားချက်ရွေးပုံပဲ ပြောင်းပြီး Hook၊ အချိန်ကိုက် Scene ခွဲပုံ၊ မြန်မာစကားပြောနဲ့ JSON ပုံစံ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</li>
@@ -892,12 +942,12 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <li><b>Render ခလုတ် ကပ်နေမယ်</b> — Render အဆင့်မှာ အဓိက ခလုတ်က ဖုန်းမျက်နှာပြင် အောက်နားမှာ အမြဲမြင်နေရပါတယ်။</li>
       <li>အလုပ်လုပ်ပုံ အားလုံး (ဆန်းစစ် · Script · အသံ · Render) အရင်အတိုင်းပဲ ဖြစ်ပြီး <b>Smooth 720p / 30 FPS</b> မထစ်တဲ့ ပြင်ဆင်ချက်လည်း ဆက်ပါပါတယ်။</li>
     </ul>
-    <div class="note">ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေးကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။ ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။</div>
+    <div class="note">ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေး / ဇာတ်ကောင်စကားအတွက် အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။ ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။</div>
     <div class="btnrow"><button class="btn primary" type="button" data-goto="p-upload">ကားတင်ရန် ပြန်သွားမယ်</button></div>
   </section>
 
-  <footer>ရွှေမြန်မာ Recap Studio v1.4.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
-  ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေးကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
+  <footer>ရွှေမြန်မာ Recap Studio v1.5.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
+  ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေး / ဇာတ်ကောင်စကားအတွက် အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
 </div>
 
 <video id="workVideo" playsinline preload="auto" style="display:none"></video>
@@ -946,6 +996,7 @@ var S={
   file:null,url:null,duration:0,width:0,height:0,sample:false,
   candidates:[],scenes:[],activeKey:0,
   musicFile:null,musicBuf:null,logoImg:null,outputs:[],
+  characters:[],subtitleCues:[],subtitleSpeaker:true,lastScriptStyle:"story",
   cancel:{analyze:false,script:false,tts:false,render:false},
   abort:{script:null,tts:null},
   audioCtx:null,origSource:null,rendering:false,analyzing:false
@@ -1309,7 +1360,7 @@ var SCRIPT_STYLES={
   action:{label:"အက်ရှင်",
     prompt:"High-energy action recap: fast, punchy short sentences, strong action verbs and urgency, focusing on movement, fights, chases, danger and turning points. Keep it breathless but still clear about who does what. Prefer emotion excited, tense or angry."},
   dialogue:{label:"ဇာတ်ကောင်စကားပြော ဘာသာပြန်",
-    prompt:"Character-dialogue translation: instead of summarising, render what the characters say as natural spoken Burmese dialogue lines, in the same order and with the same intent, so the narration sounds like the characters speaking Burmese. Use the transcript first when provided; attribute lines simply (for example he/she said) only when needed, and use a name only if the frames/transcript give it. If no transcript is provided and the exact words cannot be known from the frames, do NOT fabricate verbatim quotes - convey the visible exchange in dialogue-like Burmese without claiming exact wording. Keep each segment speakable by one narrator voice. Prefer the emotion that matches each line."},
+    prompt:"Separate character-dialogue pipeline (buildDialoguePrompt): listen to the original audio or read the transcript/subtitles, split by speaker turn, and translate only what each character actually says. Never narrate or describe the scene."},
   kids:{label:"ကလေးပုံပြင်",
     prompt:"Children's storybook recap: very simple, gentle Burmese words a child can follow, short clear sentences, a kind friendly storyteller voice, and wonder and kindness at the centre. Soften anything scary or violent, skip graphic detail, and end with a simple lesson only if the story truly supports one. Prefer emotion happy, calm or excited."},
   custom:{label:"ကိုယ်တိုင်ညွှန်ကြားချက်",
@@ -1330,12 +1381,16 @@ function scriptStyleLabel(id){return (SCRIPT_STYLES[id||scriptStyleId()]||SCRIPT
 function syncScriptStyleUI(){
   var id=scriptStyleId(),wrap=$("#scriptStyleCustomWrap"),status=$("#scriptStyleStatus");
   if(wrap)wrap.hidden=id!=="custom";
+  var dp=$("#dialoguePanel");if(dp)dp.hidden=id!=="dialogue";
   if(status){
     status.innerHTML="အခု ရွေးထားတဲ့ စတိုင်: <b>"+esc(scriptStyleLabel(id))+"</b>"+
       (id==="custom"&&!scriptStyleCustomText()
         ?" — ညွှန်ကြားချက် မရိုက်ထည့်သေးရင် ဇာတ်လမ်းပြော ပုံမှန်နဲ့ ရေးပါမယ်။"
+        :id==="dialogue"
+        ?" — မူရင်းအသံ နားထောင်ပြီး (သို့) Transcript/SRT ဖတ်ပြီး ပြောသူအလိုက် ဘာသာပြန်ပေးပါမယ်။ ဇာတ်လမ်းပြောဟန် မရေးပါ။"
         :" — Script ရေးရင် ဒီစတိုင်နဲ့ ရေးပေးပါမယ်။");
   }
+  if(typeof renderCharacters==="function")renderCharacters();
   /* keep an already-open manual prompt in step with the chosen style */
   var promptWrap=$("#promptWrap"),promptText=$("#promptText");
   if(promptWrap&&promptText&&!promptWrap.hidden)promptText.value=buildPrompt();
@@ -1352,6 +1407,8 @@ function applyScriptStyleValue(selected,custom){
   $$('input[name="scriptStyle"]').forEach(function(r){r.checked=r.value===id});
   var el=$("#scriptStyleCustom");
   if(el&&typeof custom==="string")el.value=custom.slice(0,1000);
+  S.lastScriptStyle=id;
+  var warn=$("#styleChangeWarn");if(warn)warn.hidden=true;
   saveScriptStyle();
 }
 function restoreScriptStyle(){
@@ -1366,7 +1423,21 @@ function restoreScriptStyle(){
   syncScriptStyleUI();
 }
 $$('input[name="scriptStyle"]').forEach(function(r){
-  r.addEventListener("change",saveScriptStyle);
+  r.addEventListener("change",function(){
+    var prev=S.lastScriptStyle,next=scriptStyleId();
+    saveScriptStyle();
+    var warn=$("#styleChangeWarn");
+    if(warn){
+      if(S.scenes.length&&prev&&prev!==next){
+        warn.hidden=false;
+        warn.innerHTML="<b>သတိ —</b> စတိုင်ကို <b>"+esc(scriptStyleLabel(prev))+"</b> ကနေ <b>"+esc(scriptStyleLabel(next))+
+          "</b> ကို ပြောင်းလိုက်ပေမယ့် ရှိပြီးသား Scene <b>"+S.scenes.length+"</b> ခုက အရင်စတိုင်အတိုင်းပဲ ရှိနေပါသေးတယ်။ "+
+          "စတိုင်အသစ် သက်ရောက်ဖို့ Script ကို ပြန်ဖန်တီးပါ (ရှိပြီးသား Scene တွေ အစားထိုးသွားပါမယ်)၊ ဒါမှမဟုတ် Scene စာသားတွေကို ကိုယ်တိုင် ပြင်ပါ။";
+        logLine("#log-script","စတိုင်ပြောင်းလိုက်ပါတယ် ("+scriptStyleLabel(prev)+" → "+scriptStyleLabel(next)+") — ရှိပြီးသား Scene "+S.scenes.length+" ခု မပြောင်းသေးပါ၊ Script ပြန်ဖန်တီးမှ သက်ရောက်ပါမယ်။");
+      }else warn.hidden=true;
+    }
+    S.lastScriptStyle=next;
+  });
 });
 (function(){
   var timer=null,input=$("#scriptStyleCustom");
@@ -1535,7 +1606,7 @@ function loadVideo(file){
   }
   if(S.url)URL.revokeObjectURL(S.url);
   S.file=file;S.sample=false;S.url=URL.createObjectURL(file);
-  S.candidates=[];S.scenes=[];renderCandidates();renderScenes();renderVoiceScenes();
+  S.candidates=[];S.scenes=[];S.characters=[];renderCandidates();renderScenes();renderVoiceScenes();renderCharacters();
   $("#sampleNote").hidden=true;$("#clearBtn").classList.remove("hidden");
   preview.hidden=false;preview.src=S.url;workVideo.src=S.url;
   $("#previewWrap").hidden=false;drawMaskPreview();
@@ -1571,6 +1642,7 @@ $("#sampleBtn").addEventListener("click",function(){
   $("#titleInput").value="ရွှေငါးလေးရဲ့ လျှို့ဝှက်ချက်";
   $("#descInput").value="ရေတွင်းဟောင်းထဲက ရွှေငါးလေးနဲ့ ကောင်လေးတစ်ယောက်ရဲ့ အံ့ဩစရာ ပုံပြင်။";
   $("#tagsInput").value="#ပုံပြင် #မြန်မာ #MovieRecap";
+  S.characters=[];
   S.candidates=[];S.scenes=[
     mkScene(0,20,"ရေတွင်းဟောင်းထဲမှာ ရွှေငါးလေးတစ်ကောင် ရှိနေတယ်ဆိုတာ ဘယ်သူမှ မသိခဲ့ပါဘူး။","mysterious"),
     mkScene(20,40,"ကောင်လေးက ရေခပ်ရင်း အဲဒီငါးလေးကို တွေ့သွားပြီး အံ့ဩသွားပါတယ်။","excited"),
@@ -1589,6 +1661,7 @@ function sampleThumb(i){
 }
 function mkScene(start,end,text,emotion){
   return{id:uid(),start:start||0,end:end||0,text:text||"",emotion:emotion||"neutral",
+    speaker:"",speakerId:"",originalText:"",voiceType:"unknown",voicePreset:"",
     thumb:null,audioUrl:null,audioBuf:null,audioDur:0,status:""};
 }
 function sceneEstDur(sc){return Math.max(2.5,(sc.text||"").length/CPS)}
@@ -1710,7 +1783,7 @@ function renderCandidates(){
     var next=S.candidates[+b.dataset.cand+1];
     var sc=mkScene(c.t,next?next.t:Math.min(S.duration||c.t+10,c.t+10),"","neutral");
     sc.thumb=c.thumb;S.scenes.push(sc);S.scenes.sort(function(a,b2){return a.start-b2.start});
-    renderScenes();renderVoiceScenes();
+    renderCharacters();renderScenes();renderVoiceScenes();
     logLine("#log-analyze",fmt(c.t)+" ကို Scene အဖြစ် ထည့်ပြီးပါပြီ။ အဆင့် ၃ မှာ စာရေးပါ။");
     gotoPanel("p-script");
   })});
@@ -1745,6 +1818,7 @@ $("#sheetBtn2").addEventListener("click",downloadSheet);
 
 /* ================= prompt ================= */
 function buildPrompt(){
+  if(isDialogueMode())return buildDialoguePrompt();
   var target=+$("#targetSec").value||95;
   var starts=S.candidates.map(function(c){return Math.round(c.t)});
   if(!starts.length&&S.duration){for(var t=0;t<S.duration;t+=Math.max(5,Math.round(S.duration/16)))starts.push(t)}
@@ -1789,9 +1863,15 @@ function buildPrompt(){
 }
 $("#promptBtn").addEventListener("click",function(){
   $("#promptWrap").hidden=false;$("#promptText").value=buildPrompt();
+  if(isDialogueMode()&&!transcriptSource().has)
+    logLine("#log-script","ဇာတ်ကောင်စကားပြော Prompt ပါ — AI ကို ပို့ရင် Frame Sheet သက်သက် မဟုတ်ဘဲ မူရင်းဗီဒီယို/အသံဖိုင်ကိုပါ ပူးတွဲပို့ရပါမယ်။ ပုံသက်သက်ဆိုရင် အသံ မကြားရလို့ ဇာတ်ကောင်စကား ထုတ်မရပါ။");
   $("#promptWrap").scrollIntoView({behavior:"smooth"});
 });
-$("#copyPromptBtn").addEventListener("click",function(){copyText($("#promptText").value,"Prompt ကူးယူပြီးပါပြီ။ Frame Sheet ပုံနဲ့အတူ AI ကို ပို့ပါ။")});
+$("#copyPromptBtn").addEventListener("click",function(){
+  copyText($("#promptText").value,isDialogueMode()
+    ?"Prompt ကူးယူပြီးပါပြီ။ မူရင်းဗီဒီယို/အသံဖိုင် (သို့) Transcript နဲ့အတူ AI ကို ပို့ပါ — Frame ပုံသက်သက်နဲ့ မရပါ။"
+    :"Prompt ကူးယူပြီးပါပြီ။ Frame Sheet ပုံနဲ့အတူ AI ကို ပို့ပါ။");
+});
 function copyText(text,okMsg){
   function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
     ta.select();try{document.execCommand("copy");alertNote(okMsg)}catch(e){alertNote("ကူးယူမရပါ — စာကို ကိုယ်တိုင် ရွေးကူးပါ။")}ta.remove()}
@@ -1800,18 +1880,34 @@ function copyText(text,okMsg){
   else fallback();
 }
 $("#importReplyBtn").addEventListener("click",function(){
-  try{applyScript(parseScriptReply($("#pasteReply").value),"ကပ်ထည့်ထားတဲ့ အဖြေ");
-    logLine("#log-script","အဖြေကို Script အဖြစ် ထည့်ပြီးပါပြီ။ Scene တွေကို ပြန်စစ်ပါ။");}
-  catch(e){logLine("#log-script","အဖြေ ဖတ်မရပါ: "+e.message);alertNote("အဖြေ ဖတ်မရပါ — JSON အပြည့်အစုံ ကပ်ထည့်ထားလား စစ်ပါ။")}
+  try{
+    var data=parseScriptReply($("#pasteReply").value,isDialogueMode());
+    if(isDialogueMode()){
+      var issues=validateDialogueData(data);
+      if(issues.length){
+        logLine("#log-script","ဇာတ်ကောင်စကား စစ်ဆေးချက် — "+issues.join("။ ")+
+          "။ Scene တွေကို ထည့်ပေးထားပါတယ်၊ ပြောသူနာမည်နဲ့ စာသားတွေကို ကိုယ်တိုင် ပြင်နိုင်ပါတယ် (သို့) AI ကို ပြန်ရေးခိုင်းပြီး အဖြေအသစ် ကပ်ထည့်ပါ။");
+        alertNote("ဇာတ်ကောင်စကား မပြည့်စုံပါ — "+issues.join("။ "));
+      }else logLine("#log-script","ဇာတ်ကောင်စကား စစ်ဆေးချက် အောင်မြင်ပါတယ် — ပြောသူ၊ မူရင်းစကားနဲ့ ဘာသာပြန် အပြည့်အစုံ ပါပါတယ်။");
+    }
+    applyScript(data,"ကပ်ထည့်ထားတဲ့ အဖြေ");
+    logLine("#log-script","အဖြေကို Script အဖြစ် ထည့်ပြီးပါပြီ။ Scene တွေကို ပြန်စစ်ပါ။");
+  }
+  catch(e){logLine("#log-script","အဖြေ ဖတ်မရပါ: "+e.message);alertNote("အဖြေ ဖတ်မရပါ — "+e.message)}
 });
-function parseScriptReply(text){
+function parseScriptReply(text,allowEmptyDialogue){
   if(!text||!String(text).trim())throw new Error("စာသား အလွတ်ဖြစ်နေပါတယ်");
   var s=String(text).replace(/```json|```/g,"").trim();
   var a=s.indexOf("{"),b=s.lastIndexOf("}");
   if(a<0||b<=a)throw new Error("JSON မတွေ့ပါ");
   var data=JSON.parse(s.slice(a,b+1));
   var segs=data.segments||data.scenes||[];
-  if(!Array.isArray(segs)||!segs.length)throw new Error("segments မပါပါ");
+  if(!Array.isArray(segs))throw new Error("segments မပါပါ");
+  if(!segs.length){
+    if(allowEmptyDialogue)
+      throw new Error("ဒီအပိုင်းမှာ နားလည်နိုင်တဲ့ စကားပြော မတွေ့ပါ (တိတ်ဆိတ်တာ/တေးသံပဲ ဖြစ်နိုင်ပါတယ်) — ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးပါဘူး။ တခြားအပိုင်း စမ်းပါ (သို့) Transcript/SRT တင်ပါ။");
+    throw new Error("segments မပါပါ");
+  }
   return data;
 }
 function nearestThumb(t){
@@ -1820,27 +1916,637 @@ function nearestThumb(t){
   return best?best.thumb:null;
 }
 function applyScript(data,sourceLabel){
+  var dialogue=isDialogueMode()||(data.segments||[]).some(function(s){
+    return s&&(s.speaker||s.originalText);
+  });
+  if(dialogue){
+    S.characters=[];
+    (data.characters||[]).forEach(function(c){
+      ensureCharacter(c.name||c.speaker,c.voiceType,c.voicePreset);
+    });
+  }
   var segs=(data.segments||data.scenes||[]).slice()
-    .map(function(s){return{start:Math.max(0,+s.start||0),text:String(s.text||s.narration||"").trim(),
+    .map(function(s){return{start:Math.max(0,+s.start||0),
+      end:(s.end===undefined||s.end===null||s.end==="")?null:Math.max(0,+s.end||0),
+      text:String(s.text||s.narration||"").trim(),
+      speaker:normalizeSpeakerName(s.speaker||s.character||s.name||""),
+      originalText:String(s.originalText||s.original||"").trim(),
+      voiceType:["male","female","child","unknown"].indexOf(s.voiceType)>=0?s.voiceType:"unknown",
+      voicePreset:s.voicePreset||"",
       emotion:EMOTIONS.indexOf(s.emotion)>=0?s.emotion:"neutral"}})
     .filter(function(s){return s.text})
     .sort(function(a,b){return a.start-b.start});
   if(!segs.length)throw new Error("စာသားပါတဲ့ segment မရှိပါ");
   S.scenes=segs.map(function(s,i){
     var next=segs[i+1];
-    var est=Math.max(4,s.text.length/CPS*1.4);
-    var end=next?next.start:Math.min(S.duration||s.start+est,s.start+est);
+    var est=Math.max(2.5,s.text.length/CPS*1.15);
+    var end;
+    if(s.end&&s.end>s.start)end=s.end;
+    else if(dialogue)end=Math.min(next?next.start:s.start+est,s.start+est);
+    else end=next?next.start:Math.min(S.duration||s.start+est,s.start+est);
     if(end<=s.start)end=s.start+est;
-    var sc=mkScene(s.start,Math.round(end*10)/10,s.text,s.emotion);
+    var sc=mkScene(Math.round(s.start*10)/10,Math.round(end*10)/10,s.text,s.emotion);
+    sc.speaker=s.speaker;sc.originalText=s.originalText;
+    sc.voiceType=s.voiceType;sc.voicePreset=s.voicePreset;
+    if(dialogue&&s.speaker){
+      var c=ensureCharacter(s.speaker,s.voiceType,s.voicePreset);
+      if(c){sc.speaker=c.name;sc.speakerId=c.id;sc.voicePreset=c.voicePreset}
+    }
     sc.thumb=nearestThumb(s.start);return sc;
   });
+  if(dialogue)saveCharacterVoices();
   if(data.title)$("#titleInput").value=String(data.title);
   if(data.description)$("#descInput").value=String(data.description);
   var tags=data.hashtags||data.tags||[];
   if(Array.isArray(tags)&&tags.length)$("#tagsInput").value=tags.join(" ");
-  renderScenes();renderVoiceScenes();updateRenderPlan();markDone("p-script");
+  renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();markDone("p-script");
   logLine("#log-script",(sourceLabel||"Script")+" — Scene "+S.scenes.length+" ခု၊ ခန့်မှန်းကြာချိန် "+
-    fmt(S.scenes.reduce(function(a,s){return a+sceneDur(s)},0))+"။");
+    fmt(S.scenes.reduce(function(a,s){return a+sceneDur(s)},0))+
+    (dialogue&&S.characters.length?" · ဇာတ်ကောင် "+S.characters.length+" ယောက် ("+
+      S.characters.map(function(c){return c.name}).join(", ")+")":"")+"။");
+}
+
+
+/* ================= Character dialogue system (v1.5.0) =================
+   Dialogue is a SEPARATE pipeline from recap narration: it needs the
+   original audio (Gemini listens; large files are decoded in-browser and
+   sent as 16kHz mono WAV chunks) or a transcript/subtitle file. Frames
+   alone never become narration in this mode. Each speech turn is one
+   scene with speaker + originalText + Burmese translation + emotion, and
+   each character keeps its own TTS voice preset. */
+var CHARACTER_STORE="shweMyanmarRecapStudio.characterVoices.v1";
+var SUBTITLE_SPEAKER_STORE="shweMyanmarRecapStudio.subtitleSpeaker.v1";
+var DIALOGUE_INLINE_MAX=14*1048576;
+var DIALOGUE_CHUNK_SEC=240;
+var DIALOGUE_MAX_CHUNKS=12;
+function presetById(id){
+  for(var i=0;i<PRESETS.length;i++)if(PRESETS[i][0]===id)
+    return{id:PRESETS[i][0],label:PRESETS[i][1],gemini:PRESETS[i][2],rate:PRESETS[i][3]};
+  return{id:PRESETS[0][0],label:PRESETS[0][1],gemini:PRESETS[0][2],rate:PRESETS[0][3]};
+}
+function isDialogueMode(){return scriptStyleId()==="dialogue"}
+function normalizeSpeakerName(name){
+  return String(name||"").replace(/\s+/g," ").trim().slice(0,60);
+}
+function savedCharacterVoices(){
+  try{var d=JSON.parse(lsGet(CHARACTER_STORE)||"null");return d&&typeof d==="object"?d:{}}catch(e){return{}}
+}
+function saveCharacterVoices(){
+  var map=savedCharacterVoices();
+  S.characters.forEach(function(c){if(c.name&&c.voicePreset)map[c.name.toLowerCase()]=c.voicePreset});
+  lsSet(CHARACTER_STORE,JSON.stringify(map));
+}
+var VOICE_CYCLES={
+  male:["m_narrator","m_young","m_deep","m_story","m_fast"],
+  female:["f_narrator","f_bright","f_soft","f_deep","f_fast"],
+  child:["k_girl","k_boy","k_baby","k_teacher"],
+  unknown:["m_narrator","f_narrator","m_young","f_bright","m_deep","f_soft","m_story","f_deep"]
+};
+function defaultVoiceFor(voiceType){
+  var cycle=VOICE_CYCLES[voiceType]||VOICE_CYCLES.unknown;
+  var used={};
+  S.characters.forEach(function(c){used[c.voicePreset]=1});
+  for(var i=0;i<cycle.length;i++)if(!used[cycle[i]])return cycle[i];
+  return cycle[S.characters.length%cycle.length];
+}
+function ensureCharacter(name,voiceType,voicePreset){
+  name=normalizeSpeakerName(name);
+  if(!name)return null;
+  var found=null;
+  S.characters.forEach(function(c){if(c.name.toLowerCase()===name.toLowerCase())found=c});
+  if(found){
+    if(voiceType&&(!found.voiceType||found.voiceType==="unknown"))found.voiceType=voiceType;
+    if(voicePreset&&presetById(voicePreset).id===voicePreset)found.voicePreset=voicePreset;
+    return found;
+  }
+  var saved=savedCharacterVoices()[name.toLowerCase()];
+  var c={id:uid(),name:name,voiceType:voiceType||"unknown",
+    voicePreset:(voicePreset&&presetById(voicePreset).id===voicePreset)?voicePreset:
+      (saved&&presetById(saved).id===saved)?saved:defaultVoiceFor(voiceType)};
+  S.characters.push(c);
+  return c;
+}
+function ensureCharactersFromScenes(){
+  S.scenes.forEach(function(sc){
+    if(sc.speaker){
+      var c=ensureCharacter(sc.speaker,sc.voiceType,sc.voicePreset);
+      if(c){sc.speaker=c.name;sc.speakerId=c.id;sc.voicePreset=c.voicePreset}
+    }
+  });
+}
+function characterForScene(sc){
+  if(!sc)return null;
+  var found=null;
+  S.characters.forEach(function(c){
+    if((sc.speakerId&&c.id===sc.speakerId)||
+       (sc.speaker&&c.name.toLowerCase()===String(sc.speaker).toLowerCase()))found=c;
+  });
+  return found;
+}
+function voicePresetForScene(sc){
+  var c=characterForScene(sc);
+  if(c)return presetById(c.voicePreset);
+  if(sc&&sc.voicePreset)return presetById(sc.voicePreset);
+  return preset();
+}
+function invalidateSceneAudio(sc,reason){
+  if(sc.audioDur||sc.audioBuf||sc.audioUrl){
+    sc.audioDur=0;sc.audioBuf=null;
+    if(sc.audioUrl)URL.revokeObjectURL(sc.audioUrl);
+    sc.audioUrl=null;sc.status=reason||"အသံ ပြန်ထုတ်ရမယ်";
+  }
+}
+function renderCharacters(){
+  var panels=[$("#characterPanel"),$("#voiceCharacterPanel")];
+  panels.forEach(function(p){if(p)p.hidden=!S.characters.length});
+  $$("[data-character-list]").forEach(function(wrap){
+    if(!S.characters.length){wrap.innerHTML="";return}
+    wrap.innerHTML=S.characters.map(function(c){
+      var count=S.scenes.filter(function(sc){
+        return (sc.speakerId&&sc.speakerId===c.id)||
+          (sc.speaker&&sc.speaker.toLowerCase()===c.name.toLowerCase());
+      }).length;
+      return '<div class="character-card" data-char-card="'+c.id+'">'+
+        '<div class="who"><span class="character-avatar" aria-hidden="true">'+esc(c.name.slice(0,1)||"?")+'</span>'+
+        '<div><b>'+esc(c.name)+'</b><div class="kv" style="margin:0">ပြောတဲ့ Scene '+count+' ခု</div></div></div>'+
+        '<div class="field"><label>ဇာတ်ကောင် နာမည်</label>'+
+        '<input type="text" data-char-name="'+c.id+'" value="'+esc(c.name)+'" maxlength="60"></div>'+
+        '<div class="field" style="margin-bottom:0"><label>ဒီဇာတ်ကောင် အသံ</label>'+
+        '<select data-char-voice="'+c.id+'">'+
+          PRESETS.map(function(p){
+            return '<option value="'+p[0]+'"'+(p[0]===c.voicePreset?" selected":"")+">"+esc(p[1])+"</option>";
+          }).join("")+
+        "</select></div></div>";
+    }).join("");
+    $$("[data-char-name]",wrap).forEach(function(inp){
+      inp.addEventListener("change",function(){renameCharacter(inp.dataset.charName,inp.value)});
+    });
+    $$("[data-char-voice]",wrap).forEach(function(sel){
+      sel.addEventListener("change",function(){setCharacterVoice(sel.dataset.charVoice,sel.value)});
+    });
+  });
+}
+function renameCharacter(id,newName){
+  var c=null;
+  S.characters.forEach(function(x){if(x.id===id)c=x});
+  newName=normalizeSpeakerName(newName);
+  if(!c||!newName){renderCharacters();return}
+  var oldName=c.name;
+  var dup=null;
+  S.characters.forEach(function(x){
+    if(x.id!==id&&x.name.toLowerCase()===newName.toLowerCase())dup=x;
+  });
+  S.scenes.forEach(function(sc){
+    if((sc.speakerId&&sc.speakerId===id)||
+       (sc.speaker&&sc.speaker.toLowerCase()===oldName.toLowerCase())){
+      sc.speaker=newName;sc.speakerId=dup?dup.id:id;
+    }
+  });
+  if(dup){
+    S.characters=S.characters.filter(function(x){return x.id!==id});
+  }else c.name=newName;
+  saveCharacterVoices();
+  renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();
+  logLine("#log-script","ဇာတ်ကောင် နာမည်ကို “"+oldName+"” ကနေ “"+newName+"” လို့ ပြောင်းပြီးပါပြီ။");
+}
+function setCharacterVoice(id,voicePreset){
+  var c=null;
+  S.characters.forEach(function(x){if(x.id===id)c=x});
+  if(!c)return;
+  c.voicePreset=presetById(voicePreset).id;
+  S.scenes.forEach(function(sc){
+    if((sc.speakerId&&sc.speakerId===id)||
+       (sc.speaker&&sc.speaker.toLowerCase()===c.name.toLowerCase())){
+      sc.voicePreset=c.voicePreset;
+      invalidateSceneAudio(sc,"အသံပြောင်းလို့ ပြန်ထုတ်ရမယ်");
+    }
+  });
+  saveCharacterVoices();
+  renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();
+  logLine("#log-voice","“"+c.name+"” ရဲ့ အသံကို "+presetById(c.voicePreset).label+" လို့ သတ်မှတ်ပြီးပါပြီ။");
+}
+/* subtitle speaker toggle (dialogue panel + render settings stay in sync) */
+function setSubtitleSpeaker(on,save){
+  S.subtitleSpeaker=!!on;
+  $$(".subtitle-speaker").forEach(function(t){t.checked=S.subtitleSpeaker});
+  if(save!==false)lsSet(SUBTITLE_SPEAKER_STORE,S.subtitleSpeaker?"1":"0");
+}
+$$(".subtitle-speaker").forEach(function(t){
+  t.addEventListener("change",function(){setSubtitleSpeaker(t.checked)});
+});
+setSubtitleSpeaker(lsGet(SUBTITLE_SPEAKER_STORE)!=="0",false);
+
+/* ---------- transcript / SRT / VTT ---------- */
+function parseTimecode(tc){
+  var m=/(\d+):(\d{1,2}):(\d{1,2})[,.](\d{1,3})/.exec(tc)||
+        /(\d{1,2}):(\d{1,2})[,.](\d{1,3})/.exec(tc);
+  if(!m)return null;
+  if(m.length===5)return (+m[1])*3600+(+m[2])*60+(+m[3])+(+m[4])/1000;
+  return (+m[1])*60+(+m[2])+(+m[3])/1000;
+}
+function cleanCueText(text){
+  return String(text||"").replace(/<[^>]+>/g," ").replace(/\{[^}]*\}/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function parseSubtitleCues(text){
+  var raw=String(text||"").replace(/\r\n?/g,"\n");
+  if(raw.indexOf("-->")<0)return[];
+  var cues=[];
+  raw.split(/\n\s*\n/).forEach(function(block){
+    var lines=block.split("\n").map(function(l){return l.trim()}).filter(Boolean);
+    var ti=-1;
+    lines.forEach(function(l,i){if(l.indexOf("-->")>=0)ti=i});
+    if(ti<0)return;
+    var parts=lines[ti].split("-->");
+    var start=parseTimecode(parts[0]),end=parseTimecode(parts[1]||"");
+    if(start===null)return;
+    var body=lines.slice(ti+1).join(" ");
+    var speaker="";
+    var vm=/<v\s+([^>]+)>/i.exec(body);
+    if(vm)speaker=normalizeSpeakerName(vm[1]);
+    body=cleanCueText(body);
+    if(!speaker){
+      var sm=/^\[([^\]]{1,40})\]\s*(.+)$/.exec(body)||
+             /^([A-Za-z][A-Za-z0-9 .'-]{0,39}|[\u1000-\u109F][\u1000-\u109F ]{0,39}):\s*(.+)$/.exec(body);
+      if(sm&&sm[2]){speaker=normalizeSpeakerName(sm[1]);body=sm[2].trim()}
+    }
+    if(body)cues.push({start:start,end:end===null?start+3:end,speaker:speaker,text:body});
+  });
+  return cues.sort(function(a,b){return a.start-b.start});
+}
+function transcriptSource(){
+  var text=$("#transcript").value.trim();
+  var cues=parseSubtitleCues(text);
+  return{text:text,cues:cues,has:!!text};
+}
+function updateSubtitleStatus(){
+  var el=$("#subtitleStatus");if(!el)return;
+  var src=transcriptSource();
+  S.subtitleCues=src.cues;
+  if(src.cues.length){
+    var speakers={};
+    src.cues.forEach(function(c){if(c.speaker)speakers[c.speaker]=1});
+    el.innerHTML="စာတန်းဖိုင် ဖတ်ပြီးပါပြီ — စာကြောင်း <b>"+src.cues.length+"</b> ကြောင်း"+
+      (Object.keys(speakers).length?" · ပြောသူ <b>"+esc(Object.keys(speakers).join(", "))+"</b>":" · ပြောသူနာမည် မပါလို့ AI က အသံ/အကြောင်းအရာကနေ ခွဲပေးပါမယ်")+
+      "။ ဇာတ်ကောင်စကားပြော ထုတ်ရင် ဒီစာသားကိုပဲ သုံးပါမယ်။";
+  }else if(src.text){
+    el.innerHTML="Transcript စာသား ထည့်ထားပါတယ် (<b>"+src.text.length+"</b> လုံး) — ဇာတ်ကောင်စကားပြော ထုတ်ရင် ဒီစာသားကို ဖတ်ပြီး ဘာသာပြန်ပါမယ်။";
+  }else{
+    el.innerHTML="Transcript မရှိသေးပါ — Gemini Key ရှိရင် မူရင်းအသံကို နားထောင်ပေးပါမယ်။ Claude ပဲ သုံးမယ်ဆိုရင် SRT/VTT/TXT တင်ပါ (သို့) စာသား ကပ်ထည့်ပါ။";
+  }
+}
+(function(){
+  var file=$("#subtitleFile"),ta=$("#transcript"),timer=null;
+  if(file)file.addEventListener("change",async function(){
+    var f=file.files[0];if(!f)return;
+    try{
+      var text=await f.text();
+      ta.value=text.slice(0,400000);
+      updateSubtitleStatus();
+      var cues=parseSubtitleCues(ta.value);
+      logLine("#log-script","စာတန်းဖိုင် တင်ပြီးပါပြီ — "+f.name+
+        (cues.length?" · စာကြောင်း "+cues.length+" ကြောင်း အချိန်နဲ့တကွ ဖတ်ရပါတယ်။":" · စာသားအဖြစ် ဖတ်ရပါတယ်။"));
+      if(isDialogueMode())syncScriptStyleUI();
+    }catch(e){
+      alertNote("စာတန်းဖိုင် ဖတ်မရပါ — SRT / VTT / TXT ဖိုင် ဟုတ်မဟုတ် စစ်ပါ။");
+    }
+    file.value="";
+  });
+  if(ta)ta.addEventListener("input",function(){
+    clearTimeout(timer);timer=setTimeout(updateSubtitleStatus,350);
+  });
+  updateSubtitleStatus();
+})();
+
+/* ---------- dialogue prompt (separate from recap prompt) ---------- */
+function dialogueRightsNote(){
+  var rights=[];
+  if($("#rightsOwner").value.trim())rights.push("owner/source: "+$("#rightsOwner").value.trim());
+  if($("#rightsLicense").value.trim())rights.push("license: "+$("#rightsLicense").value.trim());
+  if($("#rightsNotes").value.trim())rights.push("notes: "+$("#rightsNotes").value.trim());
+  return rights.join("; ")||"not stated — do not claim ownership/permission";
+}
+function buildDialoguePrompt(opts){
+  opts=opts||{};
+  var src=transcriptSource();
+  var chunkNote="";
+  if(opts.chunkStart!==undefined){
+    chunkNote="You are hearing ONLY the audio chunk from "+opts.chunkStart+"s to "+opts.chunkEnd+
+      "s of the film. Report start/end as ABSOLUTE seconds from the start of the film "+
+      "(add "+opts.chunkStart+" to times inside this chunk).\n";
+  }
+  var sourceBlock="";
+  if(src.cues.length){
+    sourceBlock="Subtitle/transcript cues (start-end seconds, speaker if known, original line):\n"+
+      src.cues.map(function(c){
+        return "["+c.start.toFixed(1)+"-"+c.end.toFixed(1)+"] "+
+          (c.speaker?c.speaker+": ":"")+c.text;
+      }).join("\n").slice(0,100000)+"\n\n";
+  }else if(src.text){
+    sourceBlock="Transcript provided by the user:\n"+src.text.slice(0,100000)+"\n\n";
+  }
+  return "You are a character-dialogue translator. "+
+    (src.has
+      ?"Read the transcript/subtitles below"+(opts.withFrames?" and use the attached frames only to help identify who is speaking":"")+
+       " and translate what each character actually says into Burmese.\n"
+      :"Listen carefully to the attached original audio/video and translate what each character actually says into Burmese.\n")+
+    chunkNote+"\n"+
+    "Reply with ONLY one JSON object. No markdown fences, no explanation.\n"+
+    'Exact JSON shape: {"title":"...","description":"...","hashtags":["#..."],'+
+    '"characters":[{"name":"...","voiceType":"male|female|child|unknown"}],'+
+    '"segments":[{"speaker":"...","start":0,"end":3.5,"originalText":"...","text":"...","emotion":"neutral","voiceType":"male"}]}\n\n'+
+    "Rules — this is DIALOGUE, not a recap:\n"+
+    "- One segment = one speech turn by ONE speaker. Split whenever the speaker changes, even mid-scene. Keep the original order.\n"+
+    "- \"speaker\" is REQUIRED for every segment: the character's real name when the audio/transcript gives it; otherwise a stable Burmese label such as ယောက်ျား ၁, မိန်းမ ၁, ကလေး ၁, ဇာတ်ကောင် ၁. The same person must keep the exact same speaker label in every segment and in \"characters\".\n"+
+    "- \"originalText\" is REQUIRED: the exact words spoken, in the original language, as heard/read. Never invent words you cannot hear/read; skip unintelligible speech, silence, music and sound effects instead of guessing.\n"+
+    "- \"text\" is ONLY the Burmese translation of that line, in natural spoken Burmese (မြန်မာစကားပြော) the character would say. Preserve meaning, intent and tone. Do not add explanation, summary or extra information.\n"+
+    "- NEVER narrate or describe the scene. Forbidden in \"text\": တွေ့ရပါတယ်, မြင်တွေ့ရပါတယ်, မြင်ရပါတယ်, ဒီအခန်းမှာ, ဇာတ်လမ်းထဲမှာ, ပုံရိပ်ထဲမှာ, ကြည့်ရှုသူ, \"he/she said\", stage directions, and any sentence about what is happening on screen. If nobody speaks, there is no segment.\n"+
+    "- Do NOT write a hook, intro, recap, summary or ending line. There is no target narration length: cover every intelligible speech turn in the provided source, in order.\n"+
+    "- Do not put the speaker's name inside \"text\"; the name belongs only in \"speaker\".\n"+
+    "- \"start\" and \"end\" are the seconds when this line is spoken (decimals allowed), start < end, strictly increasing.\n"+
+    "- \"emotion\" one of: "+EMOTIONS.join(", ")+", matching how the line is delivered.\n"+
+    "- \"voiceType\" is male, female, child or unknown, judged from the voice/transcript; use unknown when unsure.\n"+
+    "- Avoid English words in \"text\" except unavoidable proper names. Burmese only in \"text\", \"title\" and \"description\".\n"+
+    "- \"title\": short Burmese title for the clip. \"description\": 1-3 Burmese sentences about the conversation. \"hashtags\": 5-10, each starting with #, no spaces inside.\n"+
+    "- If there is no intelligible speech at all, return \"segments\":[] and say so in \"description\". Do not invent dialogue.\n"+
+    "- Rights note ("+dialogueRightsNote()+"): do not imply ownership beyond this note; skip song lyrics.\n\n"+
+    "Film duration: "+fmt(S.duration)+" ("+Math.round(S.duration)+" seconds).\n\n"+
+    sourceBlock+
+    (src.has?"":"Source: the attached audio/video itself. Transcribe first in your head, identify each speaker, then translate turn by turn.");
+}
+function buildDialogueRewritePrompt(data,issues){
+  var src=transcriptSource();
+  return "The JSON below was supposed to be character dialogue translated into Burmese, but it has these problems:\n"+
+    issues.map(function(x){return "- "+x}).join("\n")+"\n\n"+
+    "Rewrite it as ONLY one JSON object with the exact same shape: "+
+    '{"title":"...","description":"...","hashtags":["#..."],"characters":[{"name":"...","voiceType":"male|female|child|unknown"}],'+
+    '"segments":[{"speaker":"...","start":0,"end":3.5,"originalText":"...","text":"...","emotion":"neutral","voiceType":"male"}]}\n\n'+
+    "Fix every problem: every segment needs a speaker (real name or a stable Burmese label like ယောက်ျား ၁ / မိန်းမ ၁), "+
+    "the exact originalText, and \"text\" that is ONLY the Burmese translation of what that character says. "+
+    "Remove all narration/description (တွေ့ရပါတယ်, မြင်တွေ့ရပါတယ်, ဒီအခန်းမှာ, ဇာတ်လမ်းထဲမှာ and similar), hooks and summaries. "+
+    "Keep the same speech turns, order and timings; do not invent new lines. "+
+    (src.has?"Use the transcript below to recover speakers and original lines.\n\nTranscript:\n"+src.text.slice(0,60000)
+           :"Use the attached audio/video, if present, to recover speakers and original lines.")+
+    "\n\nJSON to fix:\n"+JSON.stringify(data).slice(0,60000);
+}
+/* ---------- dialogue validation ---------- */
+var NARRATION_PHRASES=["တွေ့ရပါတယ်","မြင်တွေ့ရပါတယ်","တွေ့မြင်ရပါတယ်",
+  "ဒီအခန်းမှာ","ဇာတ်လမ်းထဲမှာ","ပုံရိပ်ထဲမှာ","မြင်ကွင်းထဲမှာ","ကြည့်ရှုသူ",
+  "ဖော်ပြထားပါတယ်","ရိုက်ကူးထားပါတယ်","ဇာတ်ကြေညာ","ဖြစ်ပျက်နေတာကို တွေ့",
+  "လုပ်နေတာကို တွေ့","လာနေတာကို တွေ့","ပြောလိုက်ပါတယ်","လို့ ပြောပါတယ်",
+  "we see","the scene shows","narrator"];
+function validateDialogueData(data){
+  var issues=[];
+  var segs=(data&&data.segments)||[];
+  if(!Array.isArray(segs)||!segs.length){
+    issues.push("စကားပြော အပိုင်း (segments) လုံးဝ မပါပါ");
+    return issues;
+  }
+  var noSpeaker=0,noOriginal=0,narration=[];
+  segs.forEach(function(s,i){
+    if(!normalizeSpeakerName(s.speaker||s.character||s.name))noSpeaker++;
+    if(!String(s.originalText||s.original||"").trim())noOriginal++;
+    var text=String(s.text||"");
+    NARRATION_PHRASES.forEach(function(ph){
+      if(text.toLowerCase().indexOf(ph)>=0&&narration.indexOf(ph)<0)narration.push(ph);
+    });
+    if(!( +s.end> +s.start)&&s.end!==undefined&&s.end!==null&&s.end!=="")
+      issues.push("အပိုင်း "+(i+1)+" ရဲ့ ဆုံးချိန်က စချိန်ထက် မကြီးပါ");
+  });
+  if(noSpeaker)issues.push("ပြောသူနာမည် (speaker) မပါတဲ့ အပိုင်း "+noSpeaker+" ခု ရှိပါတယ်");
+  if(noOriginal)issues.push("မူရင်းစကား (originalText) မပါတဲ့ အပိုင်း "+noOriginal+" ခု ရှိပါတယ်");
+  if(narration.length)issues.push("ဇာတ်ကြေညာဟန် စာသားတွေ ပါနေပါတယ် ("+narration.join(", ")+") — ဇာတ်ကောင် ပြောတဲ့စကားပဲ ဖြစ်ရပါမယ်");
+  return issues;
+}
+/* ---------- audio extraction for large files ---------- */
+function samplesToWavBase64(samples,rate){
+  var len=samples.length,buf=new ArrayBuffer(44+len*2),v=new DataView(buf);
+  function ws(off,str){for(var i=0;i<str.length;i++)v.setUint8(off+i,str.charCodeAt(i))}
+  ws(0,"RIFF");v.setUint32(4,36+len*2,true);ws(8,"WAVEfmt ");
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+  ws(36,"data");v.setUint32(40,len*2,true);
+  for(var i=0;i<len;i++){
+    var s=clamp(samples[i],-1,1);
+    v.setInt16(44+i*2,s<0?s*32768:s*32767,true);
+  }
+  var bytes=new Uint8Array(buf),bin="",CH=32768;
+  for(var j=0;j<bytes.length;j+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(j,j+CH));
+  return btoa(bin);
+}
+async function extractAudioChunks(signal){
+  if(!S.file)throw new Error("ဗီဒီယိုဖိုင် မရှိပါ။");
+  if(S.file.size>350*1048576)
+    throw new Error("ဖိုင်က အရမ်းကြီးနေလို့ ("+fmtSize(S.file.size)+") Browser ထဲမှာ အသံခွဲထုတ်ဖို့ မှတ်ဉာဏ် မလောက်နိုင်ပါ။ "+
+      "ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးပါဘူး — Transcript/SRT/VTT ဖိုင် တင်ပေးပါ၊ ဒါမှမဟုတ် တိုတဲ့အပိုင်း ဖြတ်တင်ပါ။");
+  var ctx=ensureAudioCtx();
+  if(!ctx)throw new Error("ဒီ Browser က အသံခွဲထုတ်တာ မပံ့ပိုးပါ — Transcript/SRT တင်ပေးပါ။");
+  progScript.set(10,"မူရင်းအသံကို Browser ထဲမှာ ခွဲထုတ်နေတယ်…");
+  logLine("#log-script","ဖိုင်ကြီးလို့ အသံကိုပဲ ခွဲထုတ်ပြီး အပိုင်းလိုက် Gemini ကို နားထောင်ခိုင်းပါမယ် (ပုံတွေ မပို့ပါ)…");
+  var audio;
+  try{
+    var buf=await S.file.arrayBuffer();
+    if(signal&&signal.aborted)throw cancelledError();
+    audio=await ctx.decodeAudioData(buf.slice(0));
+  }catch(e){
+    if(isCancelledErr(e,signal))throw cancelledError();
+    throw new Error("ဒီဖိုင်ကနေ အသံ ခွဲထုတ်မရပါ (Codec (သို့) မှတ်ဉာဏ် ကန့်သတ်ချက်)။ "+
+      "ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးပါဘူး — Transcript/SRT/VTT ဖိုင် တင်ပေးပါ၊ ဒါမှမဟုတ် MP4 (H.264/AAC) တိုတဲ့အပိုင်း စမ်းပါ။");
+  }
+  var dur=audio.duration;
+  if(dur>DIALOGUE_CHUNK_SEC*DIALOGUE_MAX_CHUNKS)
+    throw new Error("ကားက "+fmt(dur)+" ရှည်နေလို့ အသံအပိုင်း "+Math.ceil(dur/DIALOGUE_CHUNK_SEC)+" ပိုင်း လိုပါမယ် (အများဆုံး "+DIALOGUE_MAX_CHUNKS+" ပိုင်း)။ "+
+      "Transcript/SRT တင်ပေးပါ၊ ဒါမှမဟုတ် တိုတဲ့အပိုင်း ဖြတ်တင်ပါ။");
+  var rate=16000,total=Math.floor(dur*rate),mono=new Float32Array(total);
+  var channels=[];
+  for(var ch=0;ch<audio.numberOfChannels;ch++)channels.push(audio.getChannelData(ch));
+  var ratio=audio.sampleRate/rate;
+  for(var i=0;i<total;i++){
+    var pos=i*ratio,idx=Math.floor(pos),frac=pos-idx,sum=0;
+    for(var c2=0;c2<channels.length;c2++){
+      var a=channels[c2][idx]||0,b=channels[c2][idx+1]||a;
+      sum+=a+(b-a)*frac;
+    }
+    mono[i]=sum/channels.length;
+  }
+  var chunks=[];
+  for(var start=0;start<dur;start+=DIALOGUE_CHUNK_SEC){
+    var end=Math.min(dur,start+DIALOGUE_CHUNK_SEC);
+    var slice=mono.subarray(Math.floor(start*rate),Math.floor(end*rate));
+    chunks.push({start:Math.round(start),end:Math.round(end),
+      b64:samplesToWavBase64(slice,rate)});
+    if(signal&&signal.aborted)throw cancelledError();
+  }
+  logLine("#log-script","အသံ ခွဲထုတ်ပြီးပါပြီ — "+chunks.length+" ပိုင်း (တစ်ပိုင်း "+DIALOGUE_CHUNK_SEC+" စက္ကန့်အထိ, 16kHz Mono)။");
+  return chunks;
+}
+function mergeDialogueChunks(parts){
+  var merged={title:"",description:"",hashtags:[],characters:[],segments:[]};
+  var charSeen={};
+  parts.forEach(function(part){
+    var data=part.data,offset=part.offset||0;
+    if(!merged.title&&data.title)merged.title=data.title;
+    if(!merged.description&&data.description)merged.description=data.description;
+    (data.hashtags||[]).forEach(function(t){
+      if(merged.hashtags.indexOf(t)<0)merged.hashtags.push(t);
+    });
+    (data.characters||[]).forEach(function(c){
+      var name=normalizeSpeakerName(c.name||c.speaker);
+      if(name&&!charSeen[name.toLowerCase()]){
+        charSeen[name.toLowerCase()]=1;
+        merged.characters.push({name:name,voiceType:c.voiceType||"unknown"});
+      }
+    });
+    (data.segments||[]).forEach(function(s){
+      var start=+s.start||0,end=+s.end||0;
+      if(offset>0&&start<offset-5){start+=offset;if(end>0)end+=offset}
+      merged.segments.push({speaker:s.speaker||s.character||s.name||"",
+        start:start,end:end,originalText:s.originalText||s.original||"",
+        text:s.text||"",emotion:s.emotion||"neutral",voiceType:s.voiceType||"unknown"});
+    });
+  });
+  merged.segments.sort(function(a,b){return a.start-b.start});
+  return merged;
+}
+
+/* ---------- dialogue generation (Gemini audio / transcript) ---------- */
+async function geminiGenerateText(parts,signal,stage){
+  var models=scriptModelChain();
+  logLine("#log-script","Script Model အစဉ်: "+models.join(" → ")+
+    " (တစ်ခုမရရင် နောက်တစ်ခုကို အလိုအလျောက် ပြောင်းသုံးပါမယ်)");
+  var lastErr=null;
+  for(var mi=0;mi<models.length;mi++){
+    var model=models[mi];
+    try{
+      var result=await geminiCall(stage,function(key){
+        return{url:"https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",
+          options:{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+            body:JSON.stringify({contents:[{role:"user",parts:parts}],
+              generationConfig:{temperature:stage.indexOf("Dialogue")>=0?0.4:0.7,maxOutputTokens:16384,responseMimeType:"application/json"}})}};
+      },signal,"#log-script",{model:model});
+      var cand=(result.candidates||[])[0];
+      if(!cand)throw new Error("Gemini က အဖြေ မပေးပါ"+(result.promptFeedback?" (block: "+result.promptFeedback.blockReason+")":""));
+      var text=((cand.content||{}).parts||[]).map(function(p){return p.text||""}).join("").trim();
+      if(!text)throw new Error("Gemini အဖြေ အလွတ်ဖြစ်နေပါတယ် (finishReason: "+(cand.finishReason||"?")+")");
+      logLine("#log-script","အဖြေ ရပါပြီ — သုံးခဲ့တဲ့ Model: "+model+(mi>0?" (အလိုအလျောက် ပြောင်းသုံးခဲ့တာပါ)":""));
+      return text;
+    }catch(e){
+      if(isCancelledErr(e,signal))throw cancelledError();
+      lastErr=e;
+      if(isModelFallbackErr(e)&&mi<models.length-1){
+        var next=models[mi+1];
+        logLine("#log-script","Model "+model+" မရပါ — "+scrubErr(e.message));
+        var waitSec=e.status===404?0:(e.status===429?GEMINI_RETRY_WAITS_MS[0]/1000:GEMINI_RETRY_WAITS_MS[2]/1000);
+        if(waitSec>0)await waitCountdown(waitSec,signal,"#log-script","Model "+next+" ကို ပြောင်းသုံးပါမယ်");
+        else logLine("#log-script","Model "+next+" ကို ချက်ချင်း ပြောင်းသုံးပါမယ်။");
+        continue;
+      }
+      if(isModelFallbackErr(e)){
+        var summary=new Error("Model အားလုံး ("+models.join(" → ")+") ကြိုးစားပြီးပေမယ့် အဖြေ မရပါ။ "+
+          scrubErr(e.message)+" ခဏစောင့်ပြီး ပြန်နှိပ်ကြည့်ပါ။");
+        summary.status=e.status;summary.kind=e.kind;throw summary;
+      }
+      throw e;
+    }
+  }
+  var finalErr=new Error("Model အားလုံး ("+models.join(" → ")+") ကြိုးစားပြီးပေမယ့် အဖြေ မရပါ။ "+
+    (lastErr?scrubErr(lastErr.message):""));
+  if(lastErr){finalErr.status=lastErr.status;finalErr.kind=lastErr.kind}
+  throw finalErr;
+}
+async function anthropicGenerateText(content,signal,stage){
+  var key=anthropicKey();if(!key)throw new Error("Claude API Key မထည့်ထားပါ။");
+  var model=$("#anthropicModel").value.trim()||"claude-sonnet-5-5";
+  logLine("#log-script",stage+" — Claude ("+model+") ဆီ ပို့ပါမယ်…");
+  var resp;
+  try{
+    resp=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal:signal,
+      headers:{"Content-Type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01",
+        "anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:model,max_tokens:16384,temperature:stage.indexOf("Dialogue")>=0?0.4:0.7,messages:[{role:"user",content:content}]})});
+  }catch(e){
+    if(e&&e.name==="AbortError")throw cancelledError();
+    throw explainedError(transportErr(stage));
+  }
+  var text=await resp.text();
+  if(!resp.ok)throw explainedError(providerErr(resp.status,text));
+  var j=JSON.parse(text);
+  var out=(j.content||[]).filter(function(b){return b.type==="text"}).map(function(b){return b.text}).join("\n").trim();
+  if(!out)throw new Error("Claude က စာသား အဖြေ မပေးပါ (stop_reason: "+(j.stop_reason||"?")+")");
+  return out;
+}
+function dialogueFrameParts(){
+  var picks=S.candidates.filter(function(_,i){
+    return i%Math.max(1,Math.floor(S.candidates.length/6))===0;
+  }).slice(0,6);
+  return picks;
+}
+async function geminiDialogue(signal){
+  var src=transcriptSource();
+  if(src.has){
+    var parts=[];
+    var picks=dialogueFrameParts();
+    picks.forEach(function(c){parts.push({inline_data:{mime_type:"image/jpeg",data:thumbBase64(c.thumb)}})});
+    logLine("#log-script","Transcript"+(src.cues.length?" (စာကြောင်း "+src.cues.length+" ကြောင်း)":"")+
+      " ကို ဖတ်ပြီး ပြောသူအလိုက် ဘာသာပြန်ခိုင်းပါမယ်"+(picks.length?" (Frame "+picks.length+" ပုံက ပြောသူ ခွဲဖို့ပဲ သုံးပါမယ်)":"")+"…");
+    parts.push({text:buildDialoguePrompt({withFrames:picks.length>0})});
+    return geminiGenerateText(parts,signal,"Gemini Dialogue");
+  }
+  if(!S.file)throw new Error("ဗီဒီယိုဖိုင် မရှိပါ — အဆင့် ၁ မှာ တင်ပါ (သို့) Transcript/SRT တင်ပါ။");
+  if(S.file.size<=DIALOGUE_INLINE_MAX){
+    logLine("#log-script","ဗီဒီယိုအသေး ("+fmtSize(S.file.size)+") ကို Gemini ဆီ ပို့ပြီး မူရင်းအသံ နားထောင်ခိုင်းပါမယ်…");
+    var b64=await fileToBase64(S.file);
+    if(signal&&signal.aborted)throw cancelledError();
+    return geminiGenerateText([
+      {inline_data:{mime_type:S.file.type||"video/mp4",data:b64}},
+      {text:buildDialoguePrompt()}
+    ],signal,"Gemini Dialogue");
+  }
+  var chunks=await extractAudioChunks(signal);
+  var parts2=[];
+  for(var i=0;i<chunks.length;i++){
+    if(signal&&signal.aborted)throw cancelledError();
+    progScript.set(15+70*(i/chunks.length),
+      "အသံအပိုင်း "+(i+1)+"/"+chunks.length+" ("+fmt(chunks[i].start)+"–"+fmt(chunks[i].end)+") ကို နားထောင်ပြီး ဘာသာပြန်နေတယ်…");
+    logLine("#log-script","အသံအပိုင်း "+(i+1)+"/"+chunks.length+" ("+fmt(chunks[i].start)+"–"+fmt(chunks[i].end)+") ပို့နေတယ်…");
+    var reply=await geminiGenerateText([
+      {inline_data:{mime_type:"audio/wav",data:chunks[i].b64}},
+      {text:buildDialoguePrompt({chunkStart:chunks[i].start,chunkEnd:chunks[i].end})}
+    ],signal,"Gemini Dialogue");
+    parts2.push({offset:chunks[i].start,data:parseScriptReply(reply,true)});
+    logLine("#log-script","အသံအပိုင်း "+(i+1)+" ပြီးပါပြီ — စကားပြော "+(parts2[i].data.segments||[]).length+" ကြောင်း ရပါတယ်။");
+  }
+  var merged=mergeDialogueChunks(parts2);
+  logLine("#log-script","အပိုင်းအားလုံး ပေါင်းပြီးပါပြီ — စကားပြော စုစုပေါင်း "+merged.segments.length+" ကြောင်း။");
+  return JSON.stringify(merged);
+}
+async function anthropicDialogue(signal){
+  var src=transcriptSource();
+  if(!src.has)
+    throw new Error("Claude က မူရင်းအသံကို နားမထောင်နိုင်လို့ ဇာတ်ကောင်စကားပြော ထုတ်မရပါ။ "+
+      "Frame ပုံကြည့်ပြီး ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးပါဘူး — Transcript/SRT/VTT တင်ပေးပါ၊ ဒါမှမဟုတ် Gemini Key နဲ့ အသံ နားထောင်ခိုင်းပါ။");
+  var picks=dialogueFrameParts();
+  var content=picks.map(function(c){
+    return{type:"image",source:{type:"base64",media_type:"image/jpeg",data:thumbBase64(c.thumb)}};
+  });
+  content.push({type:"text",text:buildDialoguePrompt({withFrames:picks.length>0})});
+  logLine("#log-script","Transcript ကို Claude ကို ဖတ်ခိုင်းပြီး ပြောသူအလိုက် ဘာသာပြန်ပါမယ်…");
+  return anthropicGenerateText(content,signal,"Claude Dialogue");
+}
+async function rewriteDialogue(data,issues,used,signal){
+  var prompt=buildDialogueRewritePrompt(data,issues);
+  if(used==="Claude"){
+    return parseScriptReply(await anthropicGenerateText([{type:"text",text:prompt}],signal,"Claude Dialogue ပြန်ရေး"),true);
+  }
+  var parts=[];
+  var src=transcriptSource();
+  if(!src.has&&S.file&&S.file.size<=DIALOGUE_INLINE_MAX){
+    var b64=await fileToBase64(S.file);
+    if(signal&&signal.aborted)throw cancelledError();
+    parts.push({inline_data:{mime_type:S.file.type||"video/mp4",data:b64}});
+  }
+  parts.push({text:prompt});
+  return parseScriptReply(await geminiGenerateText(parts,signal,"Gemini Dialogue ပြန်ရေး"),true);
 }
 
 /* ================= API transport (v1.3.0: retry + model fallback) =================
@@ -2019,7 +2725,6 @@ function fileToBase64(file){
 function thumbBase64(dataUrl){return String(dataUrl||"").split(",")[1]||""}
 
 async function geminiScript(signal){
-  var models=scriptModelChain();
   var prompt=buildPrompt(),parts=[];
   if(S.file&&S.file.size<=14*1048576){
     logLine("#log-script","ဗီဒီယိုအသေး ("+fmtSize(S.file.size)+") ကို Gemini ဆီ တိုက်ရိုက်ပို့ပါမယ်…");
@@ -2033,100 +2738,62 @@ async function geminiScript(signal){
     picks.forEach(function(c){parts.push({inline_data:{mime_type:"image/jpeg",data:thumbBase64(c.thumb)}})});
   }
   parts.push({text:prompt});
-  logLine("#log-script","Script Model အစဉ်: "+models.join(" → ")+
-    " (တစ်ခုမရရင် နောက်တစ်ခုကို အလိုအလျောက် ပြောင်းသုံးပါမယ်)");
-  var lastErr=null;
-  for(var mi=0;mi<models.length;mi++){
-    var model=models[mi];
-    try{
-      var result=await geminiCall("Gemini Script",function(key){
-        return{url:"https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",
-          options:{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
-            body:JSON.stringify({contents:[{role:"user",parts:parts}],
-              generationConfig:{temperature:0.7,maxOutputTokens:8192,responseMimeType:"application/json"}})}};
-      },signal,"#log-script",{model:model});
-      var cand=(result.candidates||[])[0];
-      if(!cand)throw new Error("Gemini က အဖြေ မပေးပါ"+(result.promptFeedback?" (block: "+result.promptFeedback.blockReason+")":""));
-      var text=((cand.content||{}).parts||[]).map(function(p){return p.text||""}).join("").trim();
-      if(!text)throw new Error("Gemini အဖြေ အလွတ်ဖြစ်နေပါတယ် (finishReason: "+(cand.finishReason||"?")+")");
-      logLine("#log-script","Script ရပါပြီ — သုံးခဲ့တဲ့ Model: "+model+(mi>0?" (အလိုအလျောက် ပြောင်းသုံးခဲ့တာပါ)":""));
-      return text;
-    }catch(e){
-      if(isCancelledErr(e,signal))throw cancelledError();
-      lastErr=e;
-      if(isModelFallbackErr(e)&&mi<models.length-1){
-        var next=models[mi+1];
-        logLine("#log-script","Model "+model+" မရပါ — "+scrubErr(e.message));
-        /* 404: switch at once. 429 (all keys tried): brief pause.
-           Transient exhausted after 3 attempts: the 20s backoff. */
-        var waitSec=e.status===404?0:(e.status===429?GEMINI_RETRY_WAITS_MS[0]/1000:GEMINI_RETRY_WAITS_MS[2]/1000);
-        if(waitSec>0)await waitCountdown(waitSec,signal,"#log-script","Model "+next+" ကို ပြောင်းသုံးပါမယ်");
-        else logLine("#log-script","Model "+next+" ကို ချက်ချင်း ပြောင်းသုံးပါမယ်။");
-        continue;
-      }
-      if(isModelFallbackErr(e)){
-        var summary=new Error("Model အားလုံး ("+models.join(" → ")+") ကြိုးစားပြီးပေမယ့် Script မရပါ။ "+
-          scrubErr(e.message)+" ခဏစောင့်ပြီး ပြန်နှိပ်ကြည့်ပါ၊ ဒါမှမဟုတ် အောက်က Prompt ကို ကူးယူပြီး AI မှာ မေးကာ အဖြေ ကပ်ထည့်ပါ။");
-        summary.status=e.status;summary.kind=e.kind;throw summary;
-      }
-      throw e;
-    }
-  }
-  var finalErr=new Error("Model အားလုံး ("+models.join(" → ")+") ကြိုးစားပြီးပေမယ့် Script မရပါ။ "+
-    (lastErr?scrubErr(lastErr.message):"")+" ခဏစောင့်ပြီး ပြန်နှိပ်ကြည့်ပါ၊ ဒါမှမဟုတ် အောက်က Prompt ကို ကူးယူပြီး AI မှာ မေးကာ အဖြေ ကပ်ထည့်ပါ။");
-  if(lastErr){finalErr.status=lastErr.status;finalErr.kind=lastErr.kind}
-  throw finalErr;
+  return geminiGenerateText(parts,signal,"Gemini Script");
 }
 async function anthropicScript(signal){
-  var key=anthropicKey();if(!key)throw new Error("Claude API Key မထည့်ထားပါ။");
-  var model=$("#anthropicModel").value.trim()||"claude-sonnet-5-5";
   var picks=S.candidates.filter(function(_,i){return i%Math.max(1,Math.floor(S.candidates.length/12))===0}).slice(0,12);
   if(!picks.length)throw new Error("Frame ပုံ မရှိသေးပါ — အဆင့် ၂ မှာ အရင် ဆန်းစစ်ပါ။");
-  logLine("#log-script","Frame ပုံ "+picks.length+" ပုံကို Claude ("+model+") ဆီ ပို့ပါမယ်…");
+  logLine("#log-script","Frame ပုံ "+picks.length+" ပုံကို Claude ဆီ ပို့ပါမယ်…");
   var content=picks.map(function(c){return{type:"image",source:{type:"base64",media_type:"image/jpeg",data:thumbBase64(c.thumb)}}});
   content.push({type:"text",text:buildPrompt()});
-  var resp;
-  try{
-    resp=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal:signal,
-      headers:{"Content-Type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01",
-        "anthropic-dangerous-direct-browser-access":"true"},
-      body:JSON.stringify({model:model,max_tokens:8192,temperature:0.7,messages:[{role:"user",content:content}]})});
-  }catch(e){
-    if(e&&e.name==="AbortError")throw cancelledError();
-    throw explainedError(transportErr("Claude Script"));
-  }
-  var text=await resp.text();
-  if(!resp.ok)throw explainedError(providerErr(resp.status,text));
-  var j=JSON.parse(text);
-  var out=(j.content||[]).filter(function(b){return b.type==="text"}).map(function(b){return b.text}).join("\n").trim();
-  if(!out)throw new Error("Claude က စာသား အဖြေ မပေးပါ (stop_reason: "+(j.stop_reason||"?")+")");
-  return out;
+  return anthropicGenerateText(content,signal,"Claude Script");
 }
 $$("#prog-script .cancel").forEach(function(b){b.addEventListener("click",function(){
   S.cancel.script=true;if(S.abort.script)S.abort.script.abort()})});
 $("#genScriptBtn").addEventListener("click",async function(){
+  var dialogue=isDialogueMode();
+  var src=transcriptSource();
   if(S.sample){alertNote("နမူနာမုဒ်မှာ Script အသင့်ရှိပါတယ်။ ကိုယ့်ကားနဲ့ လုပ်ရင် ဖိုင်တင်ပြီး ဆန်းစစ်ပါ။");return}
-  if(!S.file){alertNote("အရင် ဗီဒီယိုတင်ပါ (အဆင့် ၁)။");gotoPanel("p-upload");return}
-  if(!S.candidates.length&&!(S.file.size<=14*1048576)){
+  if(!S.file&&!(dialogue&&src.has)){alertNote("အရင် ဗီဒီယိုတင်ပါ (အဆင့် ၁)။");gotoPanel("p-upload");return}
+  if(!dialogue&&!S.candidates.length&&!(S.file&&S.file.size<=14*1048576)){
     alertNote("အရင် ဆန်းစစ်ပါ (အဆင့် ၂) — Frame ပုံတွေ လိုပါတယ်။");gotoPanel("p-analyze");return}
   var provider=$("#provider").value;
   var hasG=geminiKeys().length>0,hasA=!!anthropicKey();
   if(provider==="manual"||(!hasG&&!hasA)){
     $("#promptWrap").hidden=false;$("#promptText").value=buildPrompt();
     logLine("#log-script","ရွေးထားတဲ့ Script စတိုင်: "+scriptStyleLabel()+" — Prompt ထဲမှာ ပါသွားပါပြီ။");
-    logLine("#log-script","Key မရှိပါ — Prompt နဲ့ Frame Sheet ကို AI မှာ မေးပြီး အဖြေကို အောက်မှာ ကပ်ထည့်ပါ။");
+    if(dialogue)
+      logLine("#log-script",src.has
+        ?"Key မရှိပါ — Prompt ထဲမှာ Transcript ပါသွားပါပြီ၊ AI မှာ မေးပြီး အဖြေကို အောက်မှာ ကပ်ထည့်ပါ။"
+        :"Key မရှိပါ — ဇာတ်ကောင်စကားပြောအတွက် Prompt ကို မူရင်းဗီဒီယို/အသံဖိုင်နဲ့အတူ AI ကို ပို့ရပါမယ် (Frame ပုံသက်သက်နဲ့ အသံ မကြားရလို့ မရပါ)။ အဖြေကို အောက်မှာ ကပ်ထည့်ပါ။");
+    else
+      logLine("#log-script","Key မရှိပါ — Prompt နဲ့ Frame Sheet ကို AI မှာ မေးပြီး အဖြေကို အောက်မှာ ကပ်ထည့်ပါ။");
     $("#promptWrap").scrollIntoView({behavior:"smooth"});return;
   }
-  var order=provider==="anthropic"?["anthropic","gemini"]:["gemini","anthropic"];
+  /* Dialogue needs audio (Gemini) or a transcript. Claude/frames alone
+     must stop with a clear Burmese explanation, never narration. */
+  if(dialogue&&!src.has&&!hasG){
+    var msg="ဇာတ်ကောင်စကားပြော ထုတ်ဖို့ မူရင်းအသံ နားထောင်ဖို့ Gemini Key လိုပါတယ် — Claude က အသံ နားမထောင်နိုင်ပါ။ "+
+      "ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးပါဘူး။ Gemini Key ထည့်ပါ၊ ဒါမှမဟုတ် Transcript/SRT/VTT ဖိုင် တင်ပါ (အပေါ်က ဇာတ်ကောင်စကားပြော အကွက်ထဲမှာ)။";
+    logLine("#log-script",msg);alertNote(msg);
+    var dp=$("#dialoguePanel");if(dp)dp.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  if(dialogue&&!src.has&&provider==="anthropic"){
+    var msg2="Claude ကို ရွေးထားပေမယ့် Claude က မူရင်းအသံ နားမထောင်နိုင်လို့ ဇာတ်ကောင်စကားပြော ထုတ်မရပါ။ "+
+      "ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးပါဘူး — AI ရွေးချယ်မှုကို Gemini (သို့) အလိုအလျောက် ပြောင်းပါ၊ ဒါမှမဟုတ် Transcript/SRT/VTT တင်ပါ။";
+    logLine("#log-script",msg2);alertNote(msg2);
+    return;
+  }
+  var order;
+  if(dialogue&&!src.has)order=["gemini"]; /* audio listening: Gemini only */
+  else order=provider==="anthropic"?["anthropic","gemini"]:["gemini","anthropic"];
   S.cancel.script=false;S.abort.script=new AbortController();
   $("#genScriptBtn").disabled=true;
-  logLine("#log-script","ရွေးထားတဲ့ Script စတိုင်: "+scriptStyleLabel());
-  progScript.start("AI က Script ရေးနေတယ်… (တစ်မိနစ်ခန့် ကြာနိုင်ပါတယ်)");
+  logLine("#log-script","ရွေးထားတဲ့ Script စတိုင်: "+scriptStyleLabel()+
+    (dialogue?(src.has?" — Transcript ဖတ်ပြီး ပြောသူအလိုက် ဘာသာပြန်ပါမယ်":" — မူရင်းအသံ နားထောင်ပြီး ပြောသူအလိုက် ဘာသာပြန်ပါမယ်"):""));
+  progScript.start(dialogue?"AI က စကားပြောကို နားထောင်/ဖတ်ပြီး ဘာသာပြန်နေတယ်…":"AI က Script ရေးနေတယ်… (တစ်မိနစ်ခန့် ကြာနိုင်ပါတယ်)");
   progScript.set(15,"AI ဆီ ပို့နေတယ်…");
-  /* v1.3.0 progress fix: read the tracked value (the old code passed a
-     selector string where an element was expected, so it threw and the
-     bar froze at 15%). Only the % moves here; the step text stays with
-     the current Model/Key/wait-countdown message. */
   var ticker=setInterval(function(){
     var cur=progScript.get();
     if(cur<88)progScript.set(cur+Math.max(0.25,(88-cur)*0.035));
@@ -2134,22 +2801,65 @@ $("#genScriptBtn").addEventListener("click",async function(){
   try{
     var reply=null,used="",lastErr=null;
     for(var i=0;i<order.length;i++){
-      if(order[i]==="gemini"&&hasG){try{reply=await geminiScript(S.abort.script.signal);used="Gemini";break}catch(e){lastErr=e;if(S.cancel.script||isCancelledErr(e,S.abort.script.signal))throw cancelledError();logLine("#log-script","Gemini မရပါ: "+scrubErr(e.message))}}
-      if(order[i]==="anthropic"&&hasA){try{reply=await anthropicScript(S.abort.script.signal);used="Claude";break}catch(e){lastErr=e;if(S.cancel.script||isCancelledErr(e,S.abort.script.signal))throw cancelledError();logLine("#log-script","Claude မရပါ: "+scrubErr(e.message))}}
+      if(order[i]==="gemini"&&hasG){
+        try{reply=dialogue?await geminiDialogue(S.abort.script.signal):await geminiScript(S.abort.script.signal);used="Gemini";break}
+        catch(e){lastErr=e;if(S.cancel.script||isCancelledErr(e,S.abort.script.signal))throw cancelledError();
+          logLine("#log-script","Gemini မရပါ: "+scrubErr(e.message));
+          if(dialogue&&!src.has)throw e; /* no frame-only fallback for dialogue */
+        }
+      }
+      if(order[i]==="anthropic"&&hasA){
+        try{reply=dialogue?await anthropicDialogue(S.abort.script.signal):await anthropicScript(S.abort.script.signal);used="Claude";break}
+        catch(e){lastErr=e;if(S.cancel.script||isCancelledErr(e,S.abort.script.signal))throw cancelledError();
+          logLine("#log-script","Claude မရပါ: "+scrubErr(e.message))}
+      }
     }
     if(!reply)throw lastErr||new Error("AI နှစ်ခုလုံး မရပါ။");
-    progScript.set(92,"Script ကို စစ်ဆေးနေတယ်…");
-    applyScript(parseScriptReply(reply),used+" Script");
-    progScript.done("Script ပြီးပါပြီ — Scene "+S.scenes.length+" ခု");
+    progScript.set(92,dialogue?"ဇာတ်ကောင်စကား စစ်ဆေးနေတယ်…":"Script ကို စစ်ဆေးနေတယ်…");
+    var data=parseScriptReply(reply,dialogue);
+    if(dialogue){
+      var issues=validateDialogueData(data);
+      if(issues.length){
+        logLine("#log-script","ဇာတ်ကောင်စကား စစ်ဆေးချက်မှာ ပြဿနာ တွေ့ပါတယ် — "+issues.join("။ ")+
+          "။ AI ကို တစ်ကြိမ် အလိုအလျောက် ပြန်ရေးခိုင်းပါမယ်…");
+        progScript.set(94,"ဇာတ်ကြေညာဟန် ပါနေလို့ AI ကို ပြန်ရေးခိုင်းနေတယ်…");
+        try{
+          var fixed=await rewriteDialogue(data,issues,used,S.abort.script.signal);
+          var issues2=validateDialogueData(fixed);
+          if(issues2.length<issues.length||!issues2.length){
+            data=fixed;issues=issues2;
+          }
+          if(issues.length)
+            logLine("#log-script","ပြန်ရေးပြီးတာတောင် ကျန်နေသေးတယ် — "+issues.join("။ ")+
+              "။ Scene တွေကို ထည့်ပေးထားပါတယ်၊ ပြောသူနာမည်/စာသားကို ကိုယ်တိုင် ပြင်နိုင်ပါတယ် (သို့) Script ပြန်ဖန်တီးပါ။");
+          else
+            logLine("#log-script","ပြန်ရေးပြီးပါပြီ — ပြောသူ၊ မူရင်းစကားနဲ့ ဘာသာပြန် အပြည့်အစုံ ပါလာပါတယ်။");
+        }catch(e2){
+          if(S.cancel.script||isCancelledErr(e2,S.abort.script.signal))throw cancelledError();
+          logLine("#log-script","အလိုအလျောက် ပြန်ရေးခိုင်းတာ မရပါ ("+scrubErr(e2.message)+") — မူရင်းအဖြေကိုပဲ ထည့်ပေးထားပါတယ်။ "+
+            "ကျန်နေတဲ့ ပြဿနာ: "+issues.join("။ ")+"။ Scene ထဲမှာ ကိုယ်တိုင် ပြင်ပါ (သို့) Script ပြန်ဖန်တီးပါ။");
+        }
+      }else{
+        logLine("#log-script","ဇာတ်ကောင်စကား စစ်ဆေးချက် အောင်မြင်ပါတယ် — ပြောသူ၊ မူရင်းစကားနဲ့ ဘာသာပြန် အပြည့်အစုံ ပါပြီး ဇာတ်ကြေညာဟန် မပါပါ။");
+      }
+    }
+    applyScript(data,used+(dialogue?" Dialogue":" Script"));
+    progScript.done((dialogue?"ဇာတ်ကောင်စကား ပြီးပါပြီ":"Script ပြီးပါပြီ")+" — Scene "+S.scenes.length+" ခု"+
+      (dialogue&&S.characters.length?" · ဇာတ်ကောင် "+S.characters.length+" ယောက်":""));
   }catch(e){
     if(S.cancel.script||isCancelledErr(e,S.abort.script&&S.abort.script.signal)){
       progScript.stop("ရပ်လိုက်ပါပြီ");
       logLine("#log-script","ရပ်လိုက်ပါပြီ — ပြန်စချင်ရင် “AI နဲ့ Script ဖန်တီးမယ်” ကို ထပ်နှိပ်ပါ။");
     }else{
       progScript.stop("မအောင်မြင်ပါ");
-      logLine("#log-script","Script ဖန်တီး မရပါ: "+scrubErr(e.message));
+      logLine("#log-script",(dialogue?"ဇာတ်ကောင်စကား ဖန်တီး မရပါ: ":"Script ဖန်တီး မရပါ: ")+scrubErr(e.message));
+      if(dialogue&&!src.has){
+        logLine("#log-script","အစားထိုး နည်းလမ်း — Transcript/SRT/VTT ဖိုင် တင်ပါ (သို့) စာသား ကပ်ထည့်ပါ။ "+
+          "ဒါမှမဟုတ် အောက်က Prompt ကို မူရင်းဗီဒီယို/အသံဖိုင်နဲ့အတူ AI ကို ပို့ပြီး အဖြေ ကပ်ထည့်ပါ။ Frame ပုံသက်သက်နဲ့ ဇာတ်ကြေညာ အစားထိုး မရေးပါဘူး။");
+      }else{
+        logLine("#log-script","အစားထိုး နည်းလမ်း — အောက်က Prompt ကို ကူးယူပြီး AI မှာ မေးကာ အဖြေ ကပ်ထည့်နိုင်ပါတယ်။");
+      }
       $("#promptWrap").hidden=false;$("#promptText").value=buildPrompt();
-      logLine("#log-script","အစားထိုး နည်းလမ်း — အောက်က Prompt ကို ကူးယူပြီး AI မှာ မေးကာ အဖြေ ကပ်ထည့်နိုင်ပါတယ်။");
     }
   }finally{clearInterval(ticker);$("#genScriptBtn").disabled=false}
 });
@@ -2187,14 +2897,20 @@ function renderScenes(){
   var total=S.scenes.reduce(function(a,s){return a+sceneDur(s)},0);
   var chars=S.scenes.reduce(function(a,s){return a+(s.text||"").length},0);
   $("#scriptStats").innerHTML=S.scenes.length?
-    "Scene <b>"+S.scenes.length+"</b> ခု · စာလုံး <b>"+chars+"</b> · ခန့်မှန်းကြာချိန် <b>"+fmt(total)+"</b>":"";
+    "Scene <b>"+S.scenes.length+"</b> ခု · စာလုံး <b>"+chars+"</b> · ခန့်မှန်းကြာချိန် <b>"+fmt(total)+"</b>"+
+    (S.characters.length?" · ဇာတ်ကောင် <b>"+S.characters.length+"</b> ယောက်":""):"";
+  var dialogue=isDialogueMode();
   list.innerHTML=S.scenes.map(function(sc,i){
+    var showSpeaker=dialogue||sc.speaker||sc.originalText;
+    var vp=voicePresetForScene(sc);
     return '<div class="scene" data-scene="'+sc.id+'">'+
       '<div class="scene-head">'+
         (sc.thumb?'<img src="'+sc.thumb+'" alt="Scene '+(i+1)+' ပုံ">':'<img alt="">')+
         '<div class="grow"><span class="scene-num">Scene '+(i+1)+'</span> '+
+          (sc.speaker?'<span class="tag gold">'+esc(sc.speaker)+'</span> ':"")+
           '<span class="tag">'+fmt(sc.start)+' → '+fmt(sc.end)+'</span> '+
           '<span class="tag">~'+sceneDur(sc).toFixed(1)+'s</span>'+
+          (showSpeaker?' <span class="tag">အသံ: '+esc(vp.label)+'</span>':"")+
           (sc.audioDur?' <span class="tag gold">အသံရှိ '+sc.audioDur.toFixed(1)+'s</span>':"")+
           '<div class="scene-tools" style="margin-top:7px">'+
             '<button type="button" data-act="up" aria-label="အပေါ်ရွှေ့">↑</button>'+
@@ -2202,7 +2918,12 @@ function renderScenes(){
             '<button type="button" data-act="seek">ပုံရိပ်ကြည့်</button>'+
             '<button type="button" data-act="del" aria-label="ဖျက်">ဖျက်</button>'+
           '</div></div></div>'+
-      '<textarea rows="3" data-f="text" placeholder="မြန်မာ ဇာတ်ကြေညာစာ ရေးပါ…">'+esc(sc.text)+'</textarea>'+
+      (showSpeaker?
+        '<div class="speaker-row">'+
+          '<div><label>ပြောသူ (ဇာတ်ကောင်)</label><input type="text" data-f="speaker" maxlength="60" value="'+esc(sc.speaker||"")+'" placeholder="ဥပမာ — ယောက်ျား ၁"></div>'+
+          '<div><label>မူရင်းစကား (Original)</label><input type="text" data-f="originalText" value="'+esc(sc.originalText||"")+'" placeholder="မူရင်းဘာသာနဲ့ ပြောခဲ့တဲ့စကား"></div>'+
+        '</div>':"")+
+      '<textarea rows="3" data-f="text" placeholder="'+(showSpeaker?"မြန်မာ ဘာသာပြန် စကားပြော ရေးပါ…":"မြန်မာ ဇာတ်ကြေညာစာ ရေးပါ…")+'">'+esc(sc.text)+'</textarea>'+
       '<div class="times">'+
         '<div><label>စချိန် (စက္ကန့်)</label><input type="number" data-f="start" min="0" step="0.5" value="'+sc.start+'"></div>'+
         '<div><label>ဆုံးချိန် (စက္ကန့်)</label><input type="number" data-f="end" min="0" step="0.5" value="'+sc.end+'"></div>'+
@@ -2217,15 +2938,34 @@ function renderScenes(){
     $$("[data-f]",el).forEach(function(inp){
       inp.addEventListener("input",function(){
         var f=inp.dataset.f;
-        if(f==="text"){sc.text=inp.value;if(sc.audioDur){sc.audioDur=0;sc.audioBuf=null;sc.audioUrl=null;sc.status="စာပြောင်းလို့ အသံ ပြန်ထုတ်ရမယ်"}}
+        if(f==="text"){sc.text=inp.value;invalidateSceneAudio(sc,"စာပြောင်းလို့ အသံ ပြန်ထုတ်ရမယ်")}
+        else if(f==="speaker")sc.speaker=normalizeSpeakerName(inp.value);
+        else if(f==="originalText")sc.originalText=inp.value;
         else if(f==="start")sc.start=Math.max(0,+inp.value||0);
         else if(f==="end")sc.end=Math.max(0,+inp.value||0);
-        else if(f==="emotion")sc.emotion=inp.value;
+        else if(f==="emotion"){
+          if(sc.emotion!==inp.value)invalidateSceneAudio(sc,"ခံစားချက်ပြောင်းလို့ အသံ ပြန်ထုတ်ရမယ်");
+          sc.emotion=inp.value;
+        }
         var total2=S.scenes.reduce(function(a,s){return a+sceneDur(s)},0);
         $("#scriptStats").innerHTML="Scene <b>"+S.scenes.length+"</b> ခု · ခန့်မှန်းကြာချိန် <b>"+fmt(total2)+"</b>";
         updateRenderPlan();
       });
-      inp.addEventListener("change",function(){renderVoiceScenes()});
+      inp.addEventListener("change",function(){
+        if(inp.dataset.f==="speaker"){
+          var oldId=sc.speakerId;
+          if(sc.speaker){
+            var c=ensureCharacter(sc.speaker,sc.voiceType);
+            if(c){
+              if(oldId&&oldId!==c.id)invalidateSceneAudio(sc,"ပြောသူပြောင်းလို့ အသံ ပြန်ထုတ်ရမယ်");
+              sc.speaker=c.name;sc.speakerId=c.id;sc.voicePreset=c.voicePreset;
+            }
+          }else{sc.speakerId="";sc.voicePreset=""}
+          saveCharacterVoices();
+          renderCharacters();renderScenes();
+        }
+        renderVoiceScenes();
+      });
     });
     $$("[data-act]",el).forEach(function(btn){
       btn.addEventListener("click",function(){
@@ -2238,7 +2978,7 @@ function renderScenes(){
           gotoPanel("p-upload");preview.currentTime=sc.start;preview.play().catch(function(){});
           return;
         }
-        renderScenes();renderVoiceScenes();updateRenderPlan();
+        renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();
       });
     });
   });
@@ -2247,8 +2987,13 @@ $("#addSceneBtn").addEventListener("click",function(){
   var last=S.scenes[S.scenes.length-1];
   var start=last?last.end:0;
   var sc=mkScene(start,Math.min(S.duration||start+10,start+10),"","neutral");
+  if(isDialogueMode()){
+    sc.speaker=last&&last.speaker?last.speaker:"ဇာတ်ကောင် ၁";
+    var c=ensureCharacter(sc.speaker,last?last.voiceType:"unknown");
+    if(c){sc.speaker=c.name;sc.speakerId=c.id;sc.voicePreset=c.voicePreset}
+  }
   sc.thumb=nearestThumb(start);
-  S.scenes.push(sc);renderScenes();renderVoiceScenes();updateRenderPlan();
+  S.scenes.push(sc);renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();
   var tas=$$("#sceneList textarea");if(tas.length)tas[tas.length-1].focus();
 });
 $("#copyMetaBtn").addEventListener("click",function(){
@@ -2271,10 +3016,16 @@ function pcmToWavBlob(base64,rate){
   for(var i=0;i<len;i++)v.setUint8(44+i,bin.charCodeAt(i));
   return new Blob([buf],{type:"audio/wav"});
 }
-async function geminiTTS(text,signal,logId){
+async function geminiTTS(text,signal,logId,opts){
+  opts=opts||{};
   var model=$("#ttsModel").value.trim()||"gemini-2.5-flash-preview-tts";
-  var p=preset();
-  var prompt="Read the following Burmese text aloud exactly as written, in a natural spoken Burmese narration voice. "+
+  var p=opts.presetId?presetById(opts.presetId):preset();
+  var pace=p.rate<=-8?" Speak slowly and calmly.":p.rate>=15?" Speak fast and energetically.":p.rate>=6?" Speak a little faster than normal.":p.rate<=-4?" Speak a little slower than normal.":"";
+  var emotionNote=opts.emotion&&opts.emotion!=="neutral"
+    ?" Deliver the line with a "+opts.emotion+" emotion, like the character speaking in the scene.":"";
+  var prompt=(opts.speaker
+      ?"You are the character \""+opts.speaker+"\" speaking Burmese dialogue. Read the following Burmese line aloud exactly as written, as natural spoken dialogue — not narration. Do not read the character's name."+emotionNote+pace+" "
+      :"Read the following Burmese text aloud exactly as written, in a natural spoken Burmese narration voice."+emotionNote+pace+" ")+
     "Do not add, skip, translate or read any English words:\n\n"+cleanTtsText(text);
   var result=await geminiCall("Gemini TTS",function(key){
     return{url:"https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",
@@ -2310,8 +3061,12 @@ function renderVoiceScenes(){
   if(!S.scenes.length){wrap.innerHTML='<div class="note">Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။</div>';return}
   wrap.innerHTML=S.scenes.map(function(sc,i){
     return '<div class="scene"><span class="scene-num">Scene '+(i+1)+'</span> '+
+      (sc.speaker?'<span class="tag gold">'+esc(sc.speaker)+'</span> ':"")+
       '<span class="tag">'+fmt(sc.start)+'</span> '+
+      '<span class="tag">အသံ: '+esc(voicePresetForScene(sc).label)+'</span> '+
+      '<span class="tag">'+esc(EMOTION_MY[sc.emotion]||sc.emotion)+'</span> '+
       (sc.audioDur?'<span class="tag gold">အသံရှိ '+sc.audioDur.toFixed(1)+'s</span>':'<span class="tag">အသံမရှိ ~'+sceneEstDur(sc).toFixed(1)+'s ခန့်မှန်း</span>')+
+      (sc.originalText?'<div style="margin:8px 0;color:var(--faint);font-size:13.5px">မူရင်း: '+esc(sc.originalText)+'</div>':"")+
       '<div style="margin:8px 0">'+esc(sc.text||"(စာမရှိသေး)")+'</div>'+
       '<div class="audio-line">'+
         (sc.audioUrl?'<audio controls src="'+sc.audioUrl+'"></audio>':"")+
@@ -2336,7 +3091,11 @@ async function ttsScene(sc){
   S.abort.tts=new AbortController();
   sc.status="အသံထုတ်နေတယ်…";renderVoiceScenes();
   try{
-    var r=await geminiTTS(sc.text,S.abort.tts.signal,"#log-voice");
+    var vp=voicePresetForScene(sc);
+    logLine("#log-voice",(sc.speaker?"“"+sc.speaker+"”":"Scene")+" အသံထုတ်နေတယ် — "+vp.label+
+      " · ခံစားချက် "+(EMOTION_MY[sc.emotion]||sc.emotion)+"…");
+    var r=await geminiTTS(sc.text,S.abort.tts.signal,"#log-voice",
+      {presetId:vp.id,emotion:sc.emotion,speaker:sc.speaker||""});
     if(sc.audioUrl)URL.revokeObjectURL(sc.audioUrl);
     sc.audioBuf=r.buffer;sc.audioDur=r.duration;sc.audioUrl=URL.createObjectURL(r.blob);
     sc.status="ပြီးပါပြီ ("+r.duration.toFixed(1)+"s)";
@@ -2471,6 +3230,11 @@ $("#logoInput").addEventListener("change",function(){
 });
 
 /* subtitle cards */
+function subtitleSceneText(sc){
+  var text=String(sc.text||"");
+  if(S.subtitleSpeaker&&sc.speaker)return sc.speaker+": "+text;
+  return text;
+}
 function splitCards(text){
   var clean=String(text||"").trim();if(!clean)return[""];
   var words=clean.split(/\s+/),cards=[],cur="";
@@ -2664,7 +3428,7 @@ async function renderVideo(){
   var timings=[],cursor=0;
   scenes.forEach(function(sc){
     var d=sceneDur(sc);
-    timings.push({sc:sc,offset:cursor,dur:d,cards:splitCards(sc.text)});
+    timings.push({sc:sc,offset:cursor,dur:d,cards:splitCards(subtitleSceneText(sc))});
     cursor+=d;
   });
   var total=cursor;
@@ -3087,7 +3851,7 @@ $("#exportSrt").addEventListener("click",function(){
   if(!needScenes())return;
   var out=[],cursor=0,n=1;
   S.scenes.forEach(function(sc){
-    var dur=sceneDur(sc),cards=splitCards(sc.text),each=dur/cards.length;
+    var dur=sceneDur(sc),cards=splitCards(subtitleSceneText(sc)),each=dur/cards.length;
     cards.forEach(function(card,i){
       out.push(n+++"\n"+srtTime(cursor+i*each)+" --> "+srtTime(cursor+(i+1)*each)+"\n"+card+"\n");
     });
@@ -3100,9 +3864,17 @@ $("#exportScript").addEventListener("click",function(){
   var lines=[$("#titleInput").value,"",$("#descInput").value,"",$("#tagsInput").value,"",
     "Script စတိုင်: "+scriptStyleLabel()+(scriptStyleId()==="custom"&&scriptStyleCustomText()?" — "+scriptStyleCustomText():""),
     "","--- Script ---"];
+  if(S.characters.length){
+    lines.push("","--- ဇာတ်ကောင်များ ---");
+    S.characters.forEach(function(c){
+      lines.push(c.name+" — အသံ: "+presetById(c.voicePreset).label+" ("+c.voicePreset+")");
+    });
+  }
   S.scenes.forEach(function(sc,i){
-    lines.push("\nScene "+(i+1)+" ["+fmt(sc.start)+" → "+fmt(sc.end)+"] ("+sc.emotion+", ~"+sceneDur(sc).toFixed(1)+"s)");
-    lines.push(sc.text);
+    lines.push("\nScene "+(i+1)+" ["+fmt(sc.start)+" → "+fmt(sc.end)+"] ("+sc.emotion+", ~"+sceneDur(sc).toFixed(1)+"s)"+
+      (sc.speaker?" — ပြောသူ: "+sc.speaker+" · အသံ: "+voicePresetForScene(sc).label:""));
+    if(sc.originalText)lines.push("မူရင်း: "+sc.originalText);
+    lines.push((sc.speaker?sc.speaker+": ":"")+sc.text);
   });
   lines.push("\n--- Rights ---","Owner/source: "+$("#rightsOwner").value,
     "License: "+$("#rightsLicense").value,"Notes: "+$("#rightsNotes").value);
@@ -3111,7 +3883,7 @@ $("#exportScript").addEventListener("click",function(){
 function timelineData(){
   var cursor=0;
   return{
-    app:"Shwe Myanmar Recap Studio",version:1,exportedAt:new Date().toISOString(),
+    app:"Shwe Myanmar Recap Studio",version:2,appVersion:"1.5.0",exportedAt:new Date().toISOString(),
     title:$("#titleInput").value,description:$("#descInput").value,hashtags:$("#tagsInput").value,
     source:S.sample?{sample:true}:{name:S.file?S.file.name:"",duration:S.duration,width:S.width,height:S.height},
     rights:{owner:$("#rightsOwner").value,license:$("#rightsLicense").value,notes:$("#rightsNotes").value,
@@ -3124,11 +3896,18 @@ function timelineData(){
       blurMask:!!(MASKS.top.enabled||MASKS.bottom.enabled),
       blurMasks:JSON.parse(JSON.stringify({top:MASKS.top,bottom:MASKS.bottom})),
       originalAudio:$("#origAudio").value,
+      subtitleSpeaker:!!S.subtitleSpeaker,
       watermark:$("#watermark").value,partSeconds:+$("#partSec").value||0},
+    characters:S.characters.map(function(c){
+      return{id:c.id,name:c.name,voiceType:c.voiceType||"unknown",voicePreset:c.voicePreset};
+    }),
     scenes:S.scenes.map(function(sc,i){
       var d=sceneDur(sc),row={index:i+1,sourceStart:sc.start,sourceEnd:sc.end,
         outputStart:Math.round(cursor*100)/100,outputEnd:Math.round((cursor+d)*100)/100,
         duration:Math.round(d*100)/100,text:sc.text,emotion:sc.emotion,
+        speaker:sc.speaker||"",speakerId:sc.speakerId||"",
+        originalText:sc.originalText||"",voiceType:sc.voiceType||"unknown",
+        voicePreset:voicePresetForScene(sc).id,
         hasNarrationAudio:!!sc.audioDur};
       cursor+=d;return row;
     }),
@@ -3174,23 +3953,43 @@ $("#importProjectInput").addEventListener("change",async function(){
       }
       syncMaskUI();drawMaskPreview();
       if(st.originalAudio)$("#origAudio").value=st.originalAudio;
+      if(st.subtitleSpeaker!==undefined)setSubtitleSpeaker(!!st.subtitleSpeaker);
       $("#watermark").value=st.watermark||"";
       $("#partSec").value=st.partSeconds||0;
     }
     if(!data.settings)applyScriptStyleValue(SCRIPT_STYLE_DEFAULT,"");
+    S.characters=[];
+    (data.characters||[]).forEach(function(c){
+      var made=ensureCharacter(c.name||c.speaker,c.voiceType,c.voicePreset);
+      if(made&&c.id)made.id=c.id;
+    });
     S.scenes=(data.scenes||[]).map(function(s){
-      var sc=mkScene(s.sourceStart||0,s.sourceEnd||0,s.text||"",s.emotion||"neutral");
+      var sc=mkScene(s.sourceStart!==undefined?s.sourceStart:(s.start||0),
+        s.sourceEnd!==undefined?s.sourceEnd:(s.end||0),s.text||"",s.emotion||"neutral");
+      sc.speaker=normalizeSpeakerName(s.speaker||s.character||"");
+      sc.originalText=s.originalText||s.original||"";
+      sc.voiceType=s.voiceType||"unknown";
+      sc.voicePreset=s.voicePreset||"";
+      if(sc.speaker){
+        var c=ensureCharacter(sc.speaker,sc.voiceType,sc.voicePreset);
+        if(c){sc.speaker=c.name;sc.speakerId=c.id;sc.voicePreset=c.voicePreset}
+      }
       sc.thumb=nearestThumb(sc.start);return sc;
     });
-    renderScenes();renderVoiceScenes();updateRenderPlan();
-    logLine("#log-render","Project ပြန်တင်ပြီးပါပြီ — Scene "+S.scenes.length+" ခု။ ဗီဒီယိုဖိုင် ပြန်ရွေးဖို့ လိုရင် အဆင့် ၁ မှာ တင်ပါ။");
+    ensureCharactersFromScenes();
+    saveCharacterVoices();
+    renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();
+    logLine("#log-render","Project ပြန်တင်ပြီးပါပြီ — Scene "+S.scenes.length+" ခု"+
+      (S.characters.length?" · ဇာတ်ကောင် "+S.characters.length+" ယောက် ("+
+        S.characters.map(function(c){return c.name}).join(", ")+")":"")+
+      "။ ဗီဒီယိုဖိုင် ပြန်ရွေးဖို့ လိုရင် အဆင့် ၁ မှာ တင်ပါ။");
     gotoPanel("p-script");
   }catch(e){alertNote("Project JSON ဖတ်မရပါ — ဒီ App က ထုတ်ထားတဲ့ ဖိုင်လား စစ်ပါ။")}
   this.value="";
 });
 
 /* init */
-renderScenes();renderVoiceScenes();updateRenderPlan();
+renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();
 window.addEventListener("beforeunload",function(){
   if(S.rendering||S.analyzing)return;
 });
