@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>ရွှေမြန်မာ Recap Studio v1.3.0</title>
+<title>ရွှေမြန်မာ Recap Studio v1.4.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -230,6 +230,11 @@ details.whatsnew[open] summary::after{transform:rotate(180deg)}
 .radio-cards .card span{font-size:13px;color:var(--muted)}
 .radio-cards input:checked + .card{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 1px var(--gold)}
 .radio-cards input:focus-visible + .card{outline:2px solid var(--emerald)}
+.radio-cards.style-cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.style-cards .card{padding:12px 13px}
+.style-cards .card span{font-size:12.5px;line-height:1.55;display:block;margin-top:2px}
+.style-status{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.style-status b{color:var(--gold2)}
 input[type=range]{padding:0;accent-color:var(--gold);min-height:48px}
 input[type=file]{padding:11px 14px}
 canvas.render{width:100%;max-height:62vh;object-fit:contain;background:#000;border-radius:16px;
@@ -386,7 +391,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <div class="appbar-in">
     <div class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-film"/></svg></div>
     <div class="brand-text"><b>ရွှေမြန်မာ Recap Studio</b><span>မြန်မာ Movie Recap ဖန်တီးရန်</span></div>
-    <span class="version-badge">v1.3.0</span>
+    <span class="version-badge">v1.4.0</span>
     <button class="icon-btn" type="button" data-install-open aria-label="ဖုန်းထဲ Install လုပ်ရန်" title="ဖုန်းထဲ Install လုပ်ရန်"><svg class="ic"><use href="#i-install"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="အလင်း/အမှောင် ပြောင်းရန်"><svg class="ic"><use href="#i-theme"/></svg></button>
     <button class="icon-btn" type="button" data-goto="p-settings" aria-label="ဆက်တင်"><svg class="ic"><use href="#i-gear"/></svg></button>
@@ -394,7 +399,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
 </header>
 <div class="wrap">
   <div class="intro">
-    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.3.0</span></h1>
+    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.4.0</span></h1>
     <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ် — Key မသုံးရင် ဖိုင်က စက်ထဲကပဲ မထွက်ပါဘူး။</p>
     <div class="flow">
       <span><b>၁</b> ကားတင်</span><span><b>၂</b> ဆန်းစစ်</span><span><b>၃</b> Script</span>
@@ -404,8 +409,9 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <button class="btn primary" type="button" data-install-open><svg class="ic"><use href="#i-install"/></svg>ဖုန်းထဲ Install လုပ်ရန် — နည်းလမ်းကြည့်မယ်</button>
     </div>
     <details class="whatsnew">
-      <summary>v1.3.0 မှာ အသစ်ပါတာများ</summary>
+      <summary>v1.4.0 မှာ အသစ်ပါတာများ</summary>
       <ul>
+        <li><b>Script စတိုင် ၈ မျိုး ရွေးနိုင်ပြီ (အဆင့် ၃)</b> — ဇာတ်လမ်းပြော (ပုံမှန်)၊ ဟာသ၊ ကြောက်စရာ/စိတ်လှုပ်ရှား၊ ဒရာမာ၊ အက်ရှင်၊ ဇာတ်ကောင်စကားပြော ဘာသာပြန်၊ ကလေးပုံပြင်နဲ့ ကိုယ်တိုင်ညွှန်ကြားချက် (ကိုယ်ရေးချင်တဲ့ပုံစံ ကိုယ်တိုင်ရိုက်ထည့်)။ ရွေးထားတဲ့စတိုင်ကို ဒီဖုန်း Browser ထဲမှာ မှတ်ထားပြီး Project JSON ထဲလည်း ပါသွားပါမယ်။ AI နဲ့ရေးတာရော Prompt ကူးယူတဲ့နည်းရော စတိုင်အတိုင်း ရေးပေးပါမယ်။</li>
         <li><b>Script Model အသစ်တွေ</b> — ပုံမှန် Model ကို <b>gemini-3.5-flash-lite</b> ပြောင်းထားပြီး <b>gemini-3.1-flash-lite</b>၊ <b>gemini-helium</b> နဲ့ ကိုယ်တိုင်ရိုက်ထည့်တဲ့ Custom Model ရွေးနိုင်ပါပြီ (အဆင့် ၃ · API Key များ ထဲမှာ)။ အရင် <b>gemini-flash-latest</b> / <b>gemini-2.5-flash</b> သိမ်းထားမိရင် အလိုအလျောက် gemini-3.5-flash-lite ကို ပြောင်းပေးပါမယ် — API Key တွေ မပျက်ပါ။</li>
         <li><b>503 ဖြစ်ရင် အလိုအလျောက် ပြန်ကြိုးစား + Model ပြောင်း</b> — Gemini ဆာဗာ လူများလို့ HTTP 503 (သို့) 404/429/500/502/504/Network ပြဿနာ ဖြစ်ရင် 3s → 8s စောင့်ပြီး ပြန်ပို့၊ မရသေးရင် 20s စောင့်ပြီး နောက် Model ကို အစဉ်လိုက် ပြောင်းသုံးပါမယ်။ ဘယ် Model / Key / အကြိမ်မြောက် သုံးနေတယ်၊ ဘယ်နှစ်စက္ကန့် စောင့်နေတယ်ဆိုတာ မြန်မာလို ပြပေးပြီး <b>ရပ်မယ်</b> ခလုတ်နဲ့ အချိန်မရွေး ရပ်နိုင်ပါတယ်။ တစ်ကြိမ်ပို့တာ 120 စက္ကန့်ထက် ကြာရင် Timeout အဖြစ် သတ်မှတ်ပြီး နောက်တစ်နည်း ဆက်ကြိုးစားပါမယ်။</li>
         <li><b>Progress 15% မှာ ရပ်နေသလို မြင်ရတဲ့ Bug ပြင်ပြီး</b> — Script ဖန်တီးနေချိန် တိုးတက်မှု ရာခိုင်နှုန်း ဆက်ရွေ့နေပါမယ်။</li>
@@ -519,7 +525,23 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <!-- ============ 3 SCRIPT ============ -->
   <section class="panel" id="p-script">
     <h2>၃ · မြန်မာ Script ဖန်တီးပါ</h2>
-    <p class="sub">Key ရှိရင် AI က Frame ပုံတွေကြည့်ပြီး မြန်မာစကားပြော Script ရေးပေးပါမယ်။ Key မရှိရင် Prompt ကို ကူးယူပြီး claude.ai / Gemini မှာ မေးကာ အဖြေကို ပြန်ကပ်ထည့်လို့ ရပါတယ်။</p>
+    <p class="sub">အရင်ဆုံး Script စတိုင် ရွေးပါ။ Key ရှိရင် AI က Frame ပုံတွေကြည့်ပြီး ရွေးထားတဲ့စတိုင်နဲ့ မြန်မာစကားပြော Script ရေးပေးပါမယ်။ Key မရှိရင် Prompt ကို ကူးယူပြီး claude.ai / Gemini မှာ မေးကာ အဖြေကို ပြန်ကပ်ထည့်လို့ ရပါတယ် (Prompt ထဲမှာ စတိုင်ပါသွားပါမယ်)။</p>
+
+    <div class="field" style="margin-bottom:4px"><label id="scriptStyleLabel">Script စတိုင် ရွေးပါ</label>
+      <div class="radio-cards style-cards" role="radiogroup" aria-labelledby="scriptStyleLabel">
+        <label><input type="radio" name="scriptStyle" value="story" checked><span class="card"><b>ဇာတ်လမ်းပြော</b><span>ပုံမှန် Movie Recap — ဇာတ်လမ်းကို အစဉ်လိုက် ရှင်းရှင်းပြောမယ်</span></span></label>
+        <label><input type="radio" name="scriptStyle" value="comedy"><span class="card"><b>ဟာသ</b><span>ရယ်စရာ၊ ပေါ့ပေါ့ပါးပါး မှတ်ချက်တွေနဲ့ ပြောမယ်</span></span></label>
+        <label><input type="radio" name="scriptStyle" value="horror"><span class="card"><b>ကြောက်စရာ / စိတ်လှုပ်ရှား</b><span>တင်းမာ၊ လျှို့ဝှက်ပြီး ရင်ခုန်အောင် ပြောမယ်</span></span></label>
+        <label><input type="radio" name="scriptStyle" value="drama"><span class="card"><b>ဒရာမာ</b><span>ခံစားချက်နဲ့ ဆက်ဆံရေးကို လေးလေးနက်နက် ပြောမယ်</span></span></label>
+        <label><input type="radio" name="scriptStyle" value="action"><span class="card"><b>အက်ရှင်</b><span>မြန်မြန်၊ အားပါပါ၊ စိတ်လှုပ်ရှားစရာ ပြောမယ်</span></span></label>
+        <label><input type="radio" name="scriptStyle" value="dialogue"><span class="card"><b>ဇာတ်ကောင်စကားပြော ဘာသာပြန်</b><span>ဇာတ်ကောင်တွေ ပြောတဲ့စကားကို မြန်မာလို ပြန်ပြောမယ်</span></span></label>
+        <label><input type="radio" name="scriptStyle" value="kids"><span class="card"><b>ကလေးပုံပြင်</b><span>စကားလုံးလွယ်လွယ်၊ နူးနူးညံ့ညံ့ ပုံပြင်လို ပြောမယ်</span></span></label>
+        <label><input type="radio" name="scriptStyle" value="custom"><span class="card"><b>ကိုယ်တိုင်ညွှန်ကြားချက်</b><span>ကိုယ်လိုချင်တဲ့ ရေးပုံစံကို ကိုယ်တိုင် ရိုက်ထည့်မယ်</span></span></label>
+      </div>
+      <div class="field" id="scriptStyleCustomWrap" hidden><label for="scriptStyleCustom">ကိုယ်တိုင် ညွှန်ကြားချက် (ဘယ်လိုပုံစံ ရေးစေချင်လဲ ရိုက်ထည့်ပါ)</label>
+        <textarea id="scriptStyleCustom" rows="3" maxlength="1000" placeholder="ဥပမာ — သူငယ်ချင်းကို ပြောပြသလို ရင်းရင်းနှီးနှီး ပြောပါ၊ မေးခွန်းတွေ ထည့်မေးပါ၊ အဆုံးမှာ သင်ခန်းစာ တစ်ကြောင်း ထည့်ပါ"></textarea></div>
+      <p class="style-status" id="scriptStyleStatus" role="status"></p>
+    </div>
 
     <details class="keys">
       <summary>API Key များ (မထည့်လည်း ရပါတယ်)</summary>
@@ -777,8 +799,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <p class="sub">အသွင်အပြင်၊ စာလုံးအရွယ်နဲ့ App အကြောင်း ဒီမှာ ပြောင်းနိုင်ပါတယ်။</p>
 
     <div class="version-hero">
-      <div><div class="v-num">v1.3.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
-      <p>Script Model ကို gemini-3.5-flash-lite (ပုံမှန်)၊ gemini-3.1-flash-lite၊ gemini-helium နဲ့ Custom ရွေးနိုင်ပြီး 503 ဖြစ်ရင် စောင့်ပြီး ပြန်ကြိုးစား၊ နောက် Model ကို အလိုအလျောက် ပြောင်းသုံးပါမယ်။ API Key ကို ဖုန်းထဲမှာ မှတ်ထားနိုင်ပြီး အပေါ်/အောက် Blur Mask ၂ ခုကိုလည်း ဆွဲရွှေ့ ချုံ့/ချဲ့နိုင်ပါတယ်။</p>
+      <div><div class="v-num">v1.4.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
+      <p>Script စတိုင် ၈ မျိုး (ဇာတ်လမ်းပြော၊ ဟာသ၊ ကြောက်စရာ/စိတ်လှုပ်ရှား၊ ဒရာမာ၊ အက်ရှင်၊ ဇာတ်ကောင်စကားပြော ဘာသာပြန်၊ ကလေးပုံပြင်၊ ကိုယ်တိုင်ညွှန်ကြားချက်) ကို အဆင့် ၃ မှာ ရွေးနိုင်ပါပြီ။ Script Model ရွေးချယ်မှုနဲ့ 503 ဖြစ်ရင် Model အလိုအလျောက် ပြောင်းသုံးတာလည်း ဆက်ပါပါတယ်။</p>
     </div>
 
     <div class="install-card" id="installCard">
@@ -839,6 +861,13 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <label class="check" style="flex:0 0 auto"><input type="checkbox" class="remember-keys" checked><span>မှတ်ထားမယ်</span></label>
       <button class="btn small danger clear-keys" type="button">Key အားလုံး ဖျက်မယ်</button>
     </div>
+    <h3 style="margin:22px 0 8px">v1.4.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <ul class="changelog">
+      <li><b>Script စတိုင် ၈ မျိုး (အဆင့် ၃)</b> — <b>ဇာတ်လမ်းပြော</b> (ပုံမှန်)၊ <b>ဟာသ</b>၊ <b>ကြောက်စရာ/စိတ်လှုပ်ရှား</b>၊ <b>ဒရာမာ</b>၊ <b>အက်ရှင်</b>၊ <b>ဇာတ်ကောင်စကားပြော ဘာသာပြန်</b>၊ <b>ကလေးပုံပြင်</b> နဲ့ <b>ကိုယ်တိုင်ညွှန်ကြားချက်</b> (ကိုယ်လိုချင်တဲ့ပုံစံ စာရိုက်ထည့်) ရွေးနိုင်ပါပြီ။ စတိုင်ပြောင်းရင် Script ရေးပုံ၊ Title/Description/Hashtag ပုံစံနဲ့ ခံစားချက်ရွေးပုံပဲ ပြောင်းပြီး Hook၊ အချိန်ကိုက် Scene ခွဲပုံ၊ မြန်မာစကားပြောနဲ့ JSON ပုံစံ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</li>
+      <li><b>စတိုင်ကို မှတ်ထားပေးမယ်</b> — ရွေးထားတဲ့စတိုင် (ကိုယ်တိုင်ညွှန်ကြားချက်စာပါ) ကို ဒီဖုန်း Browser ထဲမှာ သိမ်းပြီး App ပြန်ဖွင့်ရင် ပြန်တင်ပေးပါမယ်။ <b>Project JSON</b> ထုတ်ရင်လည်း စတိုင်ပါသွားပြီး ပြန်တင်ရင် အဲဒီစတိုင်ကို ပြန်ရွေးပေးပါမယ် (စတိုင်မပါတဲ့ Project အဟောင်းဆိုရင် ဇာတ်လမ်းပြော ပုံမှန်ဖြစ်ပါမယ်)။</li>
+      <li><b>Prompt ကူးယူနည်းမှာလည်း စတိုင်ပါမယ်</b> — Key မသုံးဘဲ Prompt ကို ကူးယူပြီး AI မှာမေးရင်လည်း ရွေးထားတဲ့စတိုင် ညွှန်ကြားချက် ပါသွားပါမယ်။ စတိုင်ပြောင်းလိုက်ရင် ဖွင့်ထားတဲ့ Prompt ကိုလည်း အလိုအလျောက် ပြန်ပြင်ပေးပါမယ်။</li>
+      <li>Model ရွေးချယ်မှု/503 Fallback၊ API Key သိမ်းပုံ၊ Blur Mask ၂ ခု၊ အသံ (TTS) နဲ့ Render (Smooth 720p · 30 FPS) အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</li>
+    </ul>
     <h3 style="margin:22px 0 8px">v1.3.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
     <ul class="changelog">
       <li><b>Script Model ရွေးချယ်စရာ</b> — <b>gemini-3.5-flash-lite</b> (ပုံမှန်)၊ <b>gemini-3.1-flash-lite</b>၊ <b>gemini-helium</b> နဲ့ Custom Model ကို အဆင့် ၃ မှာ ရွေးနိုင်ပါပြီ။ ရွေးထားတာကို ဒီဖုန်း Browser ထဲမှာ မှတ်ထားပြီး အရင် <b>gemini-flash-latest</b> / <b>gemini-2.5-flash</b> သိမ်းထားမိရင် gemini-3.5-flash-lite ကို အလိုအလျောက် ပြောင်းပေးပါမယ်။ API Key သိမ်းတဲ့နေရာ မပြောင်းပါ — Key တွေ အရင်အတိုင်း ပြန်တင်ပေးပါမယ်။ အသံ (TTS) Model က သီးခြားပဲ ဖြစ်ပြီး မပြောင်းပါ။</li>
@@ -867,7 +896,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <div class="btnrow"><button class="btn primary" type="button" data-goto="p-upload">ကားတင်ရန် ပြန်သွားမယ်</button></div>
   </section>
 
-  <footer>ရွှေမြန်မာ Recap Studio v1.3.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
+  <footer>ရွှေမြန်မာ Recap Studio v1.4.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
   ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေးကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
 </div>
 
@@ -962,7 +991,7 @@ function gotoPanel(id){
   });
   var nameEl=$("#stepName"),countEl=$("#stepCount");
   if(nameEl)nameEl.textContent=STEP_NAMES[id]||"";
-  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.3.0";
+  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.4.0";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$("#tabs button").forEach(function(b){b.addEventListener("click",function(){gotoPanel(b.dataset.panel)})});
@@ -1262,6 +1291,91 @@ $("#geminiModel").addEventListener("change",saveScriptModel);
   });
 })();
 restoreScriptModel();
+
+/* ================= Script styles (v1.4.0) =================
+   The chosen style only changes the style instructions inside buildPrompt();
+   hook, timing, spoken-Burmese and scene-JSON rules stay the same. The
+   choice (plus the custom text) is kept on this phone and in Project JSON. */
+var SCRIPT_STYLE_ORDER=["story","comedy","horror","drama","action","dialogue","kids","custom"];
+var SCRIPT_STYLES={
+  story:{label:"ဇာတ်လမ်းပြော",
+    prompt:"Classic movie-recap storytelling: a gripping narrator retells the plot in clear chronological order, cause and effect easy to follow, building curiosity scene by scene. Prefer emotion neutral, mysterious or dramatic."},
+  comedy:{label:"ဟာသ",
+    prompt:"Light comedy recap: retell the same plot with playful, funny Burmese observations and gentle jokes about the situations on screen, like a witty friend telling the story. Keep the plot clear and in order; jokes must come from what is visible, never mock real people, and never invent events just for a punchline. Prefer emotion funny, happy or excited."},
+  horror:{label:"ကြောက်စရာ / စိတ်လှုပ်ရှား",
+    prompt:"Horror / suspense thriller recap: slow-burn dread, short tense sentences, ominous questions and cliffhanger beats that make the viewer hold their breath. Emphasise danger, mystery and what might happen next, but only from what the frames/transcript support - do not invent gore, jump scares or supernatural events that are not shown. Prefer emotion tense, fearful or mysterious."},
+  drama:{label:"ဒရာမာ",
+    prompt:"Emotional drama recap: focus on the characters' feelings, relationships, loss, love and hard choices, with warm reflective Burmese narration and a slower, heartfelt rhythm. Describe inner feelings only when the frames/transcript support them. Prefer emotion sad, romantic, calm or dramatic."},
+  action:{label:"အက်ရှင်",
+    prompt:"High-energy action recap: fast, punchy short sentences, strong action verbs and urgency, focusing on movement, fights, chases, danger and turning points. Keep it breathless but still clear about who does what. Prefer emotion excited, tense or angry."},
+  dialogue:{label:"ဇာတ်ကောင်စကားပြော ဘာသာပြန်",
+    prompt:"Character-dialogue translation: instead of summarising, render what the characters say as natural spoken Burmese dialogue lines, in the same order and with the same intent, so the narration sounds like the characters speaking Burmese. Use the transcript first when provided; attribute lines simply (for example he/she said) only when needed, and use a name only if the frames/transcript give it. If no transcript is provided and the exact words cannot be known from the frames, do NOT fabricate verbatim quotes - convey the visible exchange in dialogue-like Burmese without claiming exact wording. Keep each segment speakable by one narrator voice. Prefer the emotion that matches each line."},
+  kids:{label:"ကလေးပုံပြင်",
+    prompt:"Children's storybook recap: very simple, gentle Burmese words a child can follow, short clear sentences, a kind friendly storyteller voice, and wonder and kindness at the centre. Soften anything scary or violent, skip graphic detail, and end with a simple lesson only if the story truly supports one. Prefer emotion happy, calm or excited."},
+  custom:{label:"ကိုယ်တိုင်ညွှန်ကြားချက်",
+    prompt:"Follow the user's own style instruction below for tone, wording and structure, as long as it does not conflict with the rules in this prompt."}
+};
+var SCRIPT_STYLE_DEFAULT="story";
+var SCRIPT_STYLE_STORE="shweMyanmarRecapStudio.scriptStyle.v1";
+function scriptStyleId(){
+  var checked=$('input[name="scriptStyle"]:checked');
+  var id=checked?checked.value:SCRIPT_STYLE_DEFAULT;
+  return SCRIPT_STYLES[id]?id:SCRIPT_STYLE_DEFAULT;
+}
+function scriptStyleCustomText(){
+  var el=$("#scriptStyleCustom");
+  return el?el.value.trim().slice(0,1000):"";
+}
+function scriptStyleLabel(id){return (SCRIPT_STYLES[id||scriptStyleId()]||SCRIPT_STYLES[SCRIPT_STYLE_DEFAULT]).label}
+function syncScriptStyleUI(){
+  var id=scriptStyleId(),wrap=$("#scriptStyleCustomWrap"),status=$("#scriptStyleStatus");
+  if(wrap)wrap.hidden=id!=="custom";
+  if(status){
+    status.innerHTML="အခု ရွေးထားတဲ့ စတိုင်: <b>"+esc(scriptStyleLabel(id))+"</b>"+
+      (id==="custom"&&!scriptStyleCustomText()
+        ?" — ညွှန်ကြားချက် မရိုက်ထည့်သေးရင် ဇာတ်လမ်းပြော ပုံမှန်နဲ့ ရေးပါမယ်။"
+        :" — Script ရေးရင် ဒီစတိုင်နဲ့ ရေးပေးပါမယ်။");
+  }
+  /* keep an already-open manual prompt in step with the chosen style */
+  var promptWrap=$("#promptWrap"),promptText=$("#promptText");
+  if(promptWrap&&promptText&&!promptWrap.hidden)promptText.value=buildPrompt();
+}
+function saveScriptStyle(){
+  lsSet(SCRIPT_STYLE_STORE,JSON.stringify({
+    selected:scriptStyleId(),custom:scriptStyleCustomText(),
+    savedAt:new Date().toISOString()
+  }));
+  syncScriptStyleUI();
+}
+function applyScriptStyleValue(selected,custom){
+  var id=SCRIPT_STYLES[selected]?selected:SCRIPT_STYLE_DEFAULT;
+  $$('input[name="scriptStyle"]').forEach(function(r){r.checked=r.value===id});
+  var el=$("#scriptStyleCustom");
+  if(el&&typeof custom==="string")el.value=custom.slice(0,1000);
+  saveScriptStyle();
+}
+function restoreScriptStyle(){
+  var raw=lsGet(SCRIPT_STYLE_STORE);
+  if(raw){
+    try{
+      var data=JSON.parse(raw);
+      if(data&&typeof data==="object"){applyScriptStyleValue(data.selected,data.custom||"");return}
+      if(typeof data==="string"){applyScriptStyleValue(data,"");return}
+    }catch(e){applyScriptStyleValue(raw,"");return}
+  }
+  syncScriptStyleUI();
+}
+$$('input[name="scriptStyle"]').forEach(function(r){
+  r.addEventListener("change",saveScriptStyle);
+});
+(function(){
+  var timer=null,input=$("#scriptStyleCustom");
+  if(!input)return;
+  input.addEventListener("input",function(){
+    clearTimeout(timer);timer=setTimeout(saveScriptStyle,350);syncScriptStyleUI();
+  });
+})();
+restoreScriptStyle();
 
 /* ================= two blur masks: top + bottom (v1.2.1) =================
    Coordinates are % of the output frame, so they work for every ratio. */
@@ -1645,14 +1759,24 @@ function buildPrompt(){
   if($("#rightsNotes").value.trim())rights.push("notes: "+$("#rightsNotes").value.trim());
   var transcript=$("#transcript").value.trim();
   var segCount=Math.max(4,Math.round(target/7.5));
+  var styleId=scriptStyleId(),style=SCRIPT_STYLES[styleId],customStyle=scriptStyleCustomText();
+  var styleBlock="Script style: "+style.label+" ("+styleId+")\n"+
+    "Style instructions: "+style.prompt+"\n"+
+    (styleId==="custom"
+      ?(customStyle
+        ?"User's custom style instruction (tone/wording/structure only - it never overrides the Burmese-only, timing, no-invention or JSON rules below):\n\"\"\"\n"+customStyle+"\n\"\"\"\n"
+        :"The user chose a custom style but wrote no instruction, so write in the classic storytelling (ဇာတ်လမ်းပြော) recap style.\n")
+      :"")+
+    "Apply this style to every segment and also to the title, description and hashtags.\n\n";
   return "You are writing a movie-recap narration script from the attached frame sheet (each frame is labelled start=<seconds>)"+
     (transcript?" and the transcript excerpt below":"")+".\n\n"+
+    styleBlock+
     "Reply with ONLY one JSON object. No markdown fences, no explanation.\n"+
     'Exact JSON shape: {"title":"...","description":"...","hashtags":["#..."],"segments":[{"start":0,"text":"...","emotion":"neutral"}]}\n\n'+
     "Rules:\n"+
     "- Write in natural SPOKEN Burmese (မြန်မာစကားပြော) a narrator would say aloud, not formal written Burmese. Avoid English words except unavoidable proper names. Burmese only.\n"+
     "- Target narration length: about "+target+" seconds, about "+Math.round(target*CPS)+" characters total at ~"+CPS+" chars/second. Aim for about "+segCount+" segments, each 5-9 seconds (about "+Math.round(7.5*CPS)+" characters).\n"+
-    "- FIRST segment is a hook for the first 10 seconds: gripping question/danger/secret without spoiling the ending. Then tell the story chronologically.\n"+
+    "- FIRST segment is a hook for the first 10 seconds, in the chosen style: gripping question/danger/secret without spoiling the ending. Then tell the story chronologically.\n"+
     "- Every segment \"start\" MUST be an integer chosen from: "+JSON.stringify(starts)+"\n"+
     "- Starts strictly increasing, spread across the whole film including near the end. Prefer high-energy shots: "+(top||"(none)")+"\n"+
     "- Describe only what is visible/heard around each start. Never invent dialogue, names, places or events not supported by frames/transcript.\n"+
@@ -1989,12 +2113,14 @@ $("#genScriptBtn").addEventListener("click",async function(){
   var hasG=geminiKeys().length>0,hasA=!!anthropicKey();
   if(provider==="manual"||(!hasG&&!hasA)){
     $("#promptWrap").hidden=false;$("#promptText").value=buildPrompt();
+    logLine("#log-script","ရွေးထားတဲ့ Script စတိုင်: "+scriptStyleLabel()+" — Prompt ထဲမှာ ပါသွားပါပြီ။");
     logLine("#log-script","Key မရှိပါ — Prompt နဲ့ Frame Sheet ကို AI မှာ မေးပြီး အဖြေကို အောက်မှာ ကပ်ထည့်ပါ။");
     $("#promptWrap").scrollIntoView({behavior:"smooth"});return;
   }
   var order=provider==="anthropic"?["anthropic","gemini"]:["gemini","anthropic"];
   S.cancel.script=false;S.abort.script=new AbortController();
   $("#genScriptBtn").disabled=true;
+  logLine("#log-script","ရွေးထားတဲ့ Script စတိုင်: "+scriptStyleLabel());
   progScript.start("AI က Script ရေးနေတယ်… (တစ်မိနစ်ခန့် ကြာနိုင်ပါတယ်)");
   progScript.set(15,"AI ဆီ ပို့နေတယ်…");
   /* v1.3.0 progress fix: read the tracked value (the old code passed a
@@ -2971,7 +3097,9 @@ $("#exportSrt").addEventListener("click",function(){
 });
 $("#exportScript").addEventListener("click",function(){
   if(!needScenes())return;
-  var lines=[$("#titleInput").value,"",$("#descInput").value,"",$("#tagsInput").value,"","--- Script ---"];
+  var lines=[$("#titleInput").value,"",$("#descInput").value,"",$("#tagsInput").value,"",
+    "Script စတိုင်: "+scriptStyleLabel()+(scriptStyleId()==="custom"&&scriptStyleCustomText()?" — "+scriptStyleCustomText():""),
+    "","--- Script ---"];
   S.scenes.forEach(function(sc,i){
     lines.push("\nScene "+(i+1)+" ["+fmt(sc.start)+" → "+fmt(sc.end)+"] ("+sc.emotion+", ~"+sceneDur(sc).toFixed(1)+"s)");
     lines.push(sc.text);
@@ -2990,6 +3118,7 @@ function timelineData(){
       confirmed:$("#rightsConfirm").checked},
     settings:{targetSeconds:+$("#targetSec").value||95,voice:$("#voicePreset").value,
       scriptModel:scriptModel(),
+      scriptStyle:scriptStyleId(),scriptStyleCustom:scriptStyleCustomText(),
       ratio:$("#ratio").value,quality:+$("#quality").value||720,fps:+$("#fps").value||30,
       subtitleStyle:$("#subStyle").value,subtitlePosition:$("#subPos").value,
       blurMask:!!(MASKS.top.enabled||MASKS.bottom.enabled),
@@ -3030,6 +3159,7 @@ $("#importProjectInput").addEventListener("change",async function(){
       if(st.targetSeconds)$("#targetSec").value=st.targetSeconds;
       if(st.voice)$("#voicePreset").value=st.voice;
       if(st.scriptModel)applyScriptModelValue(st.scriptModel,""); /* legacy names migrate to the v1.3.0 default */
+      applyScriptStyleValue(st.scriptStyle,st.scriptStyleCustom||""); /* old projects without a style -> ဇာတ်လမ်းပြော */
       if(st.ratio)$("#ratio").value=st.ratio;
       if(st.quality)$("#quality").value=String(st.quality);
       if(st.fps)$("#fps").value=String(st.fps);
@@ -3047,6 +3177,7 @@ $("#importProjectInput").addEventListener("change",async function(){
       $("#watermark").value=st.watermark||"";
       $("#partSec").value=st.partSeconds||0;
     }
+    if(!data.settings)applyScriptStyleValue(SCRIPT_STYLE_DEFAULT,"");
     S.scenes=(data.scenes||[]).map(function(s){
       var sc=mkScene(s.sourceStart||0,s.sourceEnd||0,s.text||"",s.emotion||"neutral");
       sc.thumb=nearestThumb(sc.start);return sc;
