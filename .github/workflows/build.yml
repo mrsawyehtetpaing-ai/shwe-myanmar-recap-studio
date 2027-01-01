@@ -1,0 +1,23 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check Python app
+        run: python -m py_compile python/movie_recap.py
+      - name: Check web app
+        run: test -s web/index.html
+      - name: Package release zip
+        run: zip -r shwe-myanmar-recap-studio.zip README.md web python -x '*/__pycache__/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shwe-myanmar-recap-studio
+          path: shwe-myanmar-recap-studio.zip
