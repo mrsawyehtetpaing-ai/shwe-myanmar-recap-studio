@@ -1,0 +1,5 @@
+.env
+*.key
+projects/
+recaps/
+__pycache__/

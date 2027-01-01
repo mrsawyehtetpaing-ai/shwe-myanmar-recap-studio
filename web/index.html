@@ -1,0 +1,2807 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ရွှေမြန်မာ Recap Studio v1.2.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d1411; --bg2:#121c17; --panel:#17231d; --panel2:#1d2c24; --field:#101914;
+  --line:#2c4034; --ink:#f2ecdc; --muted:#c3bda6; --faint:#93a294;
+  --gold:#e9b33c; --gold2:#f6cf6b; --gold-ink:#2a1d05; --gold-soft:rgba(233,179,60,.13);
+  --emerald:#2fbf8f; --emerald-soft:rgba(47,191,143,.13);
+  --red:#e0654f; --green:#7fc96b; --blue:#6db3e8;
+  --appbar:rgba(13,20,17,.92); --navbg:rgba(16,25,20,.97);
+  --shadow:0 10px 30px rgba(0,0,0,.35); --radius:18px;
+  --nav-h:68px;
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    color-scheme:light;
+    --bg:#eef2ee; --bg2:#e6ede7; --panel:#ffffff; --panel2:#f3f6f2; --field:#f7f9f6;
+    --line:#cfdcd1; --ink:#18231b; --muted:#4d5c50; --faint:#71806f;
+    --gold:#d99a1f; --gold2:#8a5d08; --gold-ink:#2a1d05; --gold-soft:rgba(217,154,31,.14);
+    --emerald:#0f7a5c; --emerald-soft:rgba(15,122,92,.10);
+    --red:#c0452f; --green:#3d7a2c; --blue:#2569a8;
+    --appbar:rgba(255,255,255,.92); --navbg:rgba(255,255,255,.97);
+    --shadow:0 10px 28px rgba(24,45,32,.12);
+  }
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#eef2ee; --bg2:#e6ede7; --panel:#ffffff; --panel2:#f3f6f2; --field:#f7f9f6;
+  --line:#cfdcd1; --ink:#18231b; --muted:#4d5c50; --faint:#71806f;
+  --gold:#d99a1f; --gold2:#8a5d08; --gold-ink:#2a1d05; --gold-soft:rgba(217,154,31,.14);
+  --emerald:#0f7a5c; --emerald-soft:rgba(15,122,92,.10);
+  --red:#c0452f; --green:#3d7a2c; --blue:#2569a8;
+  --appbar:rgba(255,255,255,.92); --navbg:rgba(255,255,255,.97);
+  --shadow:0 10px 28px rgba(24,45,32,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    radial-gradient(900px 420px at 85% -140px,var(--emerald-soft) 0%,transparent 60%),
+    radial-gradient(800px 400px at 8% -120px,var(--gold-soft) 0%,transparent 55%),
+    var(--bg);
+  font-family:"Noto Sans Myanmar","Padauk",system-ui,sans-serif;font-size:15.5px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+html[data-font="large"] body{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:48px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:2px solid var(--emerald);outline-offset:2px}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;min-height:52px;width:100%;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+textarea{resize:vertical;line-height:1.7}
+label{display:block;font-size:13.5px;color:var(--muted);margin:0 0 6px;font-weight:600}
+svg.ic{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- app bar ---------- */
+.appbar{position:sticky;top:0;z-index:60;background:var(--appbar);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.appbar-in{max-width:1060px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:11px}
+.brand-mark{width:42px;height:42px;border-radius:13px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--gold) 0%,#c98f22 55%,var(--emerald) 130%);color:var(--gold-ink);
+  box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.brand-mark svg{width:24px;height:24px}
+.brand-text{flex:1;min-width:0;line-height:1.3}
+.brand-text b{display:block;font-size:16.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.version-badge{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--gold2);background:var(--gold-soft);
+  border:1px solid var(--gold);border-radius:999px;padding:3px 10px}
+.icon-btn{width:48px;height:48px;flex:0 0 auto;border:1px solid var(--line);background:var(--panel);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.icon-btn:active{transform:scale(.96)}
+
+.wrap{max-width:1060px;margin:0 auto;padding:16px 14px 56px}
+
+/* ---------- intro / hero ---------- */
+.intro{background:linear-gradient(150deg,var(--panel) 0%,var(--bg2) 100%);border:1px solid var(--line);
+  border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.intro h1{font-size:clamp(22px,5.2vw,31px);margin:0 0 6px;line-height:1.4;font-weight:800}
+.intro h1 .gold{color:var(--gold2)}
+.intro p{margin:0;color:var(--muted);font-size:14.5px;max-width:760px}
+.flow{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 2px;font-size:12.5px;color:var(--muted)}
+.flow span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--field)}
+.flow b{color:var(--gold2)}
+details.whatsnew{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--field);padding:2px 14px}
+details.whatsnew summary{cursor:pointer;font-weight:700;font-size:14px;padding:11px 0;min-height:48px;display:flex;align-items:center;color:var(--gold2)}
+details.whatsnew ul{margin:2px 0 14px;padding-left:20px;color:var(--muted);font-size:14px}
+details.whatsnew li{margin:4px 0}
+
+/* ---------- step progress ---------- */
+.stepper{margin:16px 2px 0}
+.stepper .step-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-size:13px;color:var(--muted);margin-bottom:8px}
+.stepper .step-label b{color:var(--ink);font-size:14.5px}
+.stepper .segs{display:flex;gap:6px}
+.stepper .seg{flex:1;height:7px;border-radius:999px;background:var(--line);transition:background .25s}
+.stepper .seg.on{background:linear-gradient(90deg,var(--emerald),var(--gold))}
+.stepper .seg.done{background:var(--emerald)}
+
+/* ---------- tabs / bottom nav ---------- */
+nav.tabs{position:sticky;top:calc(61px + env(safe-area-inset-top,0px));z-index:50;display:flex;gap:7px;
+  padding:12px 2px 10px;background:transparent;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:1;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  border-radius:16px;padding:8px 6px;font-weight:700;font-size:13.5px;min-height:56px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+nav.tabs button .n{position:absolute;top:6px;right:8px;display:inline-flex;align-items:center;justify-content:center;
+  width:19px;height:19px;border-radius:50%;background:var(--field);border:1px solid var(--line);
+  color:var(--gold2);font-size:11px;font-weight:800}
+nav.tabs button.active{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);
+  box-shadow:0 8px 20px rgba(0,0,0,.25)}
+nav.tabs button.active .n{background:var(--gold-ink);color:var(--gold2);border-color:var(--gold-ink)}
+nav.tabs button.done .n{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+
+/* ---------- panels & cards ---------- */
+.panel{display:none;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
+  border-radius:22px;padding:20px;margin-top:8px;box-shadow:var(--shadow)}
+.panel.active{display:block;animation:panelIn .22s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h2{margin:0 0 4px;font-size:20px;font-weight:800;line-height:1.45}
+.panel h3{font-size:16px}
+.panel .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.field{margin-bottom:14px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;
+  padding:11px 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  text-decoration:none;min-height:52px;font-size:15px}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-ink);
+  border-color:var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.btn.danger{border-color:var(--red);color:var(--red);background:transparent}
+.btn.small{min-height:48px;padding:8px 14px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btnrow .btn{flex:1 1 auto}
+.drop{border:2px dashed var(--gold);border-radius:20px;padding:30px 18px;text-align:center;
+  background:var(--gold-soft);transition:border-color .15s,background .15s}
+.drop.over{background:var(--emerald-soft);border-color:var(--emerald)}
+.drop .drop-ic{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;background:var(--panel);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold2)}
+.drop .drop-ic svg{width:30px;height:30px}
+.drop .big{font-size:18px;font-weight:800;margin-bottom:4px}
+.drop p{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.drop .btn{min-width:min(260px,100%)}
+video.preview{width:100%;max-height:52vh;background:#000;border-radius:16px;border:1px solid var(--line)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:14px 0}
+.meta div{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px 13px;min-width:0}
+.meta small{display:block;color:var(--faint);font-size:11.5px}
+.meta b{font-size:15px;word-break:break-word}
+.note{border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:var(--field);
+  font-size:14px;color:var(--muted);margin:14px 0}
+.note.warn{border-color:var(--gold);background:var(--gold-soft)}
+.note.err{border-color:var(--red)}
+.note.ok{border-color:var(--emerald);background:var(--emerald-soft)}
+.note b{color:var(--ink)}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--field);border:1px solid var(--line);
+  border-radius:14px;padding:14px;cursor:pointer;min-height:52px;margin:0}
+.check input{width:26px;height:26px;min-height:26px;flex:0 0 auto;margin-top:1px;accent-color:var(--gold)}
+.check span{font-size:14.5px;color:var(--ink);font-weight:500}
+
+/* ---------- progress ---------- */
+.prog{display:none;margin:16px 0;border:1px solid var(--gold);background:var(--gold-soft);
+  border-radius:18px;padding:16px}
+.prog.on{display:block}
+.prog .barwrap{height:16px;background:var(--field);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.prog .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--emerald),var(--gold));
+  border-radius:999px;transition:width .25s}
+.prog .meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:13.5px;color:var(--muted);margin-top:10px}
+.prog .meta-line .step{flex:1 1 100%;color:var(--ink);font-weight:700;font-size:15px}
+.prog .meta-line b{color:var(--gold2)}
+.prog .meta-line .pct{font-size:20px}
+.prog .meta-line .cancel{margin-left:auto}
+.log{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:13px;
+  color:var(--muted);max-height:190px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;margin:12px 0;display:none}
+.log.on{display:block}
+.log .t{color:var(--faint)}
+
+/* ---------- candidates & scenes ---------- */
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px;margin-top:14px}
+.cand{background:var(--field);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  text-align:left;padding:0;color:var(--ink);min-height:48px}
+.cand img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.cand .cap{display:block;padding:8px 11px;font-size:12px;color:var(--muted);line-height:1.55}
+.cand .cap b{color:var(--gold2)}
+.cand.cut{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.tag.gold{color:var(--gold-ink);background:var(--gold);border-color:var(--gold);font-weight:700}
+.scene{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.scene-head{display:flex;gap:12px;align-items:flex-start}
+.scene-head img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:11px;background:#000;flex:0 0 auto}
+.scene-head .grow{flex:1;min-width:0}
+.scene-num{font-weight:800;color:var(--gold2)}
+.scene-tools{display:flex;gap:6px;flex-wrap:wrap}
+.scene-tools button{min-height:48px;min-width:48px;padding:6px 10px;border-radius:12px;
+  border:1px solid var(--line);background:var(--panel2);font-size:15px;color:var(--ink)}
+.scene .times{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:11px}
+.scene textarea{margin-top:11px}
+.audio-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;font-size:13.5px;color:var(--muted)}
+audio{height:44px;max-width:100%;flex:1 1 220px}
+
+/* ---------- collapsible groups ---------- */
+details.keys,details.advanced{border:1px solid var(--line);border-radius:16px;padding:4px 16px 8px;
+  margin-bottom:16px;background:var(--field)}
+details.keys summary,details.advanced summary{cursor:pointer;font-weight:800;font-size:15px;
+  padding:12px 0;min-height:52px;display:flex;align-items:center;gap:8px;list-style:none}
+details.keys summary::-webkit-details-marker,details.advanced summary::-webkit-details-marker,
+details.whatsnew summary::-webkit-details-marker{display:none}
+details.keys summary::after,details.advanced summary::after,details.whatsnew summary::after{
+  content:"▾";margin-left:auto;color:var(--gold2);font-size:18px;transition:transform .2s}
+details.keys[open] summary::after,details.advanced[open] summary::after,
+details.whatsnew[open] summary::after{transform:rotate(180deg)}
+.advanced-body{padding-bottom:6px}
+.radio-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0 14px}
+.radio-cards label{display:block;margin:0;cursor:pointer}
+.radio-cards input{position:absolute;opacity:0;width:1px;height:1px;min-height:1px}
+.radio-cards .card{display:block;border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+  background:var(--field);height:100%;min-height:52px}
+.radio-cards .card b{display:block;color:var(--ink);font-size:15px}
+.radio-cards .card span{font-size:13px;color:var(--muted)}
+.radio-cards input:checked + .card{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 1px var(--gold)}
+.radio-cards input:focus-visible + .card{outline:2px solid var(--emerald)}
+input[type=range]{padding:0;accent-color:var(--gold);min-height:48px}
+input[type=file]{padding:11px 14px}
+canvas.render{width:100%;max-height:62vh;object-fit:contain;background:#000;border-radius:16px;
+  border:1px solid var(--line);display:none;margin:6px auto}
+canvas.render.on{display:block}
+.diag{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px;margin:12px 0}
+.diag div{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.diag b{display:block;font-size:16px;color:var(--ink);word-break:break-word}
+.diag span{font-size:12px;color:var(--muted)}
+.output{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
+.output video{width:100%;max-height:46vh;background:#000;border-radius:12px}
+.kv{font-size:13.5px;color:var(--muted);margin:8px 0}
+.kv b{color:var(--ink)}
+footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0;line-height:1.85}
+.hidden{display:none!important}
+
+/* ---------- settings ---------- */
+.set-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:none}
+.set-row .set-text{flex:1 1 180px;min-width:0}
+.set-row .set-text b{display:block;font-size:15.5px}
+.set-row .set-text span{font-size:13px;color:var(--muted)}
+.seg-control{display:flex;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg-control button{border:none;background:transparent;color:var(--muted);border-radius:11px;
+  padding:8px 16px;font-weight:700;font-size:14px;min-height:48px}
+.seg-control button.active{background:var(--gold);color:var(--gold-ink)}
+.changelog{margin:6px 0 4px;padding-left:20px;color:var(--muted);font-size:14.5px}
+.changelog li{margin:6px 0}
+.changelog b{color:var(--ink)}
+.version-hero{display:flex;align-items:center;gap:14px;background:var(--gold-soft);
+  border:1px solid var(--gold);border-radius:16px;padding:16px;margin-bottom:8px}
+.version-hero .v-num{font-size:26px;font-weight:800;color:var(--gold2);line-height:1.2}
+.version-hero p{margin:0;color:var(--muted);font-size:13.5px}
+
+
+/* ---------- API key storage + blur masks (v1.2.1) ---------- */
+.key-row{display:flex;gap:8px;align-items:stretch}
+.key-row input{flex:1;min-width:0}
+.key-row .show-key{flex:0 0 auto;min-width:76px}
+.key-status{font-size:13.5px;color:var(--muted);margin:8px 0}
+.key-status b{color:var(--emerald)}
+.mask-editor{border:1px solid var(--line);border-radius:18px;background:var(--field);padding:16px;margin:16px 0}
+.mask-editor h3{margin:0 0 4px;font-size:16.5px}
+.mask-editor .sub2{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.mask-stage-wrap{display:flex;justify-content:center;margin:6px 0 14px}
+.mask-stage{position:relative;width:min(100%,320px);aspect-ratio:9/16;max-height:64vh;background:#000;
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.mask-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mask-box{position:absolute;border:2px dashed var(--gold);background:rgba(233,179,60,.22);
+  backdrop-filter:blur(3px);cursor:move;touch-action:none;min-width:28px;min-height:22px}
+.mask-box.top{border-color:var(--blue);background:rgba(109,179,232,.22)}
+.mask-box.off{display:none}
+.mask-box .mask-tag{position:absolute;left:4px;top:4px;font-size:11px;font-weight:800;line-height:1.3;
+  background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:2px 8px;pointer-events:none;white-space:nowrap}
+.mask-handle{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--gold);
+  border:3px solid #111;box-shadow:0 2px 8px rgba(0,0,0,.45);touch-action:none;z-index:3}
+.mask-box.top .mask-handle{background:var(--blue)}
+.mask-handle.nw{left:-15px;top:-15px;cursor:nwse-resize}
+.mask-handle.ne{right:-15px;top:-15px;cursor:nesw-resize}
+.mask-handle.sw{left:-15px;bottom:-15px;cursor:nesw-resize}
+.mask-handle.se{right:-15px;bottom:-15px;cursor:nwse-resize}
+.mask-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mask-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--panel);min-width:0}
+.mask-card h4{margin:0 0 10px;font-size:15px}
+.mask-sliders{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:10px}
+.mask-sliders .field{margin-bottom:4px}
+.mask-sliders label{font-size:12.5px;margin-bottom:0}
+.mask-sliders input[type=range]{min-height:40px}
+@media(max-width:760px){.mask-cards{grid-template-columns:1fr}.mask-stage{width:min(100%,300px)}}
+
+/* ---------- install help (v1.2.1) ---------- */
+.install-card{border:1px solid var(--gold);border-radius:18px;background:var(--gold-soft);
+  padding:18px;margin:14px 0 6px;scroll-margin-top:84px}
+.install-card h3{margin:0 0 4px;font-size:17.5px;display:flex;align-items:center;gap:9px;color:var(--ink)}
+.install-card h3 svg{color:var(--gold2)}
+.install-card .install-lead{margin:0 0 12px;color:var(--muted);font-size:14px}
+.install-card h4{margin:16px 0 6px;font-size:15.5px;color:var(--ink)}
+.install-card ol{margin:0;padding-left:22px;color:var(--muted);font-size:14.5px}
+.install-card ol li{margin:6px 0;padding-left:2px}
+.install-card ol b,.install-card .note b{color:var(--ink)}
+.install-card .menu-key{display:inline-block;border:1px solid var(--line);background:var(--field);
+  border-radius:8px;padding:0 8px;font-weight:800;color:var(--ink);line-height:1.5;white-space:nowrap}
+.install-status{font-size:14px;color:var(--muted);margin:10px 0 0}
+.install-status b{color:var(--emerald)}
+.install-cta{margin-top:12px}
+.install-cta .btn{flex:1 1 100%}
+
+/* ---------- mobile: bottom navigation ---------- */
+@media(max-width:760px){
+  body{padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px)}
+  .wrap{padding:12px 12px 30px}
+  .intro{padding:16px;border-radius:20px}
+  .panel{padding:16px 14px;border-radius:20px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .grid3.compact3{grid-template-columns:1fr 1fr}
+  .grid3.compact3>.field:first-child{grid-column:1/-1}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;gap:2px;
+    padding:7px 8px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--navbg);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    box-shadow:0 -8px 26px rgba(0,0,0,.28)}
+  nav.tabs button{border:none;background:transparent;border-radius:14px;min-height:54px;
+    padding:5px 2px;font-size:11.5px;gap:1px}
+  nav.tabs button svg.ic{width:23px;height:23px}
+  nav.tabs button .n{top:3px;right:calc(50% - 24px);width:17px;height:17px;font-size:10px}
+  nav.tabs button.active{background:var(--gold-soft);color:var(--gold2);box-shadow:none}
+  nav.tabs button.active .n{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+  .btnrow.sticky-cta{position:sticky;bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);
+    z-index:40;background:var(--appbar);backdrop-filter:blur(12px);border:1px solid var(--line);
+    border-radius:18px;padding:10px;box-shadow:var(--shadow);margin:16px 0 4px}
+  .btnrow.sticky-cta .btn{flex:1 1 0}
+  .cands{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr 1fr}
+  .diag{grid-template-columns:1fr 1fr 1fr}
+  .scene-head img{width:96px}
+  .scene .times{grid-template-columns:1fr 1fr}
+  .scene .times .field:last-child{grid-column:1/-1}
+  .radio-cards{grid-template-columns:1fr}
+  .brand-text span{display:none}
+  .brand-text b{font-size:14px}
+  .appbar-in{gap:7px;padding:9px 10px}
+  .appbar .version-badge{display:none}
+  .icon-btn{width:42px;height:44px}
+  .brand-mark{width:36px;height:38px}
+  .seg-control{flex:1 1 100%}
+  .seg-control button{flex:1}
+}
+@media(max-width:380px){
+  .diag{grid-template-columns:1fr 1fr}
+  .scene-head{flex-direction:column}
+  .scene-head img{width:100%;max-height:170px}
+  nav.tabs button{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .prog .bar{transition:none}
+  .panel.active{animation:none}
+  .btn:active,.icon-btn:active{transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5m0 0-4.5 4.5M12 5l4.5 4.5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></symbol>
+<symbol id="i-script" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4M8.5 12h7M8.5 16h5"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5Z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9.2" cy="12" r="2.2"/><circle cx="17.2" cy="17" r="2.2"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></symbol>
+<symbol id="i-install" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6m0 0-2.6-2.6M12 13l2.6-2.6M10.8 18.2h2.4"/></symbol>
+</defs></svg>
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-film"/></svg></div>
+    <div class="brand-text"><b>ရွှေမြန်မာ Recap Studio</b><span>မြန်မာ Movie Recap ဖန်တီးရန်</span></div>
+    <span class="version-badge">v1.2.1</span>
+    <button class="icon-btn" type="button" data-install-open aria-label="ဖုန်းထဲ Install လုပ်ရန်" title="ဖုန်းထဲ Install လုပ်ရန်"><svg class="ic"><use href="#i-install"/></svg></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="အလင်း/အမှောင် ပြောင်းရန်"><svg class="ic"><use href="#i-theme"/></svg></button>
+    <button class="icon-btn" type="button" data-goto="p-settings" aria-label="ဆက်တင်"><svg class="ic"><use href="#i-gear"/></svg></button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="intro">
+    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.2.1</span></h1>
+    <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ် — Key မသုံးရင် ဖိုင်က စက်ထဲကပဲ မထွက်ပါဘူး။</p>
+    <div class="flow">
+      <span><b>၁</b> ကားတင်</span><span><b>၂</b> ဆန်းစစ်</span><span><b>၃</b> Script</span>
+      <span><b>၄</b> အသံ</span><span><b>၅</b> Render</span>
+    </div>
+    <div class="btnrow install-cta">
+      <button class="btn primary" type="button" data-install-open><svg class="ic"><use href="#i-install"/></svg>ဖုန်းထဲ Install လုပ်ရန် — နည်းလမ်းကြည့်မယ်</button>
+    </div>
+    <details class="whatsnew">
+      <summary>v1.2.1 မှာ အသစ်ပါတာများ</summary>
+      <ul>
+        <li><b>ဖုန်းထဲ Install လုပ်နည်း</b> — အပေါ်က ခလုတ် (သို့) ဆက်တင်ထဲမှာ Muse App ထဲက ဖွင့်နည်းနဲ့ Chrome Android မှာ Home Screen ပေါ် Icon တင်နည်း အဆင့်ဆင့် ပါလာပါတယ်။ Browser က Install ခွင့်ပြုရင် ခလုတ်တစ်ချက်နှိပ်ပြီး တိုက်ရိုက် Install လုပ်နိုင်ပါမယ်။</li>
+        <li><b>API Key ကို ဖုန်းထဲမှာ မှတ်ထားနိုင်ပြီ</b> — “ဖုန်းထဲမှာ မှတ်ထားမယ်” ဖွင့်ထားရင် Gemini Key ၅ ခုနဲ့ Claude Key ကို ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး App ပြန်ဖွင့်ရင် အလိုအလျောက် ပြန်တင်ပေးပါမယ်။ ပိတ်ထားရင် ဒီတစ်ကြိမ်ပဲ မှတ်ထားပြီး သိမ်းထားတာတွေ ဖျက်ပါမယ်။</li>
+        <li><b>Blur Mask ၂ ခု (အပေါ် + အောက်)</b> — မူရင်းစာတန်း ဖုံးတဲ့ Mask ကို အပေါ်တစ်ခု၊ အောက်တစ်ခု သီးခြားဖွင့်/ပိတ်၊ Preview ပေါ်မှာ လက်နဲ့ ဆွဲရွှေ့၊ ထောင့်ကိုင်ပြီး ချုံ့/ချဲ့၊ Slider နဲ့လည်း အတိအကျ ညှိနိုင်ပါပြီ။</li>
+        <li><b>Mobile App ပုံစံ အသစ်</b> — ဖုန်းမှာ အောက်ခြေ Navigation နဲ့ အဆင့်တွေ လွယ်လွယ် ပြောင်းနိုင်ပါပြီ။</li>
+        <li><b>ခလုတ်ကြီးကြီး</b> — နှိပ်ရလွယ်တဲ့ Touch Target တွေ၊ အဆင့်ပြညွှန်း (Step Progress) ပါလာပါတယ်။</li>
+        <li><b>အလင်း / အမှောင်</b> — Light / Dark နှစ်မျိုးလုံး ရွေးနိုင်ပြီး စာလုံးအရွယ်လည်း ပြောင်းနိုင်ပါတယ် (ဆက်တင်မှာ)။</li>
+        <li><b>သပ်ရပ်တဲ့ Form တွေ</b> — အဆင့်မြင့် ဆက်တင်တွေကို ခေါက်သိမ်းထားလို့ မျက်နှာပြင် မရှုပ်တော့ပါဘူး။</li>
+        <li>Render က <b>Smooth 720p + 30 FPS</b> ပုံမှန်အတိုင်း မထစ်အောင် ဆက်ထားပါတယ်။</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="stepper" aria-label="အဆင့် တိုးတက်မှု">
+    <div class="step-label"><b id="stepName">အဆင့် ၁ · ကားတင်</b><span id="stepCount">၁ / ၅</span></div>
+    <div class="segs">
+      <span class="seg on" data-seg="p-upload"></span><span class="seg" data-seg="p-analyze"></span>
+      <span class="seg" data-seg="p-script"></span><span class="seg" data-seg="p-voice"></span>
+      <span class="seg" data-seg="p-render"></span>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="အဆင့်များ">
+    <button data-panel="p-upload" class="active"><span class="n">၁</span><svg class="ic"><use href="#i-upload"/></svg>ကားတင်</button>
+    <button data-panel="p-analyze"><span class="n">၂</span><svg class="ic"><use href="#i-scan"/></svg>ဆန်းစစ်</button>
+    <button data-panel="p-script"><span class="n">၃</span><svg class="ic"><use href="#i-script"/></svg>Script</button>
+    <button data-panel="p-voice"><span class="n">၄</span><svg class="ic"><use href="#i-mic"/></svg>အသံ</button>
+    <button data-panel="p-render"><span class="n">၅</span><svg class="ic"><use href="#i-play"/></svg>Render</button>
+    <button data-panel="p-settings"><svg class="ic"><use href="#i-gear"/></svg>ဆက်တင်</button>
+  </nav>
+
+  <!-- ============ 1 UPLOAD ============ -->
+  <section class="panel active" id="p-upload">
+    <h2>၁ · ဗီဒီယိုတင်ပါ</h2>
+    <p class="sub">ဖိုင်တိုက်ရိုက်တင်တာပဲ ရပါတယ် (Link မရပါ)။ ကိုယ်ပိုင်ဖြစ်တဲ့ (သို့) အသုံးပြုခွင့်ရှိတဲ့ ရုပ်သံပဲ သုံးပါ။</p>
+
+    <div class="drop" id="drop">
+      <div class="drop-ic" aria-hidden="true"><svg class="ic"><use href="#i-upload"/></svg></div>
+      <div class="big">ဗီဒီယိုဖိုင် ရွေးပါ</div>
+      <p>MP4 / WebM / MOV — ဖုန်းထဲက ဖိုင်ကို ဒီနေရာ ဆွဲထည့်လို့လည်း ရပါတယ်</p>
+      <button class="btn primary" id="pickBtn" type="button">ဖိုင်ရွေးမယ်</button>
+      <input type="file" id="fileInput" accept="video/*,.mp4,.webm,.mov,.mkv" class="hidden">
+    </div>
+
+    <div class="btnrow">
+      <button class="btn" id="sampleBtn" type="button">နမူနာ (Sample) နဲ့ စမ်းမယ် — API Key မလို</button>
+      <button class="btn danger hidden" id="clearBtn" type="button">ပရောဂျက် အသစ်စမယ်</button>
+    </div>
+    <div class="note" id="sampleNote" hidden><b>နမူနာမုဒ်:</b> Browser က ဖန်တီးထားတဲ့ လှုပ်ရှားပုံရိပ်နဲ့ မြန်မာ Script အသင့်ပါပါတယ်။ အသံအစား စာတန်းထိုးနဲ့ နောက်ခံတေးသံပဲ ပါမယ် — Render အလုပ်လုပ်မလုပ် စမ်းဖို့ပါ။ ကိုယ့်ကားနဲ့ လုပ်ချင်ရင် အပေါ်မှာ ဖိုင်တင်ပါ။</div>
+
+    <div id="previewWrap" hidden>
+      <video class="preview" id="preview" controls playsinline preload="metadata"></video>
+      <div class="meta" id="fileMeta"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="field"><label for="targetSec">Recap ကြာချိန် ရည်မှန်း (စက္ကန့်)</label>
+        <input type="number" id="targetSec" value="95" min="15" max="1800" step="5"></div>
+      <div class="field"><label for="provider">Script ဖန်တီးမယ့် AI</label>
+        <select id="provider">
+          <option value="auto">အလိုအလျောက် (Key ရှိတာ သုံး)</option>
+          <option value="gemini">Gemini အရင်</option>
+          <option value="anthropic">Claude (Anthropic) အရင်</option>
+          <option value="manual">Key မသုံးဘဲ ကိုယ်တိုင် (Prompt ကူးယူ)</option>
+        </select></div>
+    </div>
+
+    <details class="advanced">
+      <summary>အခွင့်အရေး မှတ်တမ်း (Rights) — ရွေးချယ်နိုင်</summary>
+      <div class="advanced-body">
+    <div class="grid3">
+      <div class="field"><label for="rightsOwner">ပိုင်ရှင် / ရင်းမြစ်</label>
+        <input type="text" id="rightsOwner" placeholder="ဥပမာ — ကိုယ်တိုင်ရိုက်ကူး"></div>
+      <div class="field"><label for="rightsLicense">လိုင်စင် / ခွင့်ပြုချက်</label>
+        <input type="text" id="rightsLicense" placeholder="ဥပမာ — ခွင့်ပြုချက်ရပြီး"></div>
+      <div class="field"><label for="rightsNotes">မှတ်ချက်</label>
+        <input type="text" id="rightsNotes" placeholder="အခြား မှတ်သားစရာ"></div>
+    </div>
+      </div>
+    </details>
+    <label class="check"><input type="checkbox" id="rightsConfirm">
+      <span>ဒီရုပ်သံကို အသုံးပြုခွင့် ရှိပါတယ် (ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်/လိုင်စင် ရှိပြီး) လို့ အတည်ပြုပါတယ်။</span></label>
+
+    <div class="btnrow">
+      <button class="btn primary" data-goto="p-analyze" type="button">နောက်အဆင့် — ဆန်းစစ်မယ် →</button>
+    </div>
+    <div class="note">ပရောဂျက်ကို နောက်မှ ပြန်ဖွင့်ချင်ရင် အဆင့် ၅ မှာ <b>Project JSON</b> ထုတ်သိမ်းပြီး ပြန်တင်လို့ရပါတယ်။ ဗီဒီယိုဖိုင်ကိုတော့ ပြန်ရွေးပေးရပါမယ် (Browser က ဖိုင်ကြီးတွေကို သိမ်းမထားပါဘူး)။ API Key ကို “ဖုန်းထဲမှာ မှတ်ထားမယ်” ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး ပြန်ဖွင့်ရင် ပြန်တင်ပေးပါမယ် (အဆင့် ၃ မှာ ပိတ်နိုင်/အကုန်ဖျက်နိုင်ပါတယ်)။</div>
+  </section>
+
+  <!-- ============ 2 ANALYZE ============ -->
+  <section class="panel" id="p-analyze">
+    <h2>၂ · ကားကို ဆန်းစစ်ပါ</h2>
+    <p class="sub">Frame ပုံတွေ ထုတ်ယူပြီး Scene ပြောင်းတဲ့နေရာ၊ ပုံရိပ်ပြောင်းလဲမှု (Energy) နဲ့ အသံအားကို တိုင်းပါတယ်။ ကားရှည်ရင် အချိန်ပိုကြာနိုင်ပါတယ် — ဒီစာမျက်နှာကို ရှေ့မှာပဲ ဖွင့်ထားပါ။</p>
+    <div class="btnrow">
+      <button class="btn primary" id="analyzeBtn" type="button">ဆန်းစစ်မယ်</button>
+      <button class="btn" id="sheetBtn" type="button" disabled>Frame Sheet ပုံ ဒေါင်းလုဒ်</button>
+      <button class="btn" data-goto="p-script" type="button">Script အဆင့်သို့ →</button>
+    </div>
+    <div class="prog" id="prog-analyze">
+      <div class="barwrap"><div class="bar"></div></div>
+      <div class="meta-line"><span class="step"></span><span>ပြီးစီးမှု <b class="pct">0%</b></span>
+        <span>ကြာချိန် <b class="elapsed">0s</b></span>
+        <button class="btn small danger cancel" type="button">ရပ်မယ်</button></div>
+    </div>
+    <div class="log" id="log-analyze"></div>
+    <div id="candWrap"></div>
+  </section>
+
+  <!-- ============ 3 SCRIPT ============ -->
+  <section class="panel" id="p-script">
+    <h2>၃ · မြန်မာ Script ဖန်တီးပါ</h2>
+    <p class="sub">Key ရှိရင် AI က Frame ပုံတွေကြည့်ပြီး မြန်မာစကားပြော Script ရေးပေးပါမယ်။ Key မရှိရင် Prompt ကို ကူးယူပြီး claude.ai / Gemini မှာ မေးကာ အဖြေကို ပြန်ကပ်ထည့်လို့ ရပါတယ်။</p>
+
+    <details class="keys">
+      <summary>API Key များ (မထည့်လည်း ရပါတယ်)</summary>
+      <label class="check" style="margin-bottom:12px"><input type="checkbox" class="remember-keys" id="rememberKeys" checked>
+        <span><b>ဖုန်းထဲမှာ မှတ်ထားမယ်</b> — Gemini Key ၅ ခုနဲ့ Claude Key ကို ဒီဖုန်း/ကွန်ပျူတာရဲ့ Browser ထဲမှာပဲ သိမ်းပြီး App ပြန်ဖွင့်ရင် အလိုအလျောက် ပြန်တင်ပေးပါမယ်။ ပိတ်လိုက်ရင် သိမ်းထားတဲ့ Key တွေ ချက်ချင်းဖျက်ပြီး ဒီတစ်ကြိမ်ဖွင့်ထားတုန်းပဲ မှတ်ထားပါမယ်။</span></label>
+      <div class="note warn"><b>လုံခြုံရေး သတိပြုရန်</b> — Key ကို Server ဆီ မပို့ပါ၊ Project JSON ထဲလည်း မထည့်ပါ၊ သက်ဆိုင်ရာ AI ကုမ္ပဏီ (Gemini/Claude) ဆီကိုပဲ တိုက်ရိုက်ပို့ပါတယ်။ ဒါပေမယ့် ဖုန်း/Browser ကို ဖွင့်သုံးနိုင်တဲ့သူက Key ကို မြင်နိုင်/သုံးနိုင်ပါတယ် — ဖုန်းကို Lock ချထားပါ၊ သူများငှားသုံးရင် အောက်က <b>Key အားလုံး ဖျက်မယ်</b> ကို နှိပ်ပါ။ Chat ထဲမှာ Key မပို့ပါနဲ့။ Gemini Key ၅ ခုအထိ ထည့်နိုင်ပြီး တစ်ခုကုန် (Quota) သွားရင် နောက်တစ်ခုကို အလိုအလျောက် ပြောင်းသုံးပါမယ်။</div>
+      <div class="key-status" id="keyStatus" role="status"></div>
+      <div id="geminiKeys"></div>
+      <div class="grid2">
+        <div class="field"><label for="geminiModel">Gemini Model</label>
+          <input type="text" id="geminiModel" value="gemini-flash-latest" autocomplete="off"></div>
+        <div class="field"><label for="ttsModel">Gemini TTS Model (အသံ)</label>
+          <input type="text" id="ttsModel" value="gemini-2.5-flash-preview-tts" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="anthropicKey">Claude (Anthropic) API Key</label>
+        <div class="key-row"><input type="password" id="anthropicKey" placeholder="sk-ant-…" autocomplete="off">
+        <button class="btn small show-key" type="button" data-show-key="anthropicKey" aria-label="Claude Key ပြရန်/ဖျောက်ရန်">ပြမယ်</button></div></div>
+      <div class="field"><label for="anthropicModel">Claude Model</label>
+        <input type="text" id="anthropicModel" value="claude-sonnet-5-5" autocomplete="off"></div>
+      <div class="btnrow">
+        <button class="btn small" id="testGeminiBtn" type="button">Gemini Key များ စစ်မယ်</button>
+        <button class="btn small" id="testClaudeBtn" type="button">Claude Key စစ်မယ်</button>
+        <button class="btn small danger clear-keys" type="button">Key အားလုံး ဖျက်မယ်</button>
+      </div>
+      <div class="log" id="log-keys"></div>
+    </details>
+
+    <div class="field"><label for="transcript">မူရင်း စကားပြော စာသား (Transcript) — ရှိရင် ကပ်ထည့်ပါ (မရှိလည်း ရပါတယ်)</label>
+      <textarea id="transcript" rows="3" placeholder="ဥပမာ — [00:01:20] …"></textarea></div>
+
+    <div class="btnrow">
+      <button class="btn primary" id="genScriptBtn" type="button">AI နဲ့ Script ဖန်တီးမယ်</button>
+      <button class="btn" id="promptBtn" type="button">Prompt ကြည့်/ကူးယူမယ်</button>
+      <button class="btn" id="addSceneBtn" type="button">Scene ကိုယ်တိုင် ထည့်မယ်</button>
+    </div>
+    <div class="prog" id="prog-script">
+      <div class="barwrap"><div class="bar"></div></div>
+      <div class="meta-line"><span class="step"></span><span>ပြီးစီးမှု <b class="pct">0%</b></span>
+        <span>ကြာချိန် <b class="elapsed">0s</b></span>
+        <button class="btn small danger cancel" type="button">ရပ်မယ်</button></div>
+    </div>
+    <div class="log" id="log-script"></div>
+
+    <div id="promptWrap" hidden>
+      <div class="field"><label for="promptText">Prompt (Frame Sheet ပုံနဲ့အတူ AI ကို ပို့ပါ)</label>
+        <textarea id="promptText" rows="8" readonly></textarea></div>
+      <div class="btnrow">
+        <button class="btn small" id="copyPromptBtn" type="button">Prompt ကူးယူမယ်</button>
+        <button class="btn small" id="sheetBtn2" type="button">Frame Sheet ဒေါင်းလုဒ်</button>
+      </div>
+      <div class="field"><label for="pasteReply">AI ရဲ့ အဖြေ (JSON) ကို ဒီမှာ ကပ်ထည့်ပါ</label>
+        <textarea id="pasteReply" rows="5" placeholder='{"title":"…","description":"…","hashtags":["#…"],"segments":[{"start":0,"text":"…","emotion":"neutral"}]}'></textarea></div>
+      <div class="btnrow"><button class="btn primary" id="importReplyBtn" type="button">အဖြေကို Script အဖြစ် ထည့်မယ်</button></div>
+    </div>
+
+    <details class="advanced">
+      <summary>Title · Description · Hashtag</summary>
+      <div class="advanced-body">
+    <div class="grid2">
+      <div class="field"><label for="titleInput">ခေါင်းစဉ် (Title)</label>
+        <input type="text" id="titleInput" placeholder="ဆွဲဆောင်မှုရှိတဲ့ မြန်မာခေါင်းစဉ်"></div>
+      <div class="field"><label for="tagsInput">Hashtag များ</label>
+        <input type="text" id="tagsInput" placeholder="#ရုပ်ရှင်အကျဉ်းချုပ် #MovieRecap"></div>
+    </div>
+    <div class="field"><label for="descInput">ဖော်ပြချက် (Description)</label>
+      <textarea id="descInput" rows="2"></textarea></div>
+    <div class="btnrow">
+      <button class="btn small" id="copyMetaBtn" type="button">Title + Description + Hashtag ကူးယူမယ်</button>
+      <span class="kv" id="scriptStats"></span>
+    </div>
+      </div>
+    </details>
+
+    <div id="sceneList"></div>
+    <div class="note" id="noScenes">Scene မရှိသေးပါ။ အပေါ်က AI နဲ့ ဖန်တီးပါ၊ Prompt အဖြေ ကပ်ထည့်ပါ၊ ဒါမှမဟုတ် Scene ကိုယ်တိုင် ထည့်ပါ။ အဆင့် ၂ က ပုံတစ်ပုံကို နှိပ်ရင်လည်း Scene အဖြစ် ထည့်ပေးပါမယ်။</div>
+    <div class="btnrow"><button class="btn primary" data-goto="p-voice" type="button">နောက်အဆင့် — အသံ →</button></div>
+  </section>
+
+  <!-- ============ 4 VOICE ============ -->
+  <section class="panel" id="p-voice">
+    <h2>၄ · မြန်မာ အသံထုတ်ပါ</h2>
+    <p class="sub">Gemini Key ရှိရင် Scene တစ်ခုချင်းစီအတွက် မြန်မာအသံ ထုတ်ပေးပါမယ်။ အသံမရရင် တိတ်တဆိတ် အစားမထိုးပါဘူး — အောက်က ရွေးချယ်မှုအတိုင်းပဲ လုပ်ပါမယ်။</p>
+    <div class="grid2">
+      <div class="field"><label for="voicePreset">အသံ ရွေးပါ</label>
+        <select id="voicePreset"></select></div>
+      <div class="field"><label>အသံ စမ်းနားထောင်ရန်</label>
+        <button class="btn" id="voicePreviewBtn" type="button" style="width:100%">အသံစမ်း နားထောင်မယ်</button></div>
+    </div>
+    <div class="note" id="voiceNote">မြန်မာအသံအစစ်က ယောက်ျား/မ ၂ မျိုးပဲ ရှိပြီး Preset တွေက အနိမ့်အမြင့်/အမြန်နှေး ပြောင်းထားတာပါ — လူအသစ် မဟုတ်ပါဘူး။ Gemini TTS မှာ မြန်မာအသံ ရမရက သင့် Key/Model ပေါ် မူတည်ပါတယ်။</div>
+    <div id="voicePreviewAudio"></div>
+
+    <label style="margin-top:6px">အသံထုတ်မရရင် / Key မရှိရင်</label>
+    <div class="radio-cards" id="fallbackCards">
+      <label><input type="radio" name="fallback" value="subs" checked>
+        <span class="card"><b>စာတန်းထိုးသက်သက်</b><span>အသံမပါဘဲ မြန်မာစာတန်းနဲ့ နောက်ခံတေး/မူရင်းအသံ ဆက်တင်အတိုင်း</span></span></label>
+      <label><input type="radio" name="fallback" value="original">
+        <span class="card"><b>မူရင်းအသံ သုံးမယ်</b><span>ကားရဲ့ မူရင်းအသံကို အဓိကထားပြီး စာတန်းထိုး ထည့်မယ်</span></span></label>
+      <label><input type="radio" name="fallback" value="stop">
+        <span class="card"><b>Render မလုပ်ဘဲ ရပ်မယ်</b><span>Scene တိုင်းမှာ အသံရမှ Render လုပ်မယ် (အရင် ပြန်ကြိုးစားပါ)</span></span></label>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn primary" id="ttsAllBtn" type="button">Scene အားလုံး အသံထုတ်မယ်</button>
+      <button class="btn" data-goto="p-render" type="button">Render အဆင့်သို့ →</button>
+    </div>
+    <div class="prog" id="prog-voice">
+      <div class="barwrap"><div class="bar"></div></div>
+      <div class="meta-line"><span class="step"></span><span>ပြီးစီးမှု <b class="pct">0%</b></span>
+        <span>ကြာချိန် <b class="elapsed">0s</b></span>
+        <button class="btn small danger cancel" type="button">ရပ်မယ်</button></div>
+    </div>
+    <div class="log" id="log-voice"></div>
+    <div id="voiceSceneList"></div>
+  </section>
+
+  <!-- ============ 5 RENDER ============ -->
+  <section class="panel" id="p-render">
+    <h2>၅ · နောက်ဆုံးဗီဒီယို Render ထုတ်ပါ</h2>
+    <p class="sub">ပုံရိပ် + မြန်မာအသံ + စာတန်းထိုး + တေး + Logo အားလုံးကို ဒီ App ထဲမှာပဲ ပေါင်းပြီး ဖိုင်တစ်ခု ထုတ်ပေးပါမယ်။ Render က အချိန်အစစ် (Real-time) ကြာပါတယ် — ဥပမာ ၉၅ စက္ကန့် Recap ဆို ၉၅ စက္ကန့်ခန့် ကြာပြီး ဒီစာမျက်နှာကို ရှေ့မှာပဲ ဖွင့်ထားရပါမယ်။</p>
+
+    <div class="grid3 compact3">
+      <div class="field"><label for="ratio">အချိုးအစား (Ratio)</label>
+        <select id="ratio">
+          <option value="9:16" selected>9:16 — TikTok / Reels / Shorts</option>
+          <option value="16:9">16:9 — YouTube</option>
+          <option value="1:1">1:1 — Square</option>
+        </select></div>
+      <div class="field"><label for="quality">အရည်အသွေး</label>
+        <select id="quality">
+          <option value="720" selected>Smooth 720p (အကြံပြု — မထစ်အောင်)</option>
+          <option value="1080">High 1080p (ကြည်လင်၊ စက်အားပိုလို)</option>
+          <option value="480">480p (အမြန်စမ်း)</option>
+        </select></div>
+      <div class="field"><label for="fps">Frame Rate (FPS)</label>
+        <select id="fps">
+          <option value="30" selected>30 FPS (ချောမွေ့)</option>
+          <option value="24">24 FPS (စက်အားသက်သာ)</option>
+        </select></div>
+    </div>
+
+    <div class="mask-editor" id="maskEditor">
+      <h3>မူရင်းစာတန်း ဖုံးရန် Blur Mask ၂ ခု (အပေါ် + အောက်)</h3>
+      <p class="sub2">Preview ပေါ်က အကွက်ကို လက်နဲ့ <b>ဆွဲရွှေ့</b>နိုင်ပြီး ထောင့်က အစက်တွေကို ကိုင်ဆွဲရင် <b>ချုံ့/ချဲ့</b>နိုင်ပါတယ်။ Slider နဲ့လည်း နေရာ/အရွယ် အတိအကျ ညှိနိုင်ပါတယ်။ မြန်မာစာတန်းထိုးက Mask တွေရဲ့ အပေါ်မှာပဲ ပေါ်ပါမယ်။</p>
+      <div class="mask-stage-wrap">
+        <div class="mask-stage" id="maskStage" aria-label="Blur Mask Preview">
+          <canvas id="maskPreviewCanvas" width="360" height="640"></canvas>
+          <div class="mask-box top off" data-mask-box="top"><span class="mask-tag">အပေါ် Mask</span>
+            <span class="mask-handle nw" data-handle="nw"></span><span class="mask-handle ne" data-handle="ne"></span>
+            <span class="mask-handle sw" data-handle="sw"></span><span class="mask-handle se" data-handle="se"></span></div>
+          <div class="mask-box bottom" data-mask-box="bottom"><span class="mask-tag">အောက် Mask</span>
+            <span class="mask-handle nw" data-handle="nw"></span><span class="mask-handle ne" data-handle="ne"></span>
+            <span class="mask-handle sw" data-handle="sw"></span><span class="mask-handle se" data-handle="se"></span></div>
+        </div>
+      </div>
+      <div class="mask-cards" id="maskCards"></div>
+    </div>
+    <details class="advanced">
+      <summary>အဆင့်မြင့် ဆက်တင်များ — Part ခွဲ · စာတန်း · အသံ · တေး/Logo</summary>
+      <div class="advanced-body">
+    <div class="grid2">
+      <div class="field"><label for="partSec">TikTok Part ခွဲရန် (စက္ကန့်၊ 0 = မခွဲဘူး)</label>
+        <input type="number" id="partSec" value="0" min="0" max="600" step="5"></div>
+      <div class="field" id="partPickWrap" hidden><label for="partPick">Render ထုတ်မယ့် Part</label>
+        <select id="partPick"></select></div>
+    </div>
+    <div class="kv" id="partInfo"></div>
+
+    <div class="grid3 compact3">
+      <div class="field"><label for="subStyle">စာတန်းပုံစံ</label>
+        <select id="subStyle">
+          <option value="classic" selected>Classic — အဖြူ၊ နောက်ခံအနက်</option>
+          <option value="yellow">အဝါရောင် ထင်ရှား</option>
+          <option value="minimal">Minimal — အရိပ်သက်သက်</option>
+        </select></div>
+      <div class="field"><label for="subPos">စာတန်း နေရာ</label>
+        <select id="subPos">
+          <option value="bottom" selected>အောက်ပိုင်း</option>
+          <option value="middle">အလယ်</option>
+          <option value="top">အပေါ်ပိုင်း</option>
+        </select></div>
+      <div class="field"><label for="subSize">စာလုံး အရွယ်အစား <span id="subSizeVal">100%</span></label>
+        <input type="range" id="subSize" min="60" max="160" value="100"></div>
+    </div>
+
+    <div>
+      <label class="check"><input type="checkbox" id="normalize" checked>
+        <span><b>အသံအတိုးအကျယ် ညှိမယ်</b> — Compressor နဲ့ အသံမကွဲအောင် ထိန်းမယ်</span></label>
+    </div>
+
+    <div class="grid3 compact3" style="margin-top:14px">
+      <div class="field"><label for="origAudio">မူရင်းအသံ</label>
+        <select id="origAudio">
+          <option value="mute" selected>ပိတ်ထားမယ် (အကြံပြု)</option>
+          <option value="duck">အလွန်တိုးတိုး နောက်ခံ</option>
+          <option value="keep">ပုံမှန် ထားမယ်</option>
+        </select></div>
+      <div class="field"><label for="musicVol">နောက်ခံတေး အသံ <span id="musicVolVal">12%</span></label>
+        <input type="range" id="musicVol" min="0" max="60" value="12"></div>
+      <div class="field"><label for="watermark">Watermark စာသား</label>
+        <input type="text" id="watermark" placeholder="ဥပမာ — ရွှေမြန်မာ Studio"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="musicInput">နောက်ခံတေး ဖိုင် (MP3/WAV)</label>
+        <input type="file" id="musicInput" accept="audio/*"></div>
+      <div class="field"><label for="logoInput">Logo ပုံ (PNG/JPG)</label>
+        <input type="file" id="logoInput" accept="image/*"></div>
+    </div>
+      </div>
+    </details>
+    <div class="kv" id="renderPlan"></div>
+    <div class="note warn"><b>မထစ်အောင် သတိပြုရန်</b> — Render ထုတ်နေချိန်မှာ ဒီ App ကို ရှေ့မှာပဲ ဖွင့်ထားပါ၊ တခြား App တွေ ပိတ်ထားပါ။ ဖုန်းစက်အားနည်းရင် <b>Smooth 720p</b> နဲ့ <b>24 FPS</b> ကို ရွေးပါ။</div>
+
+    <div class="btnrow sticky-cta">
+      <button class="btn primary" id="renderBtn" type="button" style="font-size:16px;padding:12px 22px">Render ထုတ်မယ်</button>
+      <button class="btn" id="thumbBtn" type="button">Thumbnail ပုံ ထုတ်မယ်</button>
+    </div>
+    <div class="prog" id="prog-render">
+      <div class="barwrap"><div class="bar"></div></div>
+      <div class="meta-line"><span class="step"></span><span>ပြီးစီးမှု <b class="pct">0%</b></span>
+        <span>ကြာချိန် <b class="elapsed">0s</b></span><span>ကျန်ချိန် <b class="eta">—</b></span>
+        <button class="btn small danger cancel" type="button">ရပ်မယ်</button></div>
+    </div>
+    <div class="log" id="log-render"></div>
+    <canvas class="render" id="renderCanvas" width="720" height="1280"></canvas>
+    <div class="diag" id="diag-render" hidden></div>
+
+    <h3 style="margin:20px 0 10px;font-size:16px">ထွက်လာတဲ့ ဖိုင်များ</h3>
+    <div id="outputs"><div class="note">Render ထုတ်ပြီးရင် ဒီမှာ ကြည့်ပြီး ဒေါင်းလုဒ် လုပ်နိုင်ပါမယ်။ တခြား Ratio လိုချင်ရင် Ratio ပြောင်းပြီး ထပ် Render ထုတ်ပါ — ဖိုင်တွေ ဒီမှာ စုနေပါမယ်။</div></div>
+
+    <h3 style="margin:20px 0 10px;font-size:16px">အပိုဖိုင်များ ထုတ်ရန်</h3>
+    <div class="btnrow">
+      <button class="btn small" id="exportSrt" type="button">SRT စာတန်း</button>
+      <button class="btn small" id="exportScript" type="button">Script စာသား</button>
+      <button class="btn small" id="exportTimeline" type="button">Timeline JSON</button>
+      <button class="btn small" id="exportProject" type="button">Project JSON (ပြန်ဖွင့်ရန်)</button>
+      <button class="btn small" id="importProjectBtn" type="button">Project JSON ပြန်တင်မယ်</button>
+      <input type="file" id="importProjectInput" accept="application/json,.json" class="hidden">
+    </div>
+    <div class="note warn"><b>Browser ကန့်သတ်ချက်:</b> MP4 ထုတ်လို့ရမရက သင့် Browser ပေါ် မူတည်ပါတယ် — မရရင် WebM ဖိုင် ထုတ်ပေးပြီး ရှင်းရှင်းလင်းလင်း မှတ်သားပြပါမယ် (TikTok/YouTube က WebM ကို လက်ခံပါတယ်၊ ဒါပေမယ့် ဖုန်းတချို့မှာ MP4 က ပိုအဆင်ပြေပါတယ်)။ ဖိုင်အရမ်းကြီးရင် (ဥပမာ ၁ GB ကျော်) ဖုန်းမှတ်ဉာဏ် မလောက်နိုင်ပါ။ AI Key အစစ်နဲ့ စမ်းသပ်မှုကိုတော့ သင့်ရဲ့ Key နဲ့မှ အတည်ပြုနိုင်ပါမယ်။</div>
+  </section>
+
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="panel" id="p-settings">
+    <h2>ဆက်တင်</h2>
+    <p class="sub">အသွင်အပြင်၊ စာလုံးအရွယ်နဲ့ App အကြောင်း ဒီမှာ ပြောင်းနိုင်ပါတယ်။</p>
+
+    <div class="version-hero">
+      <div><div class="v-num">v1.2.1</div><p>ရွှေမြန်မာ Recap Studio</p></div>
+      <p>ဖုန်းထဲ Install လုပ်နည်း လမ်းညွှန် ပါလာပါပြီ။ API Key ကို ဖုန်းထဲမှာ မှတ်ထားနိုင်ပြီး အပေါ်/အောက် Blur Mask ၂ ခုကို ဆွဲရွှေ့ ချုံ့/ချဲ့နိုင်ပါတယ်။</p>
+    </div>
+
+    <div class="install-card" id="installCard">
+      <h3 tabindex="-1" id="installHeading"><svg class="ic"><use href="#i-install"/></svg>ဖုန်းထဲ Install လုပ်ရန်</h3>
+      <p class="install-lead">ဒီ App ကို ဖုန်း Home Screen ပေါ်မှာ Icon အဖြစ် တင်ထားရင် နောက်တစ်ခါ တစ်ချက်နှိပ်ပြီး တန်းဖွင့်နိုင်ပါမယ်။ သုံးနေတဲ့နေရာပေါ် မူတည်ပြီး အောက်က နည်းလမ်းတစ်ခုကို လိုက်လုပ်ပါ။</p>
+
+      <div class="btnrow install-cta" id="installBtnRow" hidden>
+        <button class="btn primary" id="installNowBtn" type="button"><svg class="ic"><use href="#i-install"/></svg>အခု Install လုပ်မယ်</button>
+      </div>
+      <p class="install-status" id="installStatus" role="status" aria-live="polite"></p>
+
+      <h4>နည်းလမ်း ၁ · Muse App ထဲက သုံးနေရင်</h4>
+      <ol>
+        <li>ဒီ App (Space) ကို Muse ထဲမှာ ဖွင့်ထားပါ။</li>
+        <li>အပေါ်ဘက်မှာ <span class="menu-key">⋮</span> Menu (သို့) <b>Share</b> ခလုတ် ရှိရင် နှိပ်ပြီး <b>Add to Home screen / Install</b> ဆိုတာ ပါရင် ရွေးပါ။</li>
+        <li>အဲဒီရွေးချယ်စရာ မပါရင် Muse ရဲ့ <b>Sidebar / Spaces</b> ထဲမှာ ဒီ App ကို ထားပြီး (Pin လုပ်နိုင်ရင် Pin လုပ်ပြီး) အဲဒီကနေ ပြန်ဖွင့်ပါ — Muse ထဲမှာတော့ ဒါက အမြန်ဆုံး နည်းလမ်းပါ။</li>
+        <li>Home Screen Icon လိုချင်ရင် အောက်က <b>နည်းလမ်း ၂ (Chrome)</b> ကို သုံးပါ။</li>
+      </ol>
+
+      <h4>နည်းလမ်း ၂ · Chrome (Android) နဲ့ Install လုပ်ရန်</h4>
+      <ol>
+        <li>ဒီ App ရဲ့ <b>Link ကို Chrome မှာ ဖွင့်ပါ</b> (Muse ထဲက Share / Copy Link နဲ့ ကူးယူပြီး Chrome မှာ ကပ်ထည့်ပါ)။</li>
+        <li>Chrome ရဲ့ ညာဘက်အပေါ်ထောင့်က <span class="menu-key">⋮</span> Menu ကို နှိပ်ပါ။</li>
+        <li><b>Add to Home screen</b> (သို့) <b>Install app</b> ကို ရွေးပါ။</li>
+        <li>အမည်ကို စစ်ပြီး <b>Add / Install</b> ကို နှိပ်ကာ အတည်ပြုပါ။</li>
+        <li>ဖုန်း <b>Home Screen ပေါ်မှာ Icon ပေါ်လာပါမယ်</b> — နောက်ဆို အဲဒီ Icon ကိုနှိပ်ပြီး App လို တန်းဖွင့်နိုင်ပါပြီ။</li>
+      </ol>
+
+      <div class="note warn"><b>သိထားရန်</b> — ဒါက Play Store က ဒေါင်းလုဒ်လုပ်တဲ့ <b>APK App မဟုတ်ပါဘူး</b>၊ Browser က ဖန်တီးပေးတဲ့ <b>Web App / Shortcut Icon</b> ပါ။ Script နဲ့ အသံ (Gemini / TTS) သုံးဖို့ <b>Internet လိုပါတယ်</b>။ API Key ကို သိမ်းထားတာက <b>သုံးခဲ့တဲ့ Browser ထဲမှာပဲ</b> ဖြစ်လို့ Icon ကနေ ဖွင့်တဲ့အခါ Key မပေါ်ရင် အဆင့် ၃ မှာ တစ်ခါ ပြန်ထည့်ပေးပါ၊ ပြီးရင် အဲဒီ Browser/Icon ထဲမှာပဲ ဆက်မှတ်ထားပေးပါမယ် — Browser ပြောင်းမသုံးပါနဲ့။</div>
+    </div>
+
+    <div class="set-row">
+      <div class="set-text"><b>အလင်း / အမှောင် (Theme)</b><span>ဖုန်းဆက်တင်အတိုင်း (Auto)၊ အလင်း (Light)၊ အမှောင် (Dark)</span></div>
+      <div class="seg-control" role="group" aria-label="Theme ရွေးရန်">
+        <button type="button" data-theme-choice="auto" class="active">Auto</button>
+        <button type="button" data-theme-choice="light">အလင်း</button>
+        <button type="button" data-theme-choice="dark">အမှောင်</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <div class="set-text"><b>စာလုံး အရွယ်အစား</b><span>မြန်မာစာ ဖတ်ရလွယ်အောင် ကြီးထားနိုင်ပါတယ်</span></div>
+      <div class="seg-control" role="group" aria-label="စာလုံးအရွယ် ရွေးရန်">
+        <button type="button" data-font-choice="normal" class="active">ပုံမှန်</button>
+        <button type="button" data-font-choice="large">ကြီး</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <div class="set-text"><b>Render ပုံမှန် ဆက်တင်</b><span>Smooth 720p · 30 FPS — မထစ်အောင် အကြံပြုထားပါတယ်။ အဆင့် ၅ မှာ ပြောင်းနိုင်ပါတယ်။</span></div>
+      <button class="btn small" type="button" data-goto="p-render">Render သို့ →</button>
+    </div>
+    <div class="set-row">
+      <div class="set-text"><b>API Key များ</b><span>Gemini Key ၅ ခုအထိ + Claude Key — အဆင့် ၃ (Script) ထဲမှာ ထည့်ရပါတယ်။ “ဖုန်းထဲမှာ မှတ်ထားမယ်” ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပါတယ်။</span></div>
+      <button class="btn small" type="button" data-goto="p-script">Script သို့ →</button>
+    </div>
+
+    <div class="set-row">
+      <div class="set-text"><b>ဖုန်းထဲမှာ Key မှတ်ထားမယ်</b><span>ဖွင့်ထားရင် ပြန်ဖွင့်တိုင်း Key ပြန်တင်ပေးပါမယ်။ ပိတ်ရင် သိမ်းထားတာ ဖျက်ပါမယ်။ ဖုန်းဖွင့်သုံးနိုင်တဲ့သူ Key ကို မြင်နိုင်ပါတယ်။</span></div>
+      <label class="check" style="flex:0 0 auto"><input type="checkbox" class="remember-keys" checked><span>မှတ်ထားမယ်</span></label>
+      <button class="btn small danger clear-keys" type="button">Key အားလုံး ဖျက်မယ်</button>
+    </div>
+    <h3 style="margin:22px 0 8px">v1.2.1 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <ul class="changelog">
+      <li><b>ဖုန်းထဲ Install လုပ်နည်း လမ်းညွှန်</b> — အပေါ်ဘား Icon၊ ပင်မစာမျက်နှာက “ဖုန်းထဲ Install လုပ်ရန်” ခလုတ်နဲ့ ဆက်တင်ထဲမှာ Muse App ထဲက ဖွင့်နည်း၊ Chrome Android မှာ <b>⋮ Menu → Add to Home screen / Install app</b> အဆင့်ဆင့် ပါပါတယ်။ Browser က Install ခွင့်ပြုရင် “အခု Install လုပ်မယ်” ခလုတ် ပေါ်လာပြီး တိုက်ရိုက် Install လုပ်နိုင်ပါမယ်။ ဒါက Play Store APK မဟုတ်ဘဲ Web App Shortcut ဖြစ်ကြောင်း၊ Internet လိုကြောင်း၊ API Key က သုံးတဲ့ Browser ထဲမှာပဲ သိမ်းကြောင်းလည်း ရှင်းပြထားပါတယ်။</li>
+    </ul>
+    <h3 style="margin:22px 0 8px">v1.2.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <ul class="changelog">
+      <li><b>API Key ဖုန်းထဲမှာ မှတ်ထားနိုင်ပြီ</b> — “ဖုန်းထဲမှာ မှတ်ထားမယ်” (ပုံမှန်ဖွင့်ထား) နဲ့ Gemini ၅ ခု + Claude Key ကို ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး ပြန်ဖွင့်ရင် အလိုအလျောက် ပြန်တင်ပေးပါတယ်။ Key ပြရန်/ဖျောက်ရန် ခလုတ်၊ <b>Key အားလုံး ဖျက်မယ်</b> ခလုတ် ပါပြီး Project JSON ထဲ Key လုံးဝ မပါပါ။ ပိတ်ထားရင် ဒီတစ်ကြိမ်ပဲ မှတ်ထားပါတယ်။</li>
+      <li><b>Blur Mask ၂ ခု</b> — အပေါ် Mask နဲ့ အောက် Mask သီးခြား ဖွင့်/ပိတ်နိုင်ပြီး Preview ပေါ်မှာ ဆွဲရွှေ့၊ ထောင့်ကိုင်ပြီး ချုံ့/ချဲ့၊ X/Y/အကျယ်/အမြင့် Slider၊ ဖုံးအားနဲ့ Blur အား၊ တစ်ခုချင်း Reset ပါပါတယ်။ အောက် Mask က ပုံမှန်ဖွင့်ထားပြီး အပေါ် Mask က ပုံမှန်ပိတ်ထားပါတယ်။</li>
+      <li>Render က <b>Smooth 720p · 30 FPS</b> ပုံမှန်အတိုင်းပဲ ဖြစ်ပြီး Mask ၂ ခုလုံးကို ပေါ့ပါးတဲ့ နည်းနဲ့ ဖုံးလို့ မထစ်အောင် ထိန်းထားပါတယ်။</li>
+      <li><b>Mobile-first UI</b> — ဖုန်းမှာ အောက်ခြေ Navigation (ကားတင် · ဆန်းစစ် · Script · အသံ · Render · ဆက်တင်) နဲ့ အပေါ်မှာ App Bar အမြဲကပ်နေပါတယ်။</li>
+      <li><b>အဆင့်ပြညွှန်း</b> — ဘယ်အဆင့်မှာ ရောက်နေလဲ၊ ဘယ်အဆင့်တွေ ပြီးပြီလဲ တစ်ချက်ကြည့် သိနိုင်ပါတယ်။</li>
+      <li><b>ခလုတ်ကြီးကြီး (48px+)</b> — နှိပ်ရလွယ်ပြီး စာထည့်တဲ့နေရာတွေမှာ ဖုန်းက အလိုအလျောက် Zoom မလုပ်တော့ပါဘူး။</li>
+      <li><b>Light / Dark + စာလုံးအရွယ်</b> — ဆက်တင်မှာ ကိုယ်ကြိုက်သလို ပြောင်းနိုင်ပါတယ်။</li>
+      <li><b>ခေါက်သိမ်းနိုင်တဲ့ ဆက်တင်များ</b> — API Key၊ စာတန်း/အသံ အဆင့်မြင့်ဆက်တင်တွေကို ခေါက်ထားလို့ မျက်နှာပြင် သပ်ရပ်သွားပါတယ်။</li>
+      <li><b>Render ခလုတ် ကပ်နေမယ်</b> — Render အဆင့်မှာ အဓိက ခလုတ်က ဖုန်းမျက်နှာပြင် အောက်နားမှာ အမြဲမြင်နေရပါတယ်။</li>
+      <li>အလုပ်လုပ်ပုံ အားလုံး (ဆန်းစစ် · Script · အသံ · Render) အရင်အတိုင်းပဲ ဖြစ်ပြီး <b>Smooth 720p / 30 FPS</b> မထစ်တဲ့ ပြင်ဆင်ချက်လည်း ဆက်ပါပါတယ်။</li>
+    </ul>
+    <div class="note">ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေးကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။ ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။</div>
+    <div class="btnrow"><button class="btn primary" type="button" data-goto="p-upload">ကားတင်ရန် ပြန်သွားမယ်</button></div>
+  </section>
+
+  <footer>ရွှေမြန်မာ Recap Studio v1.2.1 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
+  ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေးကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
+</div>
+
+<video id="workVideo" playsinline preload="auto" style="display:none"></video>
+<video id="workVideo2" playsinline preload="auto" muted style="display:none"></video>
+<script>
+"use strict";
+/* ================= helpers ================= */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(sec){sec=Math.max(0,Math.round(sec||0));var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function fmtSize(b){if(!b&&b!==0)return"—";if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1)+" KB";
+  if(b<1073741824)return (b/1048576).toFixed(1)+" MB";return (b/1073741824).toFixed(2)+" GB"}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function nowT(){var d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0")}
+function logLine(id,msg){var el=$(id);if(!el)return;el.classList.add("on");
+  el.innerHTML+='<span class="t">'+nowT()+'</span> '+esc(msg)+"\n";el.scrollTop=el.scrollHeight}
+function downloadBlob(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+function downloadText(text,name,type){downloadBlob(new Blob([text],{type:type||"text/plain;charset=utf-8"}),name)}
+function safeName(s){return String(s||"recap").replace(/[^\w\u1000-\u109F-]+/g,"_").slice(0,50)||"recap"}
+
+/* progress controller */
+function makeProg(id){
+  var root=$(id),bar=$(".bar",root),pct=$(".pct",root),step=$(".step",root),el=$(".elapsed",root),eta=$(".eta",root);
+  var timer=null,t0=0;
+  return{
+    start:function(msg){root.classList.add("on");t0=Date.now();this.set(0,msg);
+      clearInterval(timer);var self=this;timer=setInterval(function(){el.textContent=Math.round((Date.now()-t0)/1000)+"s"},500);el.textContent="0s"},
+    set:function(p,msg){p=clamp(p,0,100);bar.style.width=p+"%";pct.textContent=Math.round(p)+"%";if(msg)step.textContent=msg;
+      if(eta){if(p>2&&p<100){var used=(Date.now()-t0)/1000;eta.textContent="~"+Math.max(0,Math.round(used/p*(100-p)))+"s"}else eta.textContent=p>=100?"0s":"—"}},
+    done:function(msg){this.set(100,msg);clearInterval(timer)},
+    stop:function(msg){if(msg)step.textContent=msg;clearInterval(timer)},
+    hide:function(){root.classList.remove("on");clearInterval(timer)}
+  };
+}
+var progAnalyze=makeProg("#prog-analyze"),progScript=makeProg("#prog-script"),
+    progVoice=makeProg("#prog-voice"),progRender=makeProg("#prog-render");
+
+/* ================= state ================= */
+var CPS=21.6; /* Burmese chars per second */
+var S={
+  file:null,url:null,duration:0,width:0,height:0,sample:false,
+  candidates:[],scenes:[],activeKey:0,
+  musicFile:null,musicBuf:null,logoImg:null,outputs:[],
+  cancel:{analyze:false,script:false,tts:false,render:false},
+  abort:{script:null,tts:null},
+  audioCtx:null,origSource:null,rendering:false,analyzing:false
+};
+var workVideo=$("#workVideo"),workVideo2=$("#workVideo2"),preview=$("#preview");
+
+var PRESETS=[
+ ["m_narrator","ယောက်ျား ၁ · ပုံမှန် ဇာတ်ကြေညာသူ","Charon",0],
+ ["m_deep","ယောက်ျား ၂ · အသံနက် အေးအေး (trailer)","Orus",-8],
+ ["m_young","ယောက်ျား ၃ · လူငယ် တက်ကြွ","Puck",10],
+ ["m_fast","ယောက်ျား ၄ · မြန်မြန် (TikTok)","Fenrir",22],
+ ["m_story","ယောက်ျား ၅ · ပုံပြင်ပြောသူ နှေးနှေး","Enceladus",-12],
+ ["f_narrator","မ ၁ · ပုံမှန် ဇာတ်ကြေညာသူ","Kore",0],
+ ["f_soft","မ ၂ · နူးညံ့ ညင်သာ","Leda",-8],
+ ["f_bright","မ ၃ · တောက်ပ ရွှင်လန်း","Aoede",8],
+ ["f_fast","မ ၄ · မြန်မြန် (TikTok)","Zephyr",20],
+ ["f_deep","မ ၅ · အသံနိမ့် လေးနက်","Umbriel",-6],
+ ["k_girl","ကလေး · မိန်းကလေး (အသံမြင့်)","Leda",6],
+ ["k_boy","ကလေး · ယောက်ျားလေး (အသံမြင့်)","Puck",8],
+ ["k_baby","ကလေးငယ် · ချစ်စရာ နှေးနှေး","Aoede",-8],
+ ["k_teacher","ဆရာမ · ကလေးကို ပြောသလို ရှင်းရှင်း","Kore",-4]
+];
+var EMOTIONS=["neutral","excited","tense","sad","happy","fearful","angry","calm","mysterious","dramatic","romantic","funny"];
+var EMOTION_MY={neutral:"ပုံမှန်",excited:"စိတ်လှုပ်ရှား",tense:"တင်းမာ",sad:"ဝမ်းနည်း",happy:"ပျော်ရွှင်",fearful:"ကြောက်ရွံ့",
+  angry:"ဒေါသ",calm:"အေးဆေး",mysterious:"လျှို့ဝှက်",dramatic:"ဇာတ်ရှိန်",romantic:"အချစ်",funny:"ရယ်စရာ"};
+
+/* tabs + step progress (v1.2.1 mobile UI) */
+var STEP_ORDER=["p-upload","p-analyze","p-script","p-voice","p-render"];
+var STEP_NAMES={"p-upload":"အဆင့် ၁ · ကားတင်","p-analyze":"အဆင့် ၂ · ဆန်းစစ်",
+  "p-script":"အဆင့် ၃ · Script","p-voice":"အဆင့် ၄ · အသံ","p-render":"အဆင့် ၅ · Render",
+  "p-settings":"ဆက်တင်"};
+var STEP_NUMS=["၁","၂","၃","၄","၅"];
+var lastStep="p-upload";
+function gotoPanel(id){
+  $$("#tabs button").forEach(function(b){b.classList.toggle("active",b.dataset.panel===id)});
+  $$(".panel").forEach(function(p){p.classList.toggle("active",p.id===id)});
+  var idx=STEP_ORDER.indexOf(id);
+  if(idx>=0)lastStep=id;
+  var cur=STEP_ORDER.indexOf(lastStep);
+  $$(".stepper .seg").forEach(function(seg,i){
+    seg.classList.toggle("on",i===cur&&idx>=0);
+    if(i<cur)seg.classList.add("done");
+  });
+  var nameEl=$("#stepName"),countEl=$("#stepCount");
+  if(nameEl)nameEl.textContent=STEP_NAMES[id]||"";
+  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.2.1";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$("#tabs button").forEach(function(b){b.addEventListener("click",function(){gotoPanel(b.dataset.panel)})});
+$$("[data-goto]").forEach(function(b){b.addEventListener("click",function(){gotoPanel(b.dataset.goto)})});
+function markDone(id){
+  var b=$('#tabs button[data-panel="'+id+'"]');if(b)b.classList.add("done");
+  var seg=$('.stepper .seg[data-seg="'+id+'"]');if(seg)seg.classList.add("done");
+}
+/* install help (v1.2.1): real prompt only when the browser offers it */
+var deferredInstallPrompt=null;
+function setInstallStatus(html){
+  var el=$("#installStatus");if(el)el.innerHTML=html||"";
+}
+function openInstallHelp(){
+  gotoPanel("p-settings");
+  setTimeout(function(){
+    var card=$("#installCard"),head=$("#installHeading");
+    if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+    if(head)head.focus({preventScroll:true});
+  },80);
+}
+$$("[data-install-open]").forEach(function(b){
+  b.addEventListener("click",openInstallHelp);
+});
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  var row=$("#installBtnRow");if(row)row.hidden=false;
+  setInstallStatus("ဒီ Browser က Install လုပ်ခွင့် ပေးထားပါတယ် — အပေါ်က <b>“အခု Install လုပ်မယ်”</b> ကို နှိပ်ပါ။");
+});
+window.addEventListener("appinstalled",function(){
+  deferredInstallPrompt=null;
+  var row=$("#installBtnRow");if(row)row.hidden=true;
+  setInstallStatus("<b>Install လုပ်ပြီးပါပြီ</b> — ဖုန်း Home Screen ပေါ်က Icon ကနေ ဖွင့်နိုင်ပါပြီ။");
+});
+(function(){
+  var btn=$("#installNowBtn");
+  if(btn)btn.addEventListener("click",function(){
+    if(!deferredInstallPrompt){
+      setInstallStatus("ဒီ Browser က တိုက်ရိုက် Install ခွင့် မပေးသေးပါဘူး — အောက်က အဆင့်တွေအတိုင်း <b>⋮ Menu → Add to Home screen / Install app</b> နဲ့ လုပ်ပါ။");
+      return;
+    }
+    var promptEvent=deferredInstallPrompt;
+    deferredInstallPrompt=null;
+    btn.disabled=true;
+    promptEvent["prompt"](); /* BeforeInstallPromptEvent API, not window dialog */
+    if(promptEvent.userChoice&&promptEvent.userChoice.then){
+      promptEvent.userChoice.then(function(choice){
+        btn.disabled=false;
+        var row=$("#installBtnRow");if(row)row.hidden=true;
+        if(choice&&choice.outcome==="accepted"){
+          setInstallStatus("<b>Install လုပ်နေပါပြီ</b> — ပြီးရင် Home Screen ပေါ်မှာ Icon ပေါ်လာပါမယ်။");
+        }else{
+          setInstallStatus("Install မလုပ်သေးပါဘူး — နောက်မှ လုပ်ချင်ရင် အောက်က အဆင့်တွေအတိုင်း <b>⋮ Menu → Add to Home screen / Install app</b> နဲ့ လုပ်နိုင်ပါတယ်။");
+        }
+      }).catch(function(){btn.disabled=false});
+    }else{
+      btn.disabled=false;
+    }
+  });
+  var standalone=false;
+  try{standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}catch(e){}
+  if(standalone){
+    setInstallStatus("<b>Install လုပ်ပြီးသား Icon ကနေ ဖွင့်ထားတာပါ</b> — ဒီအတိုင်း ဆက်သုံးနိုင်ပါပြီ။");
+  }
+})();
+/* theme + font size (in-memory only) */
+var themeChoice="auto";
+function setTheme(choice){
+  themeChoice=choice;
+  if(choice==="auto")document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme",choice);
+  $$("[data-theme-choice]").forEach(function(b){
+    b.classList.toggle("active",b.dataset.themeChoice===choice);
+    b.setAttribute("aria-pressed",b.dataset.themeChoice===choice?"true":"false");
+  });
+}
+$$("[data-theme-choice]").forEach(function(b){
+  b.addEventListener("click",function(){setTheme(b.dataset.themeChoice)});
+});
+$("#themeBtn").addEventListener("click",function(){
+  setTheme(themeChoice==="auto"?"light":themeChoice==="light"?"dark":"auto");
+});
+$$("[data-font-choice]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(b.dataset.fontChoice==="large")document.documentElement.setAttribute("data-font","large");
+    else document.documentElement.removeAttribute("data-font");
+    $$("[data-font-choice]").forEach(function(x){
+      x.classList.toggle("active",x===b);
+      x.setAttribute("aria-pressed",x===b?"true":"false");
+    });
+  });
+});
+
+/* gemini key inputs */
+(function(){
+  var wrap=$("#geminiKeys"),html="";
+  for(var i=0;i<5;i++){
+    html+='<div class="field"><label for="gkey'+i+'">Gemini API Key '+(i+1)+(i===0?"":" (အပို)")+'</label>'+
+      '<div class="key-row"><input type="password" id="gkey'+i+'" placeholder="AIza…" autocomplete="off">'+
+      '<button class="btn small show-key" type="button" data-show-key="gkey'+i+'" aria-label="Gemini Key '+(i+1)+' ပြရန်/ဖျောက်ရန်">ပြမယ်</button></div></div>';
+  }
+  wrap.innerHTML=html;
+  var sel=$("#voicePreset");
+  sel.innerHTML=PRESETS.map(function(p){return '<option value="'+p[0]+'">'+esc(p[1])+"</option>"}).join("");
+})();
+function geminiKeys(){
+  var out=[],seen={};
+  for(var i=0;i<5;i++){var v=$("#gkey"+i).value.trim().replace(/^["']|["']$/g,"");
+    if(v&&!seen[v]){seen[v]=1;out.push({n:i+1,key:v})}}
+  return out;
+}
+function anthropicKey(){return $("#anthropicKey").value.trim().replace(/^["']|["']$/g,"")}
+
+/* ================= API keys on this phone only (v1.2.1) =================
+   Opt-in (default ON, user asked for on-phone storage): keys live in this
+   browser's localStorage on this device only. Never exported, never sent
+   anywhere except the provider API calls below. OFF = memory only. */
+var KEY_STORE="shweMyanmarRecapStudio.apiKeys.v1";
+var KEY_PREF="shweMyanmarRecapStudio.rememberKeys.v1";
+function lsGet(k){try{return window.localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{window.localStorage.setItem(k,v);return true}catch(e){return false}}
+function lsDel(k){try{window.localStorage.removeItem(k)}catch(e){}}
+function rememberKeysOn(){var t=$("#rememberKeys");return !t||t.checked}
+function keyCounts(){
+  var g=0;for(var i=0;i<5;i++)if($("#gkey"+i).value.trim())g++;
+  return{gemini:g,claude:$("#anthropicKey").value.trim()?1:0};
+}
+function updateKeyStatus(msg){
+  var el=$("#keyStatus");if(!el)return;
+  if(msg){el.innerHTML=msg;return}
+  var c=keyCounts();
+  if(rememberKeysOn()){
+    el.innerHTML=(c.gemini||c.claude)
+      ?"ဖုန်းထဲမှာ မှတ်ထားပြီး — Gemini Key <b>"+c.gemini+"</b> ခု"+(c.claude?" + Claude Key <b>၁</b> ခု":"")+" · App ပြန်ဖွင့်ရင် အလိုအလျောက် ပြန်တင်ပေးပါမယ်။"
+      :"“ဖုန်းထဲမှာ မှတ်ထားမယ်” ဖွင့်ထားပါတယ် — Key ထည့်လိုက်တာနဲ့ ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပါမယ်။";
+  }else{
+    el.innerHTML="မှတ်ထားတာ ပိတ်ထားပါတယ် — Key က ဒီတစ်ကြိမ်ဖွင့်ထားတုန်းပဲ ရှိပြီး သိမ်းထားတာ မရှိပါ။";
+  }
+}
+function saveKeysToPhone(){
+  if(!rememberKeysOn())return;
+  var data={gemini:[],anthropic:$("#anthropicKey").value.trim(),savedAt:new Date().toISOString()};
+  for(var i=0;i<5;i++)data.gemini.push($("#gkey"+i).value.trim());
+  if(!lsSet(KEY_STORE,JSON.stringify(data)))
+    updateKeyStatus("ဖုန်း Browser ထဲ သိမ်းမရပါ (Browser က ပိတ်ထားနိုင်ပါတယ်) — Key က ဒီတစ်ကြိမ်ပဲ ရှိပါမယ်။");
+  else updateKeyStatus();
+}
+function restoreKeysFromPhone(){
+  var pref=lsGet(KEY_PREF);
+  var on=pref!=="0"; /* default ON: user asked to store on the phone */
+  $$(".remember-keys").forEach(function(t){t.checked=on});
+  if(!on){lsDel(KEY_STORE);updateKeyStatus();return}
+  try{
+    var data=JSON.parse(lsGet(KEY_STORE)||"null");
+    if(data){
+      (data.gemini||[]).slice(0,5).forEach(function(v,i){if(v)$("#gkey"+i).value=v});
+      if(data.anthropic)$("#anthropicKey").value=data.anthropic;
+      var c=keyCounts();
+      if(c.gemini||c.claude){
+        updateKeyStatus("ဖုန်းထဲမှာ သိမ်းထားတဲ့ Key ပြန်တင်ပြီးပါပြီ — Gemini <b>"+c.gemini+"</b> ခု"+
+          (c.claude?" + Claude <b>၁</b> ခု":"")+" (•••• ဖျောက်ထားပါတယ်၊ “ပြမယ်” နှိပ်မှ မြင်ရပါမယ်)။");
+        return;
+      }
+    }
+  }catch(e){}
+  updateKeyStatus();
+}
+function clearAllKeys(){
+  for(var i=0;i<5;i++){$("#gkey"+i).value="";$("#gkey"+i).type="password"}
+  $("#anthropicKey").value="";$("#anthropicKey").type="password";
+  $$("[data-show-key]").forEach(function(b){b.textContent="ပြမယ်"});
+  lsDel(KEY_STORE);
+  updateKeyStatus("Key အားလုံး ဖျက်ပြီးပါပြီ — ဖုန်းထဲမှာ သိမ်းထားတာ မရှိတော့ပါ။");
+}
+$$(".remember-keys").forEach(function(t){
+  t.addEventListener("change",function(){
+    var on=t.checked;
+    $$(".remember-keys").forEach(function(x){x.checked=on});
+    lsSet(KEY_PREF,on?"1":"0");
+    if(on){saveKeysToPhone()}
+    else{lsDel(KEY_STORE);updateKeyStatus()}
+  });
+});
+$$(".clear-keys").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(b.dataset.armed==="1"){b.dataset.armed="";b.textContent="Key အားလုံး ဖျက်မယ်";clearAllKeys();return}
+    b.dataset.armed="1";b.textContent="သေချာလား? ထပ်နှိပ်ပါ";
+    setTimeout(function(){b.dataset.armed="";b.textContent="Key အားလုံး ဖျက်မယ်"},4000);
+  });
+});
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("[data-show-key]"):null;
+  if(!b)return;
+  var input=document.getElementById(b.dataset.showKey);if(!input)return;
+  var show=input.type==="password";
+  input.type=show?"text":"password";
+  b.textContent=show?"ဖျောက်မယ်":"ပြမယ်";
+});
+(function(){
+  var timer=null;
+  function onKeyInput(){clearTimeout(timer);timer=setTimeout(saveKeysToPhone,350)}
+  for(var i=0;i<5;i++)$("#gkey"+i).addEventListener("input",onKeyInput);
+  $("#anthropicKey").addEventListener("input",onKeyInput);
+})();
+restoreKeysFromPhone();
+
+/* ================= two blur masks: top + bottom (v1.2.1) =================
+   Coordinates are % of the output frame, so they work for every ratio. */
+function defaultMask(name){
+  return name==="top"
+    ?{enabled:false,x:0,y:0,w:100,h:12,opacity:95,strength:4}
+    :{enabled:true,x:0,y:84,w:100,h:16,opacity:95,strength:4};
+}
+var MASKS={top:defaultMask("top"),bottom:defaultMask("bottom")};
+var MASK_LABELS={top:"အပေါ် Mask",bottom:"အောက် Mask"};
+function clampMask(m){
+  m.w=clamp(+m.w||10,8,100);m.h=clamp(+m.h||4,3,80);
+  m.x=clamp(+m.x||0,0,100-m.w);m.y=clamp(+m.y||0,0,100-m.h);
+  m.opacity=clamp(+m.opacity||95,20,100);m.strength=clamp(+m.strength||4,2,12);
+  m.enabled=!!m.enabled;return m;
+}
+(function buildMaskCards(){
+  var sliders=[["x","X (ဘယ်→ညာ)",0,92],["y","Y (အပေါ်→အောက်)",0,97],
+    ["w","အကျယ်",8,100],["h","အမြင့်",3,80],
+    ["opacity","ဖုံးအား",20,100],["strength","Blur အား",2,12]];
+  $("#maskCards").innerHTML=["top","bottom"].map(function(name){
+    return '<div class="mask-card"><h4>'+MASK_LABELS[name]+'</h4>'+
+      '<label class="check"><input type="checkbox" data-mask-toggle="'+name+'"><span data-mask-state="'+name+'">ဒီ Mask ကို သုံးမယ်</span></label>'+
+      '<div class="mask-sliders">'+sliders.map(function(sl){
+        return '<div class="field"><label>'+sl[1]+' <span data-mask-val="'+name+":"+sl[0]+'"></span></label>'+
+          '<input type="range" min="'+sl[2]+'" max="'+sl[3]+'" step="1" data-mask-slider="'+name+":"+sl[0]+'" aria-label="'+MASK_LABELS[name]+" "+sl[1]+'"></div>';
+      }).join("")+'</div>'+
+      '<div class="btnrow" style="margin:8px 0 0"><button class="btn small" type="button" data-mask-reset="'+name+'">'+MASK_LABELS[name]+' Reset</button></div></div>';
+  }).join("");
+  $$("[data-mask-toggle]").forEach(function(t){
+    t.addEventListener("change",function(){MASKS[t.dataset.maskToggle].enabled=t.checked;syncMaskUI()});
+  });
+  $$("[data-mask-slider]").forEach(function(r){
+    r.addEventListener("input",function(){
+      var parts=r.dataset.maskSlider.split(":");
+      MASKS[parts[0]][parts[1]]=+r.value;clampMask(MASKS[parts[0]]);syncMaskUI(true);
+    });
+  });
+  $$("[data-mask-reset]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var name=b.dataset.maskReset,was=MASKS[name].enabled;
+      MASKS[name]=defaultMask(name);MASKS[name].enabled=was;syncMaskUI();
+    });
+  });
+})();
+function syncMaskUI(keepSliders){
+  ["top","bottom"].forEach(function(name){
+    var m=clampMask(MASKS[name]);
+    var box=$('[data-mask-box="'+name+'"]');
+    if(box){
+      box.classList.toggle("off",!m.enabled);
+      box.style.left=m.x+"%";box.style.top=m.y+"%";
+      box.style.width=m.w+"%";box.style.height=m.h+"%";
+      box.style.background=name==="top"
+        ?"rgba(109,179,232,"+(0.08+m.opacity/100*0.24)+")"
+        :"rgba(233,179,60,"+(0.08+m.opacity/100*0.24)+")";
+    }
+    var t=$('[data-mask-toggle="'+name+'"]');if(t)t.checked=m.enabled;
+    var stEl=$('[data-mask-state="'+name+'"]');
+    if(stEl)stEl.textContent="ဒီ Mask ကို သုံးမယ် — "+(m.enabled?"ဖွင့်ထား":"ပိတ်ထား");
+    ["x","y","w","h","opacity","strength"].forEach(function(prop){
+      var r=$('[data-mask-slider="'+name+":"+prop+'"]');
+      if(r&&document.activeElement!==r)r.value=Math.round(m[prop]);
+      var v=$('[data-mask-val="'+name+":"+prop+'"]');
+      if(v)v.textContent=Math.round(m[prop])+(prop==="strength"?"×":"%");
+    });
+  });
+}
+/* drag to move, corner handles to resize (touch + mouse) */
+(function maskDrag(){
+  var stage=$("#maskStage");if(!stage)return;
+  var drag=null;
+  $$("[data-mask-box]").forEach(function(box){
+    box.addEventListener("pointerdown",function(ev){
+      var name=box.dataset.maskBox,m=MASKS[name];
+      var handle=ev.target.dataset?ev.target.dataset.handle:null;
+      drag={name:name,handle:handle,startX:ev.clientX,startY:ev.clientY,
+        orig:{x:m.x,y:m.y,w:m.w,h:m.h},rect:stage.getBoundingClientRect()};
+      try{box.setPointerCapture(ev.pointerId)}catch(e){}
+      ev.preventDefault();
+    });
+    box.addEventListener("pointermove",function(ev){
+      if(!drag||drag.name!==box.dataset.maskBox)return;
+      var m=MASKS[drag.name],o=drag.orig;
+      var dx=(ev.clientX-drag.startX)/drag.rect.width*100;
+      var dy=(ev.clientY-drag.startY)/drag.rect.height*100;
+      if(!drag.handle){m.x=o.x+dx;m.y=o.y+dy}
+      else{
+        if(drag.handle.indexOf("e")>=0)m.w=o.w+dx;
+        if(drag.handle.indexOf("s")>=0)m.h=o.h+dy;
+        if(drag.handle.indexOf("w")>=0){m.x=o.x+dx;m.w=o.w-dx}
+        if(drag.handle.indexOf("n")>=0){m.y=o.y+dy;m.h=o.h-dy}
+        /* keep the opposite edge anchored when hitting min size */
+        if(m.w<8){if(drag.handle.indexOf("w")>=0)m.x=o.x+o.w-8;m.w=8}
+        if(m.h<3){if(drag.handle.indexOf("n")>=0)m.y=o.y+o.h-3;m.h=3}
+      }
+      clampMask(m);syncMaskUI();
+      ev.preventDefault();
+    });
+    function end(ev){if(drag&&drag.name===box.dataset.maskBox)drag=null}
+    box.addEventListener("pointerup",end);
+    box.addEventListener("pointercancel",end);
+  });
+})();
+function drawMaskPreview(){
+  var stage=$("#maskStage"),cv=$("#maskPreviewCanvas");
+  if(!stage||!cv)return;
+  var size=ratioSize(720),ratio=size.w/size.h;
+  stage.style.aspectRatio=size.w+" / "+size.h;
+  stage.style.width=ratio<0.8?"min(100%,300px)":ratio>1.4?"min(100%,620px)":"min(100%,420px)";
+  var W=420,H=Math.round(420/ratio);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  var ctx=cv.getContext("2d");
+  if(S.sample){drawSampleScene(ctx,W,H,0,3,1)}
+  else if(preview&&preview.videoWidth&&preview.readyState>=2){
+    drawCover(ctx,preview,preview.videoWidth,preview.videoHeight,W,H,1);
+  }else{
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#274435");g.addColorStop(1,"#101914");
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="rgba(255,255,255,.75)";ctx.textAlign="center";
+    ctx.font="700 "+Math.round(W*0.045)+"px 'Noto Sans Myanmar',sans-serif";
+    ctx.fillText("ဗီဒီယို တင်ပြီးရင် ဒီမှာ မြင်ရပါမယ်",W/2,H/2);
+  }
+  if(S.sample||!(preview&&preview.videoWidth)){
+    /* fake original subtitles so the masks can be positioned */
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="700 "+Math.round(W*0.042)+"px 'Noto Sans Myanmar',sans-serif";
+    [[0.06,"မူရင်းစာတန်း (အပေါ်) နမူနာ"],[0.92,"မူရင်းစာတန်း (အောက်) နမူနာ"]].forEach(function(row){
+      var y=H*row[0],tw=ctx.measureText(row[1]).width+28;
+      ctx.fillStyle="rgba(0,0,0,.75)";roundRect(ctx,(W-tw)/2,y-W*0.04,tw,W*0.08,8);ctx.fill();
+      ctx.fillStyle="#fff";ctx.fillText(row[1],W/2,y);
+    });
+  }
+}
+syncMaskUI();drawMaskPreview();
+setInterval(function(){
+  var panel=$("#p-render");
+  if(panel&&panel.classList.contains("active")&&!S.rendering)drawMaskPreview();
+},900);
+
+function preset(){var id=$("#voicePreset").value;
+  for(var i=0;i<PRESETS.length;i++)if(PRESETS[i][0]===id)return{id:PRESETS[i][0],label:PRESETS[i][1],gemini:PRESETS[i][2],rate:PRESETS[i][3]};
+  return{id:"m_narrator",label:PRESETS[0][1],gemini:"Charon",rate:0}}
+
+/* ================= upload ================= */
+var drop=$("#drop"),fileInput=$("#fileInput");
+$("#pickBtn").addEventListener("click",function(){fileInput.click()});
+fileInput.addEventListener("change",function(){if(fileInput.files[0])loadVideo(fileInput.files[0])});
+["dragenter","dragover"].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(ev){var f=ev.dataTransfer.files&&ev.dataTransfer.files[0];if(f)loadVideo(f)});
+
+function loadVideo(file){
+  if(!/^video\//.test(file.type)&&!/\.(mp4|webm|mov|mkv|m4v)$/i.test(file.name)){
+    alertNote("ဗီဒီယိုဖိုင်ပဲ တင်လို့ရပါတယ်။");return;
+  }
+  if(S.url)URL.revokeObjectURL(S.url);
+  S.file=file;S.sample=false;S.url=URL.createObjectURL(file);
+  S.candidates=[];S.scenes=[];renderCandidates();renderScenes();renderVoiceScenes();
+  $("#sampleNote").hidden=true;$("#clearBtn").classList.remove("hidden");
+  preview.hidden=false;preview.src=S.url;workVideo.src=S.url;
+  $("#previewWrap").hidden=false;drawMaskPreview();
+  preview.onloadedmetadata=function(){
+    S.duration=preview.duration||0;S.width=preview.videoWidth;S.height=preview.videoHeight;
+    $("#fileMeta").innerHTML=
+      metaBox("ဖိုင်အမည်",file.name)+metaBox("ကြာချိန်",fmt(S.duration)+" ("+Math.round(S.duration)+"s)")+
+      metaBox("အရွယ်အစား (Resolution)",S.width+" × "+S.height)+metaBox("ဖိုင်အရွယ်",fmtSize(file.size))+
+      metaBox("အမျိုးအစား",file.type||"video");
+    markDone("p-upload");updateRenderPlan();drawMaskPreview();
+    if(file.size>1073741824)alertNote("ဖိုင်က ၁ GB ကျော်နေပါတယ်။ ဖုန်းမှာ မှတ်ဉာဏ်မလောက်ဘဲ ရပ်သွားနိုင်ပါတယ် — တိုတဲ့အပိုင်း ဖြတ်တင်ရင် ပိုအဆင်ပြေပါတယ်။");
+  };
+  preview.onerror=function(){alertNote("ဒီဖိုင်ကို Browser က ဖွင့်မရပါ (Codec မကိုက်နိုင်ပါတယ်)။ MP4 (H.264) ဖိုင် စမ်းကြည့်ပါ။")};
+}
+function metaBox(k,v){return "<div><small>"+esc(k)+"</small><b>"+esc(v)+"</b></div>"}
+function alertNote(msg){
+  var n=document.createElement("div");n.className="note warn";n.textContent=msg;
+  $(".panel.active").prepend(n);setTimeout(function(){n.remove()},9000);
+  n.scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("#clearBtn").addEventListener("click",function(){location.reload()});
+
+/* sample mode */
+$("#sampleBtn").addEventListener("click",function(){
+  S.sample=true;S.file=null;S.duration=60;S.width=1280;S.height=720;
+  if(S.url){URL.revokeObjectURL(S.url);S.url=null}
+  preview.removeAttribute("src");workVideo.removeAttribute("src");
+  $("#previewWrap").hidden=false;
+  $("#fileMeta").innerHTML=metaBox("မုဒ်","နမူနာ (Sample)")+metaBox("ပုံရိပ်","Browser ဖန်တီး လှုပ်ရှားပုံ")+
+    metaBox("Script","မြန်မာ နမူနာ ၃ Scene")+metaBox("အသံ","စာတန်းထိုး + နောက်ခံတေး");
+  preview.hidden=true;$("#sampleNote").hidden=false;$("#clearBtn").classList.remove("hidden");
+  $("#rightsConfirm").checked=true;$("#targetSec").value=15;
+  $("#titleInput").value="ရွှေငါးလေးရဲ့ လျှို့ဝှက်ချက်";
+  $("#descInput").value="ရေတွင်းဟောင်းထဲက ရွှေငါးလေးနဲ့ ကောင်လေးတစ်ယောက်ရဲ့ အံ့ဩစရာ ပုံပြင်။";
+  $("#tagsInput").value="#ပုံပြင် #မြန်မာ #MovieRecap";
+  S.candidates=[];S.scenes=[
+    mkScene(0,20,"ရေတွင်းဟောင်းထဲမှာ ရွှေငါးလေးတစ်ကောင် ရှိနေတယ်ဆိုတာ ဘယ်သူမှ မသိခဲ့ပါဘူး။","mysterious"),
+    mkScene(20,40,"ကောင်လေးက ရေခပ်ရင်း အဲဒီငါးလေးကို တွေ့သွားပြီး အံ့ဩသွားပါတယ်။","excited"),
+    mkScene(40,60,"ဒါပေမယ့် ရွှေငါးလေးရဲ့ လျှို့ဝှက်ချက်ကို သိသွားတဲ့အခါ ရွာတစ်ခုလုံး ပြောင်းလဲသွားပါတယ်။","dramatic")
+  ];
+  S.scenes.forEach(function(sc,i){sc.thumb=sampleThumb(i)});
+  S.candidates=S.scenes.map(function(sc,i){return{t:sc.start,thumb:sc.thumb,diff:0.4,energy:6+i,cut:i>0,bright:0.5}});
+  renderCandidates();renderScenes();renderVoiceScenes();updateRenderPlan();
+  markDone("p-upload");markDone("p-analyze");markDone("p-script");
+  logLine("#log-analyze","နမူနာမုဒ် အသင့်ဖြစ်ပါပြီ။ အဆင့် ၅ မှာ Render တိုက်ရိုက် စမ်းနိုင်ပါတယ်။");
+  gotoPanel("p-render");
+});
+function sampleThumb(i){
+  var c=document.createElement("canvas");c.width=320;c.height=180;var x=c.getContext("2d");
+  drawSampleScene(x,320,180,i,i*2.2,1);return c.toDataURL("image/jpeg",0.75);
+}
+function mkScene(start,end,text,emotion){
+  return{id:uid(),start:start||0,end:end||0,text:text||"",emotion:emotion||"neutral",
+    thumb:null,audioUrl:null,audioBuf:null,audioDur:0,status:""};
+}
+function sceneEstDur(sc){return Math.max(2.5,(sc.text||"").length/CPS)}
+function sceneDur(sc){return sc.audioDur>0?sc.audioDur+0.25:sceneEstDur(sc)+0.25}
+
+/* ================= analyze ================= */
+function seekVideo(v,t,timeoutMs){
+  return new Promise(function(resolve){
+    var done=false;
+    function finish(){if(done)return;done=true;v.removeEventListener("seeked",finish);resolve()}
+    v.addEventListener("seeked",finish);
+    try{v.currentTime=Math.min(Math.max(0,t),Math.max(0,(v.duration||t)-0.05))}catch(e){finish();return}
+    setTimeout(finish,timeoutMs||4000);
+  });
+}
+function ensureAudioCtx(){
+  if(!S.audioCtx){var AC=window.AudioContext||window.webkitAudioContext;if(AC)S.audioCtx=new AC()}
+  if(S.audioCtx&&S.audioCtx.state==="suspended")S.audioCtx.resume();
+  return S.audioCtx;
+}
+$("#analyzeBtn").addEventListener("click",analyze);
+$$("#prog-analyze .cancel").forEach(function(b){b.addEventListener("click",function(){S.cancel.analyze=true})});
+
+async function analyze(){
+  if(S.analyzing)return;
+  if(S.sample){logLine("#log-analyze","နမူနာမုဒ်မှာ ဆန်းစစ်စရာ မလိုပါ — ပုံ ၃ ပုံ အသင့်ရှိပါတယ်။");gotoPanel("p-script");return}
+  if(!S.file){alertNote("အရင်ဆုံး အဆင့် ၁ မှာ ဗီဒီယိုတင်ပါ။");gotoPanel("p-upload");return}
+  S.analyzing=true;S.cancel.analyze=false;
+  $("#analyzeBtn").disabled=true;
+  progAnalyze.start("အဆင့် ၁/၃ · အသံအား တိုင်းနေတယ်…");
+  var rms=null;
+  /* audio energy (best effort) */
+  try{
+    if(S.file.size<=120*1048576){
+      var ctx=ensureAudioCtx();
+      if(ctx){
+        var buf=await S.file.arrayBuffer();
+        var audio=await ctx.decodeAudioData(buf.slice(0));
+        var ch=audio.getChannelData(0),sr=audio.sampleRate,secs=Math.floor(audio.duration);
+        rms=new Float32Array(Math.max(1,secs));
+        for(var s=0;s<secs;s++){var sum=0,n=0,step=Math.max(1,Math.floor(sr/200));
+          for(var i=s*sr;i<(s+1)*sr&&i<ch.length;i+=step){sum+=ch[i]*ch[i];n++}
+          rms[s]=Math.sqrt(sum/Math.max(1,n))}
+        logLine("#log-analyze","အသံအား တိုင်းပြီးပါပြီ ("+fmt(audio.duration)+")။");
+      }
+    }else logLine("#log-analyze","ဖိုင်ကြီးလို့ အသံအား တိုင်းတာ ကျော်လိုက်ပါတယ် — ပုံရိပ်ပြောင်းလဲမှုနဲ့ပဲ ဆန်းစစ်ပါမယ်။");
+  }catch(e){logLine("#log-analyze","အသံအား တိုင်းမရပါ (Codec ကန့်သတ်ချက်) — ပုံရိပ်နဲ့ပဲ ဆက်ဆန်းစစ်ပါမယ်။")}
+  if(S.cancel.analyze)return finishAnalyze("ရပ်လိုက်ပါပြီ။");
+
+  /* frame extraction + scene diff */
+  var dur=S.duration||workVideo.duration||0;
+  if(!dur){finishAnalyze("ကြာချိန် ဖတ်မရပါ။");return}
+  var count=clamp(Math.round(dur/6),12,60);
+  if(dur<30)count=clamp(Math.round(dur/2),8,30);
+  var small=document.createElement("canvas");small.width=160;small.height=90;
+  var sx=small.getContext("2d",{willReadFrequently:true});
+  var thumbC=document.createElement("canvas");thumbC.width=320;thumbC.height=180;
+  var tx=thumbC.getContext("2d");
+  var prev=null,cands=[];
+  workVideo.muted=true;
+  for(var k=0;k<count;k++){
+    if(S.cancel.analyze)return finishAnalyze("ရပ်လိုက်ပါပြီ။ ရပြီးသား ပုံ "+cands.length+" ပုံကို သိမ်းထားပါတယ်။",cands);
+    var t=(k+0.5)*dur/count;
+    progAnalyze.set(5+90*(k/count),"အဆင့် ၂/၃ · Frame ထုတ်နေတယ် "+(k+1)+"/"+count+" ("+fmt(t)+")");
+    await seekVideo(workVideo,t);
+    try{
+      sx.drawImage(workVideo,0,0,160,90);
+      var img=sx.getImageData(0,0,160,90).data;
+      var diff=0,bright=0,samples=0;
+      for(var p=0;p<img.length;p+=16){
+        var lum=(img[p]+img[p+1]+img[p+2])/3;bright+=lum;samples++;
+        if(prev)diff+=Math.abs(lum-prev[p/4]);
+      }
+      bright=bright/samples/255;
+      diff=prev?clamp(diff/samples/90,0,1):0.25;
+      var gray=new Float32Array(img.length/4);
+      for(var q=0;q<gray.length;q++)gray[q]=(img[q*4]+img[q*4+1]+img[q*4+2])/3;
+      prev=gray;
+      tx.drawImage(workVideo,0,0,320,180);
+      var loud=0;
+      if(rms){var a=Math.floor(t),acc=0,cnt=0;
+        for(var r=Math.max(0,a-2);r<Math.min(rms.length,a+3);r++){acc+=rms[r];cnt++}
+        loud=cnt?clamp((acc/cnt)/0.25,0,1):0}
+      var energy=Math.round(9*clamp(0.6*diff+0.4*loud,0,1));
+      cands.push({t:Math.round(t*10)/10,thumb:thumbC.toDataURL("image/jpeg",0.72),
+        diff:Math.round(diff*100)/100,energy:energy,bright:Math.round(bright*100)/100,loud:Math.round(loud*100)/100,cut:false});
+    }catch(e){logLine("#log-analyze",fmt(t)+" မှာ Frame ထုတ်မရပါ — ကျော်လိုက်ပါတယ်။")}
+  }
+  /* mark scene cuts: top diffs above median */
+  var diffs=cands.map(function(c){return c.diff}).sort(function(a,b){return a-b});
+  var med=diffs[Math.floor(diffs.length/2)]||0;
+  cands.forEach(function(c){c.cut=c.diff>Math.max(0.18,med*2.2)&&c.bright>0.03});
+  progAnalyze.set(97,"အဆင့် ၃/၃ · အကျဉ်းချုပ် လုပ်နေတယ်…");
+  finishAnalyze(null,cands);
+  var cuts=cands.filter(function(c){return c.cut}).length;
+  logLine("#log-analyze","ဆန်းစစ်ပြီးပါပြီ — ပုံ "+cands.length+" ပုံ၊ Scene ပြောင်းတဲ့နေရာ "+cuts+" ခု တွေ့ပါတယ်။ ပုံတစ်ပုံကို နှိပ်ရင် Scene အဖြစ် ထည့်ပေးပါမယ်။");
+  markDone("p-analyze");
+}
+function finishAnalyze(msg,cands){
+  S.analyzing=false;$("#analyzeBtn").disabled=false;
+  if(cands&&cands.length){S.candidates=cands;renderCandidates()}
+  if(msg){progAnalyze.stop(msg);logLine("#log-analyze",msg)}
+  else progAnalyze.done("ဆန်းစစ်ပြီးပါပြီ");
+  $("#sheetBtn").disabled=!S.candidates.length;
+}
+function renderCandidates(){
+  var wrap=$("#candWrap");
+  if(!S.candidates.length){wrap.innerHTML="";$("#sheetBtn").disabled=true;return}
+  $("#sheetBtn").disabled=false;
+  wrap.innerHTML='<div class="kv">ပုံ <b>'+S.candidates.length+'</b> ပုံ · ရွှေရောင်ဘောင်က Scene ပြောင်းတဲ့နေရာ · ပုံနှိပ်ရင် Scene ထည့်ပေးမယ်</div>'+
+    '<div class="cands">'+S.candidates.map(function(c,i){
+      return '<button type="button" class="cand'+(c.cut?" cut":"")+'" data-cand="'+i+'">'+
+        '<img src="'+c.thumb+'" alt="Frame '+fmt(c.t)+'">'+
+        '<span class="cap"><b>'+fmt(c.t)+'</b> · Energy '+c.energy+'/9'+(c.cut?' · <span class="tag gold">Scene ပြောင်း</span>':"")+
+        (c.bright<0.04?' · <span class="tag">မှောင်နေတယ်</span>':"")+'</span></button>';
+    }).join("")+"</div>";
+  $$("[data-cand]",wrap).forEach(function(b){b.addEventListener("click",function(){
+    var c=S.candidates[+b.dataset.cand];
+    var next=S.candidates[+b.dataset.cand+1];
+    var sc=mkScene(c.t,next?next.t:Math.min(S.duration||c.t+10,c.t+10),"","neutral");
+    sc.thumb=c.thumb;S.scenes.push(sc);S.scenes.sort(function(a,b2){return a.start-b2.start});
+    renderScenes();renderVoiceScenes();
+    logLine("#log-analyze",fmt(c.t)+" ကို Scene အဖြစ် ထည့်ပြီးပါပြီ။ အဆင့် ၃ မှာ စာရေးပါ။");
+    gotoPanel("p-script");
+  })});
+}
+/* frame sheet */
+function makeFrameSheet(){
+  if(!S.candidates.length)return null;
+  var cols=4,rows=Math.ceil(S.candidates.length/cols),cw=320,ch=180+26;
+  var c=document.createElement("canvas");c.width=cols*cw;c.height=rows*ch;
+  var x=c.getContext("2d");x.fillStyle="#111";x.fillRect(0,0,c.width,c.height);
+  return Promise.all(S.candidates.map(function(cand,i){
+    return new Promise(function(res){
+      var img=new Image();
+      img.onload=function(){var cx=(i%cols)*cw,cy=Math.floor(i/cols)*ch;
+        x.drawImage(img,cx,cy,cw,180);
+        x.fillStyle="#000";x.fillRect(cx,cy+180,cw,26);
+        x.fillStyle="#f6cf6b";x.font="bold 16px sans-serif";
+        x.fillText("start="+Math.round(cand.t)+"  ("+fmt(cand.t)+")  energy "+cand.energy,cx+8,cy+199);
+        res()};
+      img.onerror=function(){res()};
+      img.src=cand.thumb;
+    });
+  })).then(function(){return c});
+}
+async function downloadSheet(){
+  var c=await makeFrameSheet();
+  if(!c){alertNote("အရင် ဆန်းစစ်ပါ (အဆင့် ၂)။");return}
+  c.toBlob(function(b){downloadBlob(b,"frame-sheet.png")},"image/png");
+}
+$("#sheetBtn").addEventListener("click",downloadSheet);
+$("#sheetBtn2").addEventListener("click",downloadSheet);
+
+/* ================= prompt ================= */
+function buildPrompt(){
+  var target=+$("#targetSec").value||95;
+  var starts=S.candidates.map(function(c){return Math.round(c.t)});
+  if(!starts.length&&S.duration){for(var t=0;t<S.duration;t+=Math.max(5,Math.round(S.duration/16)))starts.push(t)}
+  var top=S.candidates.slice().sort(function(a,b){return b.energy-a.energy}).slice(0,12)
+    .map(function(c){return "start="+Math.round(c.t)+" (energy "+c.energy+")"}).join(", ");
+  var shots=S.candidates.map(function(c){
+    return "start="+Math.round(c.t)+" | "+fmt(c.t)+" | energy "+c.energy+(c.cut?" | scene-cut":"");
+  }).join("\n");
+  var rights=[];
+  if($("#rightsOwner").value.trim())rights.push("owner/source: "+$("#rightsOwner").value.trim());
+  if($("#rightsLicense").value.trim())rights.push("license: "+$("#rightsLicense").value.trim());
+  if($("#rightsNotes").value.trim())rights.push("notes: "+$("#rightsNotes").value.trim());
+  var transcript=$("#transcript").value.trim();
+  var segCount=Math.max(4,Math.round(target/7.5));
+  return "You are writing a movie-recap narration script from the attached frame sheet (each frame is labelled start=<seconds>)"+
+    (transcript?" and the transcript excerpt below":"")+".\n\n"+
+    "Reply with ONLY one JSON object. No markdown fences, no explanation.\n"+
+    'Exact JSON shape: {"title":"...","description":"...","hashtags":["#..."],"segments":[{"start":0,"text":"...","emotion":"neutral"}]}\n\n'+
+    "Rules:\n"+
+    "- Write in natural SPOKEN Burmese (မြန်မာစကားပြော) a narrator would say aloud, not formal written Burmese. Avoid English words except unavoidable proper names. Burmese only.\n"+
+    "- Target narration length: about "+target+" seconds, about "+Math.round(target*CPS)+" characters total at ~"+CPS+" chars/second. Aim for about "+segCount+" segments, each 5-9 seconds (about "+Math.round(7.5*CPS)+" characters).\n"+
+    "- FIRST segment is a hook for the first 10 seconds: gripping question/danger/secret without spoiling the ending. Then tell the story chronologically.\n"+
+    "- Every segment \"start\" MUST be an integer chosen from: "+JSON.stringify(starts)+"\n"+
+    "- Starts strictly increasing, spread across the whole film including near the end. Prefer high-energy shots: "+(top||"(none)")+"\n"+
+    "- Describe only what is visible/heard around each start. Never invent dialogue, names, places or events not supported by frames/transcript.\n"+
+    '- "emotion" one of: '+EMOTIONS.join(", ")+".\n"+
+    '- "title": short clickable Burmese title. "description": 1-3 Burmese sentences. "hashtags": 5-10, each starting with #, no spaces inside.\n'+
+    "- Rights note ("+(rights.join("; ")||"not stated — do not claim ownership/permission")+"): do not imply ownership beyond this note; no copyrighted lyrics or long verbatim dialogue.\n\n"+
+    "Film duration: "+fmt(S.duration)+" ("+Math.round(S.duration)+" seconds).\n"+
+    "Shots:\n"+(shots||"(no analysis — rely on frames)")+"\n\n"+
+    "Transcript excerpt:\n"+(transcript?transcript.slice(0,14000):"(no transcript; rely only on the frames)");
+}
+$("#promptBtn").addEventListener("click",function(){
+  $("#promptWrap").hidden=false;$("#promptText").value=buildPrompt();
+  $("#promptWrap").scrollIntoView({behavior:"smooth"});
+});
+$("#copyPromptBtn").addEventListener("click",function(){copyText($("#promptText").value,"Prompt ကူးယူပြီးပါပြီ။ Frame Sheet ပုံနဲ့အတူ AI ကို ပို့ပါ။")});
+function copyText(text,okMsg){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");alertNote(okMsg)}catch(e){alertNote("ကူးယူမရပါ — စာကို ကိုယ်တိုင် ရွေးကူးပါ။")}ta.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(function(){alertNote(okMsg)},fallback);
+  else fallback();
+}
+$("#importReplyBtn").addEventListener("click",function(){
+  try{applyScript(parseScriptReply($("#pasteReply").value),"ကပ်ထည့်ထားတဲ့ အဖြေ");
+    logLine("#log-script","အဖြေကို Script အဖြစ် ထည့်ပြီးပါပြီ။ Scene တွေကို ပြန်စစ်ပါ။");}
+  catch(e){logLine("#log-script","အဖြေ ဖတ်မရပါ: "+e.message);alertNote("အဖြေ ဖတ်မရပါ — JSON အပြည့်အစုံ ကပ်ထည့်ထားလား စစ်ပါ။")}
+});
+function parseScriptReply(text){
+  if(!text||!String(text).trim())throw new Error("စာသား အလွတ်ဖြစ်နေပါတယ်");
+  var s=String(text).replace(/```json|```/g,"").trim();
+  var a=s.indexOf("{"),b=s.lastIndexOf("}");
+  if(a<0||b<=a)throw new Error("JSON မတွေ့ပါ");
+  var data=JSON.parse(s.slice(a,b+1));
+  var segs=data.segments||data.scenes||[];
+  if(!Array.isArray(segs)||!segs.length)throw new Error("segments မပါပါ");
+  return data;
+}
+function nearestThumb(t){
+  var best=null,bd=1e18;
+  S.candidates.forEach(function(c){var d=Math.abs(c.t-t);if(d<bd){bd=d;best=c}});
+  return best?best.thumb:null;
+}
+function applyScript(data,sourceLabel){
+  var segs=(data.segments||data.scenes||[]).slice()
+    .map(function(s){return{start:Math.max(0,+s.start||0),text:String(s.text||s.narration||"").trim(),
+      emotion:EMOTIONS.indexOf(s.emotion)>=0?s.emotion:"neutral"}})
+    .filter(function(s){return s.text})
+    .sort(function(a,b){return a.start-b.start});
+  if(!segs.length)throw new Error("စာသားပါတဲ့ segment မရှိပါ");
+  S.scenes=segs.map(function(s,i){
+    var next=segs[i+1];
+    var est=Math.max(4,s.text.length/CPS*1.4);
+    var end=next?next.start:Math.min(S.duration||s.start+est,s.start+est);
+    if(end<=s.start)end=s.start+est;
+    var sc=mkScene(s.start,Math.round(end*10)/10,s.text,s.emotion);
+    sc.thumb=nearestThumb(s.start);return sc;
+  });
+  if(data.title)$("#titleInput").value=String(data.title);
+  if(data.description)$("#descInput").value=String(data.description);
+  var tags=data.hashtags||data.tags||[];
+  if(Array.isArray(tags)&&tags.length)$("#tagsInput").value=tags.join(" ");
+  renderScenes();renderVoiceScenes();updateRenderPlan();markDone("p-script");
+  logLine("#log-script",(sourceLabel||"Script")+" — Scene "+S.scenes.length+" ခု၊ ခန့်မှန်းကြာချိန် "+
+    fmt(S.scenes.reduce(function(a,s){return a+sceneDur(s)},0))+"။");
+}
+
+/* ================= API transport ================= */
+function scrubErr(msg){
+  var s=String(msg||"");
+  geminiKeys().forEach(function(k){if(k.key)s=s.split(k.key).join("***")});
+  var ak=anthropicKey();if(ak)s=s.split(ak).join("***");
+  return s.slice(0,400);
+}
+function providerErr(status,bodyText){
+  var detail="";
+  try{var j=JSON.parse(bodyText);detail=(j.error&&(j.error.message||j.error.status))||j.message||""}catch(e){detail=String(bodyText||"").slice(0,200)}
+  return new Error("HTTP "+status+(detail?" — "+scrubErr(detail):""));
+}
+function isQuotaOrKeyErr(status,bodyText){
+  if(status===429)return true;
+  var s=String(bodyText||"").toLowerCase();
+  return (status===400||status===401||status===403)&&
+    (s.indexOf("api key")>=0||s.indexOf("api_key")>=0||s.indexOf("quota")>=0||s.indexOf("permission")>=0||s.indexOf("invalid")>=0);
+}
+function transportErr(stage){
+  return new Error(stage+" မှာ ဆာဗာက အဖြေ လုံးဝမပြန်ပါ (Network/CORS)။ အင်တာနက်၊ VPN/Ad-blocker ကို စစ်ပြီး ပြန်ကြိုးစားပါ။ Key မှားတာဆိုရင် ပုံမှန်အားဖြင့် HTTP အဖြေ ပြန်လာပါတယ်။");
+}
+/* Gemini call with key rotation. build(key) -> {url, options} */
+async function geminiCall(stage,build,signal,logId){
+  var keys=geminiKeys();
+  if(!keys.length)throw new Error("Gemini API Key မထည့်ထားပါ။");
+  var order=keys.slice(S.activeKey%keys.length).concat(keys.slice(0,S.activeKey%keys.length));
+  var lastErr=null;
+  for(var i=0;i<order.length;i++){
+    var item=order[i];
+    var req=build(item.key);
+    var resp;
+    try{resp=await fetch(req.url,Object.assign({},req.options,{signal:signal}))}
+    catch(e){
+      if(e&&e.name==="AbortError")throw new Error("ရပ်လိုက်ပါပြီ။");
+      throw transportErr(stage+" (Key "+item.n+")");
+    }
+    var text=await resp.text();
+    if(resp.ok){
+      S.activeKey=keys.indexOf(item);
+      try{return JSON.parse(text)}catch(e){throw new Error(stage+" — အဖြေကို ဖတ်မရပါ။")}
+    }
+    lastErr=providerErr(resp.status,text);
+    if(isQuotaOrKeyErr(resp.status,text)&&i<order.length-1){
+      logLine(logId||"#log-script","Key "+item.n+" ကုန်သွား/သုံးမရပါ ("+lastErr.message+") — Key "+order[i+1].n+" ကို ပြောင်းသုံးပါမယ်။");
+      continue;
+    }
+    throw lastErr;
+  }
+  throw lastErr||new Error(stage+" မအောင်မြင်ပါ။");
+}
+function fileToBase64(file){
+  return file.arrayBuffer().then(function(buf){
+    var bytes=new Uint8Array(buf),bin="",CH=32768;
+    for(var i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+    return btoa(bin);
+  });
+}
+function thumbBase64(dataUrl){return String(dataUrl||"").split(",")[1]||""}
+
+async function geminiScript(signal){
+  var model=$("#geminiModel").value.trim()||"gemini-flash-latest";
+  var prompt=buildPrompt(),parts=[];
+  if(S.file&&S.file.size<=14*1048576){
+    logLine("#log-script","ဗီဒီယိုအသေး ("+fmtSize(S.file.size)+") ကို Gemini ဆီ တိုက်ရိုက်ပို့ပါမယ်…");
+    var b64=await fileToBase64(S.file);
+    parts.push({inline_data:{mime_type:S.file.type||"video/mp4",data:b64}});
+  }else{
+    var picks=S.candidates.filter(function(_,i){return i%Math.max(1,Math.floor(S.candidates.length/12))===0}).slice(0,12);
+    if(!picks.length)throw new Error("Frame ပုံ မရှိသေးပါ — အဆင့် ၂ မှာ အရင် ဆန်းစစ်ပါ။");
+    logLine("#log-script","Frame ပုံ "+picks.length+" ပုံနဲ့ Prompt ကို Gemini ("+model+") ဆီ ပို့ပါမယ်…");
+    picks.forEach(function(c){parts.push({inline_data:{mime_type:"image/jpeg",data:thumbBase64(c.thumb)}})});
+  }
+  parts.push({text:prompt});
+  var models=[model];["gemini-flash-latest","gemini-2.5-flash"].forEach(function(m){if(models.indexOf(m)<0)models.push(m)});
+  var lastErr=null;
+  for(var mi=0;mi<models.length;mi++){
+    try{
+      var result=await geminiCall("Gemini Script",function(){
+        return{url:"https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(models[mi])+":generateContent",
+          options:{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":arguments[0]},
+            body:JSON.stringify({contents:[{role:"user",parts:parts}],
+              generationConfig:{temperature:0.7,maxOutputTokens:8192,responseMimeType:"application/json"}})}};
+      },signal,"#log-script");
+      var cand=(result.candidates||[])[0];
+      if(!cand)throw new Error("Gemini က အဖြေ မပေးပါ"+(result.promptFeedback?" (block: "+result.promptFeedback.blockReason+")":""));
+      var text=((cand.content||{}).parts||[]).map(function(p){return p.text||""}).join("").trim();
+      if(!text)throw new Error("Gemini အဖြေ အလွတ်ဖြစ်နေပါတယ် (finishReason: "+(cand.finishReason||"?")+")");
+      return text;
+    }catch(e){
+      lastErr=e;
+      if(/HTTP 404|not found|not supported/i.test(e.message)&&mi<models.length-1){
+        logLine("#log-script","Model "+models[mi]+" သုံးမရပါ — "+models[mi+1]+" ကို ပြောင်းကြိုးစားပါမယ်။");continue;
+      }
+      throw e;
+    }
+  }
+  throw lastErr;
+}
+async function anthropicScript(signal){
+  var key=anthropicKey();if(!key)throw new Error("Claude API Key မထည့်ထားပါ။");
+  var model=$("#anthropicModel").value.trim()||"claude-sonnet-5-5";
+  var picks=S.candidates.filter(function(_,i){return i%Math.max(1,Math.floor(S.candidates.length/12))===0}).slice(0,12);
+  if(!picks.length)throw new Error("Frame ပုံ မရှိသေးပါ — အဆင့် ၂ မှာ အရင် ဆန်းစစ်ပါ။");
+  logLine("#log-script","Frame ပုံ "+picks.length+" ပုံကို Claude ("+model+") ဆီ ပို့ပါမယ်…");
+  var content=picks.map(function(c){return{type:"image",source:{type:"base64",media_type:"image/jpeg",data:thumbBase64(c.thumb)}}});
+  content.push({type:"text",text:buildPrompt()});
+  var resp;
+  try{
+    resp=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal:signal,
+      headers:{"Content-Type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01",
+        "anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:model,max_tokens:8192,temperature:0.7,messages:[{role:"user",content:content}]})});
+  }catch(e){
+    if(e&&e.name==="AbortError")throw new Error("ရပ်လိုက်ပါပြီ။");
+    throw transportErr("Claude Script");
+  }
+  var text=await resp.text();
+  if(!resp.ok)throw providerErr(resp.status,text);
+  var j=JSON.parse(text);
+  var out=(j.content||[]).filter(function(b){return b.type==="text"}).map(function(b){return b.text}).join("\n").trim();
+  if(!out)throw new Error("Claude က စာသား အဖြေ မပေးပါ (stop_reason: "+(j.stop_reason||"?")+")");
+  return out;
+}
+$$("#prog-script .cancel").forEach(function(b){b.addEventListener("click",function(){
+  S.cancel.script=true;if(S.abort.script)S.abort.script.abort()})});
+$("#genScriptBtn").addEventListener("click",async function(){
+  if(S.sample){alertNote("နမူနာမုဒ်မှာ Script အသင့်ရှိပါတယ်။ ကိုယ့်ကားနဲ့ လုပ်ရင် ဖိုင်တင်ပြီး ဆန်းစစ်ပါ။");return}
+  if(!S.file){alertNote("အရင် ဗီဒီယိုတင်ပါ (အဆင့် ၁)။");gotoPanel("p-upload");return}
+  if(!S.candidates.length&&!(S.file.size<=14*1048576)){
+    alertNote("အရင် ဆန်းစစ်ပါ (အဆင့် ၂) — Frame ပုံတွေ လိုပါတယ်။");gotoPanel("p-analyze");return}
+  var provider=$("#provider").value;
+  var hasG=geminiKeys().length>0,hasA=!!anthropicKey();
+  if(provider==="manual"||(!hasG&&!hasA)){
+    $("#promptWrap").hidden=false;$("#promptText").value=buildPrompt();
+    logLine("#log-script","Key မရှိပါ — Prompt နဲ့ Frame Sheet ကို AI မှာ မေးပြီး အဖြေကို အောက်မှာ ကပ်ထည့်ပါ။");
+    $("#promptWrap").scrollIntoView({behavior:"smooth"});return;
+  }
+  var order=provider==="anthropic"?["anthropic","gemini"]:["gemini","anthropic"];
+  S.cancel.script=false;S.abort.script=new AbortController();
+  $("#genScriptBtn").disabled=true;
+  progScript.start("AI က Script ရေးနေတယ်… (တစ်မိနစ်ခန့် ကြာနိုင်ပါတယ်)");
+  progScript.set(15,"AI ဆီ ပို့နေတယ်…");
+  var ticker=setInterval(function(){
+    var cur=parseFloat($(".bar","#prog-script").style.width)||15;
+    if(cur<88)progScript.set(cur+1.2,"AI က Script ရေးနေတယ်… စောင့်ပါ");
+  },1500);
+  try{
+    var reply=null,used="",lastErr=null;
+    for(var i=0;i<order.length;i++){
+      if(order[i]==="gemini"&&hasG){try{reply=await geminiScript(S.abort.script.signal);used="Gemini";break}catch(e){lastErr=e;if(S.cancel.script)throw e;logLine("#log-script","Gemini မရပါ: "+e.message)}}
+      if(order[i]==="anthropic"&&hasA){try{reply=await anthropicScript(S.abort.script.signal);used="Claude";break}catch(e){lastErr=e;if(S.cancel.script)throw e;logLine("#log-script","Claude မရပါ: "+e.message)}}
+    }
+    if(!reply)throw lastErr||new Error("AI နှစ်ခုလုံး မရပါ။");
+    progScript.set(92,"Script ကို စစ်ဆေးနေတယ်…");
+    applyScript(parseScriptReply(reply),used+" Script");
+    progScript.done("Script ပြီးပါပြီ — Scene "+S.scenes.length+" ခု");
+  }catch(e){
+    progScript.stop("မအောင်မြင်ပါ");
+    logLine("#log-script","Script ဖန်တီး မရပါ: "+scrubErr(e.message));
+    $("#promptWrap").hidden=false;$("#promptText").value=buildPrompt();
+    logLine("#log-script","အစားထိုး နည်းလမ်း — အောက်က Prompt ကို ကူးယူပြီး AI မှာ မေးကာ အဖြေ ကပ်ထည့်နိုင်ပါတယ်။");
+  }finally{clearInterval(ticker);$("#genScriptBtn").disabled=false}
+});
+/* connection tests */
+$("#testGeminiBtn").addEventListener("click",async function(){
+  var keys=geminiKeys(),model=$("#geminiModel").value.trim()||"gemini-flash-latest";
+  if(!keys.length){logLine("#log-keys","Gemini Key မထည့်ထားပါ။");return}
+  for(var i=0;i<keys.length;i++){
+    try{
+      var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model),
+        {headers:{"x-goog-api-key":keys[i].key}});
+      var t=await r.text();
+      if(r.ok)logLine("#log-keys","Key "+keys[i].n+": OK — Model "+model+" ကို တွေ့ပါတယ်။ (ဒါက Model ရှိတာပဲ စစ်တာပါ၊ Script အစစ် ထုတ်နိုင်မလားက Quota ပေါ်လည်း မူတည်ပါတယ်)");
+      else logLine("#log-keys","Key "+keys[i].n+": "+providerErr(r.status,t).message);
+    }catch(e){logLine("#log-keys","Key "+keys[i].n+": "+transportErr("Gemini စစ်ဆေးမှု").message)}
+  }
+});
+$("#testClaudeBtn").addEventListener("click",async function(){
+  var key=anthropicKey();
+  if(!key){logLine("#log-keys","Claude Key မထည့်ထားပါ။");return}
+  try{
+    var r=await fetch("https://api.anthropic.com/v1/models",{headers:{"x-api-key":key,
+      "anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}});
+    var t=await r.text();
+    if(r.ok)logLine("#log-keys","Claude Key: OK — Model စာရင်း ရပါတယ်။");
+    else logLine("#log-keys","Claude Key: "+providerErr(r.status,t).message);
+  }catch(e){logLine("#log-keys","Claude Key: "+transportErr("Claude စစ်ဆေးမှု").message)}
+});
+
+/* ================= scene editor ================= */
+function renderScenes(){
+  var list=$("#sceneList");
+  $("#noScenes").hidden=S.scenes.length>0;
+  var total=S.scenes.reduce(function(a,s){return a+sceneDur(s)},0);
+  var chars=S.scenes.reduce(function(a,s){return a+(s.text||"").length},0);
+  $("#scriptStats").innerHTML=S.scenes.length?
+    "Scene <b>"+S.scenes.length+"</b> ခု · စာလုံး <b>"+chars+"</b> · ခန့်မှန်းကြာချိန် <b>"+fmt(total)+"</b>":"";
+  list.innerHTML=S.scenes.map(function(sc,i){
+    return '<div class="scene" data-scene="'+sc.id+'">'+
+      '<div class="scene-head">'+
+        (sc.thumb?'<img src="'+sc.thumb+'" alt="Scene '+(i+1)+' ပုံ">':'<img alt="">')+
+        '<div class="grow"><span class="scene-num">Scene '+(i+1)+'</span> '+
+          '<span class="tag">'+fmt(sc.start)+' → '+fmt(sc.end)+'</span> '+
+          '<span class="tag">~'+sceneDur(sc).toFixed(1)+'s</span>'+
+          (sc.audioDur?' <span class="tag gold">အသံရှိ '+sc.audioDur.toFixed(1)+'s</span>':"")+
+          '<div class="scene-tools" style="margin-top:7px">'+
+            '<button type="button" data-act="up" aria-label="အပေါ်ရွှေ့">↑</button>'+
+            '<button type="button" data-act="down" aria-label="အောက်ရွှေ့">↓</button>'+
+            '<button type="button" data-act="seek">ပုံရိပ်ကြည့်</button>'+
+            '<button type="button" data-act="del" aria-label="ဖျက်">ဖျက်</button>'+
+          '</div></div></div>'+
+      '<textarea rows="3" data-f="text" placeholder="မြန်မာ ဇာတ်ကြေညာစာ ရေးပါ…">'+esc(sc.text)+'</textarea>'+
+      '<div class="times">'+
+        '<div><label>စချိန် (စက္ကန့်)</label><input type="number" data-f="start" min="0" step="0.5" value="'+sc.start+'"></div>'+
+        '<div><label>ဆုံးချိန် (စက္ကန့်)</label><input type="number" data-f="end" min="0" step="0.5" value="'+sc.end+'"></div>'+
+        '<div><label>ခံစားချက်</label><select data-f="emotion">'+
+          EMOTIONS.map(function(e){return '<option value="'+e+'"'+(e===sc.emotion?" selected":"")+">"+EMOTION_MY[e]+" ("+e+")</option>"}).join("")+
+        '</select></div>'+
+      '</div></div>';
+  }).join("");
+  $$(".scene",list).forEach(function(el){
+    var sc=S.scenes.filter(function(s){return s.id===el.dataset.scene})[0];
+    if(!sc)return;
+    $$("[data-f]",el).forEach(function(inp){
+      inp.addEventListener("input",function(){
+        var f=inp.dataset.f;
+        if(f==="text"){sc.text=inp.value;if(sc.audioDur){sc.audioDur=0;sc.audioBuf=null;sc.audioUrl=null;sc.status="စာပြောင်းလို့ အသံ ပြန်ထုတ်ရမယ်"}}
+        else if(f==="start")sc.start=Math.max(0,+inp.value||0);
+        else if(f==="end")sc.end=Math.max(0,+inp.value||0);
+        else if(f==="emotion")sc.emotion=inp.value;
+        var total2=S.scenes.reduce(function(a,s){return a+sceneDur(s)},0);
+        $("#scriptStats").innerHTML="Scene <b>"+S.scenes.length+"</b> ခု · ခန့်မှန်းကြာချိန် <b>"+fmt(total2)+"</b>";
+        updateRenderPlan();
+      });
+      inp.addEventListener("change",function(){renderVoiceScenes()});
+    });
+    $$("[data-act]",el).forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var i=S.scenes.indexOf(sc),act=btn.dataset.act;
+        if(act==="del"){S.scenes.splice(i,1)}
+        else if(act==="up"&&i>0){S.scenes.splice(i,1);S.scenes.splice(i-1,0,sc)}
+        else if(act==="down"&&i<S.scenes.length-1){S.scenes.splice(i,1);S.scenes.splice(i+1,0,sc)}
+        else if(act==="seek"){
+          if(S.sample||!S.url){alertNote("နမူနာမုဒ်မှာ ပုံရိပ် အစစ် မရှိပါ။");return}
+          gotoPanel("p-upload");preview.currentTime=sc.start;preview.play().catch(function(){});
+          return;
+        }
+        renderScenes();renderVoiceScenes();updateRenderPlan();
+      });
+    });
+  });
+}
+$("#addSceneBtn").addEventListener("click",function(){
+  var last=S.scenes[S.scenes.length-1];
+  var start=last?last.end:0;
+  var sc=mkScene(start,Math.min(S.duration||start+10,start+10),"","neutral");
+  sc.thumb=nearestThumb(start);
+  S.scenes.push(sc);renderScenes();renderVoiceScenes();updateRenderPlan();
+  var tas=$$("#sceneList textarea");if(tas.length)tas[tas.length-1].focus();
+});
+$("#copyMetaBtn").addEventListener("click",function(){
+  copyText([$("#titleInput").value,$("#descInput").value,$("#tagsInput").value].filter(Boolean).join("\n\n"),
+    "Title / Description / Hashtag ကူးယူပြီးပါပြီ။");
+});
+
+/* ================= voice / TTS ================= */
+function cleanTtsText(t){
+  return String(t||"").replace(/[*#_>`~]/g,"").replace(/\s+/g," ").trim();
+}
+function pcmToWavBlob(base64,rate){
+  var bin=atob(base64),len=bin.length-(bin.length%2);
+  var buf=new ArrayBuffer(44+len),v=new DataView(buf);
+  function ws(off,s){for(var i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i))}
+  ws(0,"RIFF");v.setUint32(4,36+len,true);ws(8,"WAVEfmt ");
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+  ws(36,"data");v.setUint32(40,len,true);
+  for(var i=0;i<len;i++)v.setUint8(44+i,bin.charCodeAt(i));
+  return new Blob([buf],{type:"audio/wav"});
+}
+async function geminiTTS(text,signal,logId){
+  var model=$("#ttsModel").value.trim()||"gemini-2.5-flash-preview-tts";
+  var p=preset();
+  var prompt="Read the following Burmese text aloud exactly as written, in a natural spoken Burmese narration voice. "+
+    "Do not add, skip, translate or read any English words:\n\n"+cleanTtsText(text);
+  var result=await geminiCall("Gemini TTS",function(key){
+    return{url:"https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",
+      options:{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+        body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],
+          generationConfig:{responseModalities:["AUDIO"],
+            speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:p.gemini}}}}})}};
+  },signal,logId);
+  var cand=(result.candidates||[])[0],inline=null,spoken="";
+  if(cand)((cand.content||{}).parts||[]).forEach(function(part){
+    if(part.inlineData||part.inline_data)inline=part.inlineData||part.inline_data;
+    if(part.text)spoken+=part.text;
+  });
+  if(!inline||!inline.data){
+    throw new Error("Gemini TTS က အသံ မပေးပါ"+(cand&&cand.finishReason?" (finishReason: "+cand.finishReason+")":"")+
+      (spoken?" — စာသားပဲ ပြန်လာပါတယ်: "+spoken.slice(0,120):"")+
+      "။ Model/Account က အသံထုတ်တာ မပံ့ပိုးနိုင်ပါ — TTS Model အမည် စစ်ပါ။");
+  }
+  var mime=inline.mimeType||inline.mime_type||"";
+  var m=/rate=(\d+)/.exec(mime),rate=m?+m[1]:24000;
+  var blob;
+  if(/^audio\/(wav|x-wav)/.test(mime)){
+    var bin=atob(inline.data),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    blob=new Blob([bytes],{type:"audio/wav"});
+  }else blob=pcmToWavBlob(inline.data,rate);
+  var ctx=ensureAudioCtx();
+  var audioBuf=await ctx.decodeAudioData(await blob.arrayBuffer());
+  return{blob:blob,buffer:audioBuf,duration:audioBuf.duration};
+}
+function renderVoiceScenes(){
+  var wrap=$("#voiceSceneList");
+  if(!S.scenes.length){wrap.innerHTML='<div class="note">Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။</div>';return}
+  wrap.innerHTML=S.scenes.map(function(sc,i){
+    return '<div class="scene"><span class="scene-num">Scene '+(i+1)+'</span> '+
+      '<span class="tag">'+fmt(sc.start)+'</span> '+
+      (sc.audioDur?'<span class="tag gold">အသံရှိ '+sc.audioDur.toFixed(1)+'s</span>':'<span class="tag">အသံမရှိ ~'+sceneEstDur(sc).toFixed(1)+'s ခန့်မှန်း</span>')+
+      '<div style="margin:8px 0">'+esc(sc.text||"(စာမရှိသေး)")+'</div>'+
+      '<div class="audio-line">'+
+        (sc.audioUrl?'<audio controls src="'+sc.audioUrl+'"></audio>':"")+
+        '<button type="button" class="btn small" data-tts="'+sc.id+'">'+(sc.audioDur?"အသံ ပြန်ထုတ်မယ်":"ဒီ Scene အသံထုတ်မယ်")+'</button>'+
+        (sc.status?'<span>'+esc(sc.status)+'</span>':"")+
+      '</div></div>';
+  }).join("");
+  $$("[data-tts]",wrap).forEach(function(b){
+    b.addEventListener("click",function(){
+      var sc=S.scenes.filter(function(s){return s.id===b.dataset.tts})[0];
+      if(sc)ttsScene(sc);
+    });
+  });
+}
+async function ttsScene(sc){
+  if(!cleanTtsText(sc.text)){alertNote("Scene မှာ စာသား မရှိပါ။");return false}
+  if(!geminiKeys().length){
+    logLine("#log-voice","Gemini Key မရှိလို့ အသံ ထုတ်မရပါ။ အဆင့် ၃ မှာ Key ထည့်ပါ၊ ဒါမှမဟုတ် စာတန်းထိုးသက်သက် ရွေးပြီး Render ထုတ်ပါ။");
+    alertNote("Gemini Key မရှိပါ — အဆင့် ၃ မှာ ထည့်ပါ (သို့) စာတန်းထိုးသက်သက် Render ထုတ်ပါ။");
+    return false;
+  }
+  S.abort.tts=new AbortController();
+  sc.status="အသံထုတ်နေတယ်…";renderVoiceScenes();
+  try{
+    var r=await geminiTTS(sc.text,S.abort.tts.signal,"#log-voice");
+    if(sc.audioUrl)URL.revokeObjectURL(sc.audioUrl);
+    sc.audioBuf=r.buffer;sc.audioDur=r.duration;sc.audioUrl=URL.createObjectURL(r.blob);
+    sc.status="ပြီးပါပြီ ("+r.duration.toFixed(1)+"s)";
+    logLine("#log-voice","Scene အသံ ရပါပြီ — "+r.duration.toFixed(2)+" စက္ကန့်။");
+    renderScenes();renderVoiceScenes();updateRenderPlan();
+    return true;
+  }catch(e){
+    sc.status="မရပါ: "+scrubErr(e.message);
+    logLine("#log-voice","အသံထုတ် မရပါ: "+scrubErr(e.message));
+    renderVoiceScenes();
+    return false;
+  }
+}
+$$("#prog-voice .cancel").forEach(function(b){b.addEventListener("click",function(){
+  S.cancel.tts=true;if(S.abort.tts)S.abort.tts.abort()})});
+$("#ttsAllBtn").addEventListener("click",async function(){
+  if(!S.scenes.length){alertNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script လုပ်ပါ။");return}
+  if(!geminiKeys().length){
+    logLine("#log-voice","Gemini Key မရှိပါ။ Key ထည့်ပြီးမှ အသံထုတ်နိုင်ပါမယ်။ စာတန်းထိုးသက်သက် Render ကတော့ အခုပဲ ရပါတယ်။");
+    alertNote("Gemini Key မရှိပါ — အဆင့် ၃ မှာ ထည့်ပါ။");gotoPanel("p-script");return;
+  }
+  S.cancel.tts=false;$("#ttsAllBtn").disabled=true;
+  progVoice.start("အသံထုတ်နေတယ်…");
+  var ok=0,fail=0;
+  for(var i=0;i<S.scenes.length;i++){
+    if(S.cancel.tts){logLine("#log-voice","ရပ်လိုက်ပါပြီ။ ရပြီးသား အသံ "+ok+" ခု သိမ်းထားပါတယ်။");break}
+    progVoice.set(i/S.scenes.length*100,"Scene "+(i+1)+"/"+S.scenes.length+" အသံထုတ်နေတယ်…");
+    var done=await ttsScene(S.scenes[i]);
+    if(done)ok++;else{fail++;
+      if(S.cancel.tts)break;
+      logLine("#log-voice","Scene "+(i+1)+" မရပါ — နောက် Scene ဆက်ကြိုးစားပါမယ်။ ရွေးထားတဲ့ Fallback အတိုင်း Render မှာ ကိုင်တွယ်ပါမယ်။");
+    }
+  }
+  progVoice.done("အသံထုတ်ပြီးပါပြီ — အောင်မြင် "+ok+" / "+S.scenes.length);
+  logLine("#log-voice","ပြီးပါပြီ — အသံရတာ "+ok+" ခု"+(fail?"၊ မရတာ "+fail+" ခု":"")+"။");
+  if(ok===S.scenes.length)markDone("p-voice");
+  $("#ttsAllBtn").disabled=false;updateRenderPlan();
+});
+$("#voicePreviewBtn").addEventListener("click",async function(){
+  var sample="မင်္ဂလာပါ။ ဒါက ရွှေမြန်မာ Recap Studio ရဲ့ မြန်မာအသံ နမူနာပါ။";
+  var box=$("#voicePreviewAudio");
+  if(geminiKeys().length){
+    box.innerHTML='<div class="note">အသံနမူနာ ထုတ်နေတယ်… ('+esc(preset().label)+")</div>";
+    try{
+      var r=await geminiTTS(sample,null,"#log-voice");
+      var url=URL.createObjectURL(r.blob);
+      box.innerHTML='<div class="audio-line"><audio controls autoplay src="'+url+'"></audio><span>'+esc(preset().label)+" · "+r.duration.toFixed(1)+'s</span></div>';
+    }catch(e){box.innerHTML='<div class="note err">အသံနမူနာ မရပါ: '+esc(scrubErr(e.message))+"</div>"}
+    return;
+  }
+  /* no key: device speech synthesis, honestly labelled, not used in render */
+  if("speechSynthesis" in window){
+    var u=new SpeechSynthesisUtterance(sample);u.lang="my-MM";u.rate=1+(preset().rate/100);
+    var voices=speechSynthesis.getVoices().filter(function(v){return /^my/i.test(v.lang)});
+    if(voices.length)u.voice=voices[0];
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+    box.innerHTML='<div class="note warn">Gemini Key မရှိလို့ ဖုန်း/ကွန်ပျူတာရဲ့ ကိုယ်ပိုင်အသံနဲ့ စမ်းပြတာပါ'+
+      (voices.length?"":" (မြန်မာအသံ မတွေ့လို့ အသံထွက် မှားနိုင်ပါတယ်)")+
+      "။ ဒီအသံကို Render ထဲ ထည့်လို့ မရပါ — Render အသံအတွက် Gemini Key လိုပါတယ်။</div>";
+  }else{
+    box.innerHTML='<div class="note warn">ဒီ Browser မှာ အသံစမ်းဖို့ မရပါ။ Gemini Key ထည့်ရင် အသံနမူနာ ထုတ်ပေးပါမယ်။</div>';
+  }
+});
+
+/* ================= render settings ================= */
+function ratioSize(qualityOverride){
+  var r=$("#ratio").value,q=qualityOverride||(+$("#quality").value||720);
+  var map={
+    "9:16":{480:[480,854],720:[720,1280],1080:[1080,1920]},
+    "16:9":{480:[854,480],720:[1280,720],1080:[1920,1080]},
+    "1:1":{480:[480,480],720:[720,720],1080:[1080,1080]}
+  };
+  var s=(map[r]||map["9:16"])[q]||[720,1280];
+  return{w:s[0],h:s[1]};
+}
+function computeParts(){
+  var partSec=+$("#partSec").value||0;
+  var total=S.scenes.reduce(function(a,s){return a+sceneDur(s)},0);
+  if(!partSec||total<=partSec)return[{scenes:S.scenes.slice(),dur:total,label:"အပြည့်"}];
+  var parts=[],cur=[],curDur=0;
+  S.scenes.forEach(function(sc){
+    var d=sceneDur(sc);
+    if(cur.length&&curDur+d>partSec){parts.push({scenes:cur,dur:curDur});cur=[];curDur=0}
+    cur.push(sc);curDur+=d;
+  });
+  if(cur.length)parts.push({scenes:cur,dur:curDur});
+  var offset=0;
+  parts.forEach(function(p,i){p.label="Part "+(i+1)+" ("+fmt(offset)+"–"+fmt(offset+p.dur)+", "+p.scenes.length+" Scene)";offset+=p.dur});
+  return parts;
+}
+function updateRenderPlan(){
+  var parts=computeParts();
+  var total=S.scenes.reduce(function(a,s){return a+sceneDur(s)},0);
+  var withAudio=S.scenes.filter(function(s){return s.audioDur>0}).length;
+  var size=ratioSize();
+  $("#renderPlan").innerHTML=S.scenes.length?
+    "အစီအစဉ် — Scene <b>"+S.scenes.length+"</b> ခု · စုစုပေါင်း <b>"+fmt(total)+"</b> · အသံပါတာ <b>"+withAudio+"/"+S.scenes.length+
+    "</b> · "+$("#ratio").value+" ("+size.w+"×"+size.h+") · "+($("#fps").value||30)+" FPS · Render ကြာချိန် ≈ <b>"+fmt(total)+"</b> (Real-time)":
+    "Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။";
+  var wrap=$("#partPickWrap"),pick=$("#partPick");
+  if(parts.length>1){
+    wrap.hidden=false;
+    var cur=pick.value;
+    pick.innerHTML=parts.map(function(p,i){return '<option value="'+i+'">'+esc(p.label)+"</option>"}).join("");
+    if(cur&&+cur<parts.length)pick.value=cur;
+    $("#partInfo").innerHTML="Part <b>"+parts.length+"</b> ပိုင်း ခွဲထားပါတယ် — တစ်ပိုင်းချင်း ရွေးပြီး Render ထုတ်ပါ။ "+
+      parts.map(function(p){return esc(p.label)}).join(" · ");
+  }else{wrap.hidden=true;$("#partInfo").textContent=""}
+}
+["ratio","quality","fps","partSec"].forEach(function(id){
+  $("#"+id).addEventListener("change",updateRenderPlan);
+  $("#"+id).addEventListener("input",updateRenderPlan);
+});
+$("#ratio").addEventListener("change",drawMaskPreview);
+$("#subSize").addEventListener("input",function(){$("#subSizeVal").textContent=this.value+"%"});
+$("#musicVol").addEventListener("input",function(){$("#musicVolVal").textContent=this.value+"%"});
+$("#musicInput").addEventListener("change",async function(){
+  var f=this.files[0];if(!f)return;
+  S.musicFile=f;
+  try{
+    var ctx=ensureAudioCtx();
+    S.musicBuf=await ctx.decodeAudioData(await f.arrayBuffer());
+    logLine("#log-render","နောက်ခံတေး တင်ပြီးပါပြီ — "+f.name+" ("+fmt(S.musicBuf.duration)+")");
+  }catch(e){S.musicBuf=null;logLine("#log-render","တေးဖိုင် ဖတ်မရပါ — MP3/WAV စမ်းကြည့်ပါ။")}
+});
+$("#logoInput").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  var img=new Image();
+  img.onload=function(){S.logoImg=img;logLine("#log-render","Logo တင်ပြီးပါပြီ — "+f.name)};
+  img.onerror=function(){logLine("#log-render","Logo ပုံ ဖတ်မရပါ။")};
+  img.src=URL.createObjectURL(f);
+});
+
+/* subtitle cards */
+function splitCards(text){
+  var clean=String(text||"").trim();if(!clean)return[""];
+  var words=clean.split(/\s+/),cards=[],cur="";
+  words.forEach(function(w){
+    if((cur+" "+w).trim().length>44&&cur){cards.push(cur.trim());cur=w}
+    else cur=(cur+" "+w).trim();
+    while(cur.length>60){cards.push(cur.slice(0,44));cur=cur.slice(44)}
+  });
+  if(cur)cards.push(cur.trim());
+  return cards.length?cards:[clean];
+}
+function wrapLines(ctx,text,maxW){
+  var words=String(text).split(/\s+/),lines=[],cur="";
+  words.forEach(function(w){
+    var test=cur?cur+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w}
+    else cur=test;
+    while(ctx.measureText(cur).width>maxW&&cur.length>4){
+      var cut=cur.length-1;
+      while(cut>4&&ctx.measureText(cur.slice(0,cut)).width>maxW)cut--;
+      lines.push(cur.slice(0,cut));cur=cur.slice(cut);
+    }
+  });
+  if(cur)lines.push(cur);
+  return lines.slice(0,3);
+}
+function drawCover(ctx,src,sw,sh,W,H,zoom){
+  var scale=Math.max(W/sw,H/sh)*(zoom||1);
+  var dw=sw*scale,dh=sh*scale;
+  ctx.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
+}
+function drawSampleScene(ctx,W,H,idx,t,alpha){
+  var hues=[[28,55,18],[200,60,20],[265,55,22],[150,50,16]];
+  var h=hues[idx%hues.length];
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"hsl("+h[0]+","+h[1]+"%,"+(h[2]+16)+"%)");
+  g.addColorStop(1,"hsl("+h[0]+","+h[1]+"%,"+Math.max(6,h[2]-8)+"%)");
+  ctx.globalAlpha=alpha==null?1:alpha;
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* sun / moon moving */
+  var sx=W*(0.2+0.6*((t*0.03+idx*0.23)%1)),sy=H*0.28+Math.sin(t*0.7+idx)*H*0.03;
+  var rg=ctx.createRadialGradient(sx,sy,10,sx,sy,W*0.34);
+  rg.addColorStop(0,"rgba(255,214,120,0.95)");rg.addColorStop(0.25,"rgba(246,180,60,0.55)");rg.addColorStop(1,"rgba(246,180,60,0)");
+  ctx.fillStyle=rg;ctx.beginPath();ctx.arc(sx,sy,W*0.34,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#ffe9b0";ctx.beginPath();ctx.arc(sx,sy,Math.min(W,H)*0.055,0,Math.PI*2);ctx.fill();
+  /* hills */
+  for(var layer=0;layer<3;layer++){
+    ctx.fillStyle="hsla("+h[0]+",45%,"+(10+layer*5)+"%,0.92)";
+    ctx.beginPath();ctx.moveTo(0,H);
+    for(var x=0;x<=W;x+=W/24){
+      var y=H*(0.62+layer*0.11)+Math.sin(x/W*5+layer*2+t*0.25)*H*0.025;
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+  }
+  /* floating particles */
+  ctx.fillStyle="rgba(255,230,160,0.8)";
+  for(var i=0;i<26;i++){
+    var px=((i*137.5+t*(14+i%5*6))%W),py=H*0.15+((i*89.3)%(H*0.55))+Math.sin(t+i)*8;
+    ctx.beginPath();ctx.arc(px,py,2+(i%3),0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+/* Cached overlay: subtitle/watermark/logo are drawn once per card onto an
+   offscreen canvas, then composited with a single drawImage per frame.
+   (Redrawing text + full-frame ctx.filter blur every frame was a main
+   cause of irregular frame times / stutter.) */
+function makeOverlay(W,H,settings){
+  var c=document.createElement("canvas");c.width=W;c.height=H;
+  return{canvas:c,ctx:c.getContext("2d"),key:"",linesCache:{},W:W,H:H,settings:settings};
+}
+function paintOverlay(ov,sceneIdx,cardIdx,card){
+  var W=ov.W,H=ov.H,ctx=ov.ctx,st=ov.settings;
+  ctx.clearRect(0,0,W,H);
+  if(card){
+    var fontPx=Math.round(clamp(W*0.052,20,54)*st.subScale);
+    ctx.font="700 "+fontPx+"px 'Noto Sans Myanmar','Padauk',sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    var cacheKey=sceneIdx+":"+cardIdx;
+    var lines=ov.linesCache[cacheKey];
+    if(!lines){lines=wrapLines(ctx,card,W*0.88);ov.linesCache[cacheKey]=lines}
+    var lh=fontPx*1.45,boxH=lines.length*lh+fontPx*0.55;
+    var cy=st.subPos==="top"?H*0.13:st.subPos==="middle"?H*0.52:H-boxH/2-H*0.045;
+    if(st.subStyle!=="minimal"){
+      ctx.fillStyle=st.subStyle==="yellow"?"rgba(20,14,2,0.82)":"rgba(0,0,0,0.72)";
+      var bw=W*0.94;
+      roundRect(ctx,(W-bw)/2,cy-boxH/2,bw,boxH,14);ctx.fill();
+    }
+    lines.forEach(function(line,i){
+      var y=cy+(i-(lines.length-1)/2)*lh;
+      ctx.lineWidth=Math.max(3,fontPx*0.14);ctx.strokeStyle="rgba(0,0,0,0.9)";
+      ctx.strokeText(line,W/2,y);
+      ctx.fillStyle=st.subStyle==="yellow"?"#ffd83d":"#ffffff";
+      ctx.fillText(line,W/2,y);
+    });
+  }
+  if(st.watermark){
+    ctx.font="700 "+Math.round(clamp(W*0.034,15,34))+"px 'Noto Sans Myanmar',sans-serif";
+    ctx.textAlign="right";ctx.textBaseline="top";
+    ctx.lineWidth=4;ctx.strokeStyle="rgba(0,0,0,0.75)";
+    ctx.strokeText(st.watermark,W-18,14);
+    ctx.fillStyle="rgba(255,240,200,0.95)";ctx.fillText(st.watermark,W-18,14);
+  }
+  if(S.logoImg){
+    var lw=Math.round(W*0.16),lh2=lw*S.logoImg.height/S.logoImg.width;
+    ctx.drawImage(S.logoImg,16,14,lw,lh2);
+  }
+}
+/* Cheap blur masks (top + bottom): downscale each mask region of the
+   already-drawn frame to quarter resolution (strength = divisor) and draw
+   it back up — smoothing does the blur. No ctx.filter per frame, so
+   Smooth 720p / 30 FPS stays smooth. Refreshed every 3rd frame. */
+function makeBlurMasks(W,H,masks){
+  return (masks||[]).filter(function(m){return m.enabled}).map(function(m){
+    var x=Math.round(m.x/100*W),y=Math.round(m.y/100*H);
+    var w=Math.max(2,Math.round(m.w/100*W)),h=Math.max(2,Math.round(m.h/100*H));
+    var div=clamp(m.strength||4,2,12);
+    var c=document.createElement("canvas");
+    c.width=Math.max(2,Math.round(w/div));c.height=Math.max(2,Math.round(h/div));
+    return{canvas:c,ctx:c.getContext("2d"),x:x,y:y,w:w,h:h,opacity:clamp(m.opacity||95,20,100)/100};
+  });
+}
+function drawBlurMasks(ctx,list,refresh){
+  list.forEach(function(m){
+    if(refresh){
+      m.ctx.imageSmoothingEnabled=true;
+      m.ctx.drawImage(ctx.canvas,m.x,m.y,m.w,m.h,0,0,m.canvas.width,m.canvas.height);
+    }
+    ctx.save();
+    ctx.globalAlpha=m.opacity;
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(m.canvas,0,0,m.canvas.width,m.canvas.height,m.x,m.y,m.w,m.h);
+    ctx.fillStyle="rgba(8,6,3,0.28)";ctx.fillRect(m.x,m.y,m.w,m.h);
+    ctx.restore();
+  });
+}
+function waitCanPlay(v,timeoutMs){
+  return new Promise(function(resolve){
+    if(v.readyState>=3){resolve(true);return}
+    var done=false;
+    function finish(ok){if(done)return;done=true;v.removeEventListener("canplay",onReady);resolve(ok)}
+    function onReady(){finish(true)}
+    v.addEventListener("canplay",onReady);
+    setTimeout(function(){finish(v.readyState>=2)},timeoutMs||2000);
+  });
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+
+/* ================= render engine ================= */
+$$("#prog-render .cancel").forEach(function(b){b.addEventListener("click",function(){S.cancel.render=true})});
+function pickMime(){
+  if(typeof MediaRecorder==="undefined")return null;
+  var cands=[
+    {mime:"video/mp4;codecs=avc1.640028,mp4a.40.2",ext:"mp4",label:"MP4"},
+    {mime:"video/mp4",ext:"mp4",label:"MP4"},
+    {mime:"video/webm;codecs=vp9,opus",ext:"webm",label:"WebM"},
+    {mime:"video/webm;codecs=vp8,opus",ext:"webm",label:"WebM"},
+    {mime:"video/webm",ext:"webm",label:"WebM"}
+  ];
+  for(var i=0;i<cands.length;i++){
+    try{if(MediaRecorder.isTypeSupported(cands[i].mime))return cands[i]}catch(e){}
+  }
+  return{mime:"",ext:"webm",label:"WebM"};
+}
+$("#renderBtn").addEventListener("click",renderVideo);
+
+async function renderVideo(){
+  if(S.rendering)return;
+  if(!S.scenes.length){alertNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။");gotoPanel("p-script");return}
+  if(!S.sample&&!S.file){alertNote("ဗီဒီယို မတင်ရသေးပါ (အဆင့် ၁)။");gotoPanel("p-upload");return}
+  if(!S.sample&&!$("#rightsConfirm").checked){
+    alertNote("အဆင့် ၁ မှာ အသုံးပြုခွင့် အတည်ပြုချက် အရင် အမှန်ခြစ်ပေးပါ။");gotoPanel("p-upload");return}
+  var empty=S.scenes.filter(function(s){return !String(s.text||"").trim()});
+  if(empty.length){alertNote("စာမရှိတဲ့ Scene "+empty.length+" ခု ရှိနေပါတယ် — အဆင့် ၃ မှာ စာဖြည့်ပါ (သို့) ဖျက်ပါ။");return}
+  var fallback=($('input[name="fallback"]:checked')||{}).value||"subs";
+  var missing=S.scenes.filter(function(s){return !(s.audioDur>0)});
+  if(missing.length&&fallback==="stop"){
+    alertNote("အသံမရသေးတဲ့ Scene "+missing.length+" ခု ရှိပြီး 'ရပ်မယ်' ရွေးထားလို့ Render မလုပ်ပါ။ အဆင့် ၄ မှာ အသံ ပြန်ထုတ်ပါ (သို့) Fallback ပြောင်းပါ။");
+    gotoPanel("p-voice");return;
+  }
+  if(typeof MediaRecorder==="undefined"||!HTMLCanvasElement.prototype.captureStream){
+    alertNote("ဒီ Browser က ဗီဒီယို Render ထုတ်တာ မပံ့ပိုးပါ။ Chrome (Android/ကွန်ပျူတာ) မှာ စမ်းကြည့်ပါ။");return;
+  }
+  var parts=computeParts();
+  var partIdx=parts.length>1?clamp(+$("#partPick").value||0,0,parts.length-1):0;
+  var scenes=parts[partIdx].scenes;
+  var timings=[],cursor=0;
+  scenes.forEach(function(sc){
+    var d=sceneDur(sc);
+    timings.push({sc:sc,offset:cursor,dur:d,cards:splitCards(sc.text)});
+    cursor+=d;
+  });
+  var total=cursor;
+  var settings={
+    subStyle:$("#subStyle").value,subPos:$("#subPos").value,
+    subScale:(+$("#subSize").value||100)/100,
+    masks:JSON.parse(JSON.stringify([MASKS.top,MASKS.bottom])),
+    watermark:$("#watermark").value.trim(),
+    normalize:$("#normalize").checked,
+    musicVol:(+$("#musicVol").value||0)/100,
+    origMode:$("#origAudio").value
+  };
+  if(fallback==="original"&&missing.length&&settings.origMode==="mute")settings.origMode="keep";
+  var R={timings:timings,total:total,scenes:scenes,parts:parts,partIdx:partIdx,
+    missing:missing,fallback:fallback,mime:pickMime(),settings:settings};
+  var fps=clamp(+$("#fps").value||30,12,30),quality=+$("#quality").value||720;
+
+  S.rendering=true;S.cancel.render=false;$("#renderBtn").disabled=true;
+  progRender.start("Render ပြင်ဆင်နေတယ်…");
+  logLine("#log-render","Render စပါပြီ — "+$("#ratio").value+" · "+scenes.length+" Scene · "+
+    fmt(total)+" · ဖိုင် "+R.mime.label+
+    (missing.length?" · အသံမပါ Scene "+missing.length+" ခုကို "+(fallback==="original"?"မူရင်းအသံနဲ့":"စာတန်းထိုးသက်သက်နဲ့")+" ထုတ်ပါမယ်":" · အသံအပြည့်ပါပါတယ်"));
+  logLine("#log-render","ဒီ App ကို ရှေ့မှာပဲ ဖွင့်ထားပါ၊ တခြား App တွေ ပိတ်ထားပါ — နောက်ကွယ်ရောက်ရင် ပုံရိပ် ထစ်သွားနိုင်ပါတယ်။");
+
+  var result=null;
+  try{
+    result=await renderOnce(R,{fps:fps,quality:quality,label:""});
+    if(result&&!result.cancelled&&result.blob&&result.blob.size){
+      var d=result.diag;
+      var bad=(result.diff!==null&&result.diff>0.25)||d.droppedPct>8;
+      var canRetry=!(fps<=24&&quality<=720);
+      if(bad&&canRetry&&!S.cancel.render){
+        logLine("#log-render","ပထမအကြိမ်မှာ Frame "+d.droppedPct.toFixed(1)+"% လွတ်သွား/ကြာချိန်လွဲလို့ Smooth 720p · 24 FPS နဲ့ အလိုအလျောက် ပြန်ထုတ်ပါမယ် (အချိန် ထပ်ကြာပါမယ် — ရပ်ချင်ရင် 'ရပ်မယ်' နှိပ်ပါ)။");
+        var retry=await renderOnce(R,{fps:24,quality:Math.min(quality,720),label:" (Smooth ပြန်ထုတ်)"});
+        if(retry&&retry.cancelled){result=retry}
+        else if(retry&&retry.blob&&retry.blob.size){
+          var score=function(r){return r.diag.droppedPct+(r.diff||0)*40};
+          if(score(retry)<=score(result)){
+            result=retry;
+            logLine("#log-render","Smooth ပြန်ထုတ်တဲ့ ဖိုင်က ပိုချောလို့ အဲဒီဖိုင်ကို သုံးပါမယ်။");
+          }else{
+            logLine("#log-render","ပထမဖိုင်က ပိုကောင်းနေလို့ ပထမဖိုင်ကိုပဲ သုံးပါမယ်။");
+          }
+        }
+      }else if(bad){
+        logLine("#log-render","သတိ — Frame တချို့ လွတ်သွားပါတယ်။ တခြား App တွေ ပိတ်ပြီး Smooth 720p · 24 FPS နဲ့ ပြန် Render ထုတ်ကြည့်ပါ။");
+      }
+    }
+  }catch(e){
+    logLine("#log-render","Render အမှား — "+scrubErr(e&&e.message||String(e)));
+  }
+  S.rendering=false;$("#renderBtn").disabled=false;
+
+  if(!result||result.cancelled){
+    progRender.stop("Render ရပ်လိုက်ပါပြီ — ဖိုင် မထုတ်ပါ။");
+    logLine("#log-render","Render ကို ရပ်လိုက်ပါတယ်။ Scene နဲ့ အသံတွေ မပျက်ပါ — ပြန် Render ထုတ်နိုင်ပါတယ်။");
+    return;
+  }
+  if(!result.blob||!result.blob.size){
+    progRender.stop("Render မအောင်မြင်ပါ");
+    logLine("#log-render","ဖိုင် အလွတ်ဖြစ်နေပါတယ် — Browser က Recording ကို ပိတ်ထားနိုင်ပါတယ်။ Chrome မှာ ပြန်စမ်းပါ။");
+    return;
+  }
+  progRender.done("Render ပြီးပါပြီ");
+  var name=safeName($("#titleInput").value||"shwe-myanmar-recap")+"_"+$("#ratio").value.replace(":","x")+
+    (parts.length>1?"_part"+(partIdx+1):"")+"."+R.mime.ext;
+  var out={url:result.url,blob:result.blob,name:name,label:R.mime.label,ratio:$("#ratio").value,
+    expected:total,measured:result.measured,size:result.blob.size,
+    part:parts.length>1?partIdx+1:0,diag:result.diag};
+  S.outputs.unshift(out);renderOutputs();markDone("p-render");
+  showDiag(result.diag,result.diff);
+  var dg=result.diag;
+  logLine("#log-render","ပြီးပါပြီ — "+name+" ("+fmtSize(result.blob.size)+", "+R.mime.label+") · မျှော်မှန်းကြာချိန် "+fmt(total)+
+    (result.measured?" · ဖိုင်အစစ် "+result.measured.toFixed(2)+"s (ကွာခြားချက် "+result.diff.toFixed(2)+"s)":" · ဖိုင်ကြာချိန် တိုင်းမရပါ"));
+  logLine("#log-render","Frame စစ်ဆေးချက် — ပစ်မှတ် "+dg.fps+" FPS · ထုတ်ပြီး "+dg.emitted+" Frame · လွတ် "+dg.dropped+
+    " ("+dg.droppedPct.toFixed(1)+"%) · အများဆုံး ကွာဟချက် "+dg.maxGapMs+" ms · ပျမ်းမျှ "+dg.effFps.toFixed(1)+" FPS");
+  if(dg.droppedPct>8)
+    logLine("#log-render","သတိ — Frame လွတ်တာ များနေသေးလို့ ထစ်နိုင်ပါတယ်။ တခြား App တွေ ပိတ်ပြီး Smooth 720p · 24 FPS နဲ့ ပြန်ထုတ်ကြည့်ပါ။");
+  logLine("#log-render","အရင်ထစ်တဲ့ဖိုင်နဲ့ နှိုင်းဖို့ ဒီ Project/Video ကိုပဲ ပြန် Render ထုတ်ပြီး စစ်ကြည့်ပါနော်။");
+  if(R.mime.ext==="webm")
+    logLine("#log-render","ဒီ Browser က MP4 မထုတ်နိုင်လို့ WebM ထုတ်ပေးထားပါတယ်။ TikTok/YouTube တင်လို့ ရပါတယ်။");
+}
+function showDiag(d,diff){
+  var el=$("#diag-render");if(!el||!d)return;
+  el.hidden=false;
+  el.innerHTML=
+    "<div><b>"+d.fps+" FPS</b><span>ပစ်မှတ် Frame Rate · "+d.width+"×"+d.height+"</span></div>"+
+    "<div><b>"+d.emitted+"</b><span>ထုတ်ပြီး Frame</span></div>"+
+    "<div><b>"+d.droppedPct.toFixed(1)+"%</b><span>လွတ်သွား Frame ("+d.dropped+")</span></div>"+
+    "<div><b>"+d.maxGapMs+" ms</b><span>အများဆုံး Frame ကွာဟချက်</span></div>"+
+    "<div><b>"+d.effFps.toFixed(1)+" FPS</b><span>အစစ် ပျမ်းမျှ Frame Rate</span></div>"+
+    "<div><b>"+(diff===null||diff===undefined?"—":diff.toFixed(2)+"s")+"</b><span>ကြာချိန် ကွာခြားချက်</span></div>";
+}
+
+/* One render pass. Frames are emitted on exact fixed slots (captureStream(0)
+   + requestFrame where supported); missed slots are skipped, never burst.
+   Two source <video> elements ping-pong so scene changes need no seek while
+   recording; within a scene the footage plays continuously (playbackRate
+   fits it to the narration) instead of jumping every few seconds. */
+async function renderOnce(R,opt){
+  var timings=R.timings,total=R.total,mime=R.mime,settings=R.settings;
+  var fps=opt.fps,size=ratioSize(opt.quality),W=size.w,H=size.h;
+  var canvas=$("#renderCanvas");canvas.width=W;canvas.height=H;canvas.classList.add("on");
+  var ctx=canvas.getContext("2d",{alpha:false});
+  var overlay=makeOverlay(W,H,settings);
+  var blurMasks=makeBlurMasks(W,H,settings.masks);
+  logLine("#log-render","Render ထုတ်နေတယ်"+opt.label+" — "+W+"×"+H+" · "+fps+" FPS");
+  progRender.set(0,"Render ပြင်ဆင်နေတယ်…");
+
+  var vids=[workVideo,workVideo2],activeIdx=0,preparedFor=-1,pingpong=false;
+  var curScene=0,emitted=1,dropped=0,lastSlot=0,frameCount=0;
+  var maxGapMs=1000/fps,loops=0,boundarySeeks=0,lastProg=0;
+  function rateFor(tm){
+    var span=Math.max(0.5,tm.sc.end-tm.sc.start);
+    return clamp(span/tm.dur,0.5,1.5);
+  }
+  function continuous(i){
+    return i>0&&Math.abs(timings[i].sc.start-timings[i-1].sc.end)<0.4;
+  }
+  function activeVid(){return vids[activeIdx]}
+  function maybePrepare(t){
+    if(!pingpong)return;
+    for(var j=curScene+1;j<timings.length;j++){
+      if(continuous(j))continue;
+      if(preparedFor===j)return;
+      if(timings[j].offset-t<3){
+        preparedFor=j;
+        var idle=vids[1-activeIdx];
+        idle.pause();idle.playbackRate=rateFor(timings[j]);
+        seekVideo(idle,timings[j].sc.start,2500);
+      }
+      return;
+    }
+  }
+  function enterScene(idx){
+    curScene=idx;
+    if(S.sample)return;
+    var tm=timings[idx];
+    if(pingpong&&idx>0&&!continuous(idx)&&preparedFor===idx){
+      vids[activeIdx].pause();
+      activeIdx=1-activeIdx;preparedFor=-1;
+      var v=activeVid();v.playbackRate=rateFor(tm);v.play().catch(function(){});
+    }else{
+      var v2=activeVid();v2.playbackRate=rateFor(tm);
+      if(idx>0&&!continuous(idx)&&Math.abs(v2.currentTime-tm.sc.start)>0.6){
+        boundarySeeks++;
+        seekVideo(v2,tm.sc.start,1500).then(function(){v2.play().catch(function(){})});
+      }else if(v2.paused){v2.play().catch(function(){})}
+    }
+  }
+  function drawFrame(t){
+    var idx=0;
+    for(var i=0;i<timings.length;i++){if(t>=timings[i].offset)idx=i}
+    if(idx!==curScene)enterScene(idx);
+    var tm=timings[idx],sceneElapsed=clamp(t-tm.offset,0,tm.dur);
+    maybePrepare(t);
+    if(S.sample){
+      drawSampleScene(ctx,W,H,S.scenes.indexOf(tm.sc),t,1);
+    }else{
+      var v=activeVid();
+      if(v.readyState>=2&&v.currentTime>=tm.sc.end-0.05&&sceneElapsed<tm.dur-0.6){
+        loops++;
+        seekVideo(v,tm.sc.start,1200).then(function(){v.play().catch(function(){})});
+      }
+      if(v.paused&&v.readyState>=2)v.play().catch(function(){});
+      if(v.videoWidth){
+        var zoom=1+0.05*(sceneElapsed/Math.max(1,tm.dur));
+        drawCover(ctx,v,v.videoWidth,v.videoHeight,W,H,zoom);
+      }else{
+        ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+      }
+    }
+    if(blurMasks.length)drawBlurMasks(ctx,blurMasks,frameCount%3===0);
+    var cardIdx=clamp(Math.floor(sceneElapsed/tm.dur*tm.cards.length),0,tm.cards.length-1);
+    var key=idx+":"+cardIdx;
+    if(overlay.key!==key){
+      overlay.key=key;
+      paintOverlay(overlay,idx,cardIdx,tm.cards[cardIdx]||"");
+    }
+    ctx.drawImage(overlay.canvas,0,0);
+  }
+
+  /* pre-seek before the recorder starts — no seek waits inside the loop */
+  if(!S.sample){
+    workVideo.pause();workVideo.playbackRate=rateFor(timings[0]);
+    if(settings.origMode==="mute"){
+      workVideo.muted=true;workVideo2.muted=true;
+      try{
+        if(workVideo2.getAttribute("src")!==S.url)workVideo2.src=S.url;
+        pingpong=await waitCanPlay(workVideo2,3000);
+      }catch(e){pingpong=false}
+    }else{
+      workVideo.muted=false;
+    }
+    await seekVideo(workVideo,timings[0].sc.start,3000);
+    await waitCanPlay(workVideo,2000);
+    if(pingpong&&timings.length>1&&!continuous(1)){
+      workVideo2.pause();workVideo2.playbackRate=rateFor(timings[1]);
+      await seekVideo(workVideo2,timings[1].sc.start,3000);
+      preparedFor=1;
+    }
+  }
+  if(S.cancel.render)return{cancelled:true};
+
+  /* audio graph — narration locked to t0 */
+  var actx=ensureAudioCtx();
+  var dest=actx.createMediaStreamDestination();
+  var master=actx.createGain();master.gain.value=0.95;
+  var tail=master;
+  if(settings.normalize){
+    var comp=actx.createDynamicsCompressor();
+    comp.threshold.value=-18;comp.knee.value=24;comp.ratio.value=6;
+    comp.attack.value=0.004;comp.release.value=0.24;
+    master.connect(comp);tail=comp;
+  }
+  tail.connect(dest);
+  var t0=actx.currentTime+0.3;
+  var sources=[];
+  timings.forEach(function(tm){
+    if(tm.sc.audioBuf){
+      var src=actx.createBufferSource();src.buffer=tm.sc.audioBuf;
+      var g=actx.createGain();g.gain.value=1;
+      src.connect(g);g.connect(master);src.start(t0+tm.offset);sources.push(src);
+    }
+  });
+  var musicGain=null;
+  if(S.musicBuf){
+    var ms=actx.createBufferSource();ms.buffer=S.musicBuf;ms.loop=true;
+    musicGain=actx.createGain();
+    musicGain.gain.setValueAtTime(settings.musicVol,t0);
+    musicGain.gain.setValueAtTime(settings.musicVol,Math.max(t0,t0+total-1.2));
+    musicGain.gain.linearRampToValueAtTime(0.0001,t0+total);
+    ms.connect(musicGain);musicGain.connect(master);
+    ms.start(t0);ms.stop(t0+total+0.1);sources.push(ms);
+  }else if(S.sample){
+    musicGain=actx.createGain();
+    var sv=Math.max(0.05,settings.musicVol||0.12);
+    musicGain.gain.setValueAtTime(0.0001,t0);
+    musicGain.gain.linearRampToValueAtTime(sv,t0+1);
+    musicGain.gain.setValueAtTime(sv,Math.max(t0+1,t0+total-1.2));
+    musicGain.gain.linearRampToValueAtTime(0.0001,t0+total);
+    musicGain.connect(master);
+    [220,277.18,329.63,440].forEach(function(f,i){
+      var o=actx.createOscillator();o.type="sine";o.frequency.value=f;
+      var og=actx.createGain();og.gain.value=0.16/(i+1);
+      var lfo=actx.createOscillator();lfo.frequency.value=0.13+i*0.07;
+      var lg=actx.createGain();lg.gain.value=0.05;
+      lfo.connect(lg);lg.connect(og.gain);
+      o.connect(og);og.connect(musicGain);
+      o.start(t0);o.stop(t0+total+0.1);lfo.start(t0);lfo.stop(t0+total+0.1);
+      sources.push(o);
+    });
+    logLine("#log-render","နမူနာအတွက် နောက်ခံတေးသံကို Browser က ဖန်တီးပေးထားပါတယ်။");
+  }
+  var origGain=null;
+  if(!S.sample&&settings.origMode!=="mute"){
+    try{
+      if(!S.origSource)S.origSource=actx.createMediaElementSource(workVideo);
+      origGain=actx.createGain();
+      origGain.gain.value=settings.origMode==="duck"?0.06:0.55;
+      S.origSource.connect(origGain);origGain.connect(master);
+    }catch(e){
+      logLine("#log-render","မူရင်းအသံ ချိတ်မရပါ — အသံမပါဘဲ ဆက်ထုတ်ပါမယ်။ ("+scrubErr(e.message)+")");
+    }
+  }
+
+  /* recorder — manual fixed-slot capture when the browser supports it */
+  var stream=canvas.captureStream(0);
+  var vtrack=stream.getVideoTracks()[0];
+  var manual=!!(vtrack&&typeof vtrack.requestFrame==="function");
+  if(!manual){
+    stream=canvas.captureStream(fps);
+    vtrack=stream.getVideoTracks()[0];
+  }
+  dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
+  var chunks=[],recorder;
+  var vbps=opt.quality>=1080?10000000:opt.quality>=720?6000000:3500000;
+  try{
+    recorder=new MediaRecorder(stream,mime.mime?
+      {mimeType:mime.mime,videoBitsPerSecond:vbps,audioBitsPerSecond:160000}:undefined);
+  }catch(e){
+    recorder=new MediaRecorder(stream);
+  }
+  recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  var stopped=new Promise(function(res){recorder.onstop=res});
+
+  drawFrame(0);
+  var startAtPerf=performance.now()+(t0-actx.currentTime)*1000;
+  await new Promise(function(r){
+    setTimeout(r,Math.max(0,startAtPerf-performance.now()));
+  });
+  if(S.cancel.render){
+    sources.forEach(function(s){try{s.stop()}catch(e){}});
+    if(origGain){try{S.origSource.disconnect(origGain)}catch(e){}try{origGain.disconnect()}catch(e){}}
+    try{master.disconnect()}catch(e){}
+    return{cancelled:true};
+  }
+  recorder.start(1000);
+  if(!S.sample)activeVid().play().catch(function(){});
+  if(manual)vtrack.requestFrame();
+
+  await new Promise(function(resolve){
+    var deadline=startAtPerf+(total+2)*1000;
+    function tick(){
+      var now=performance.now();
+      var elapsed=(now-startAtPerf)/1000;
+      if(S.cancel.render||elapsed>=total+0.1||now>deadline){resolve();return}
+      var slot=Math.floor(Math.min(elapsed,total)*fps);
+      if(slot>lastSlot){
+        var gapSlots=slot-lastSlot;
+        dropped+=gapSlots-1;
+        if(gapSlots*1000/fps>maxGapMs)maxGapMs=gapSlots*1000/fps;
+        lastSlot=slot;
+        drawFrame(slot/fps);
+        if(manual)vtrack.requestFrame();
+        emitted++;frameCount++;
+      }
+      if(now-lastProg>250){
+        lastProg=now;
+        progRender.set(clamp(elapsed/total*100,0,100),
+          "Scene "+(curScene+1)+"/"+timings.length+" · "+fmt(elapsed)+" / "+fmt(total)+opt.label);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+
+  var cancelled=S.cancel.render;
+  try{if(recorder.state!=="inactive")recorder.stop()}catch(e){}
+  await stopped;
+  sources.forEach(function(s){try{s.stop()}catch(e){}});
+  if(origGain){try{S.origSource.disconnect(origGain)}catch(e){}try{origGain.disconnect()}catch(e){}}
+  try{master.disconnect()}catch(e){}
+  if(!S.sample){
+    workVideo.pause();workVideo2.pause();
+    workVideo.muted=true;workVideo2.muted=true;
+    workVideo.playbackRate=1;workVideo2.playbackRate=1;
+  }
+  if(cancelled)return{cancelled:true};
+  var blob=new Blob(chunks,{type:mime.mime?mime.mime.split(";")[0]:"video/webm"});
+  var url=blob.size?URL.createObjectURL(blob):null;
+  var measured=url?await probeDuration(url):null;
+  var diag={fps:fps,quality:opt.quality,width:W,height:H,emitted:emitted,
+    dropped:dropped,droppedPct:100*dropped/Math.max(1,emitted+dropped),
+    maxGapMs:Math.round(maxGapMs),effFps:emitted/Math.max(0.1,total),
+    manual:manual,loops:loops,boundarySeeks:boundarySeeks};
+  return{blob:blob,url:url,measured:measured,
+    diff:measured?Math.abs(measured-total):null,diag:diag};
+}
+function probeDuration(url){
+  return new Promise(function(resolve){
+    var v=document.createElement("video");v.muted=true;v.preload="metadata";v.src=url;
+    var done=false;
+    function finish(d){if(done)return;done=true;resolve(d&&isFinite(d)?d:null)}
+    v.onloadedmetadata=function(){
+      if(isFinite(v.duration)&&v.duration>0)finish(v.duration);
+      else{ /* webm duration fix */
+        v.currentTime=1e7;
+        v.ontimeupdate=function(){v.ontimeupdate=null;finish(v.duration)};
+        setTimeout(function(){finish(v.duration)},2500);
+      }
+    };
+    v.onerror=function(){finish(null)};
+    setTimeout(function(){finish(null)},6000);
+  });
+}
+function renderOutputs(){
+  var wrap=$("#outputs");
+  if(!S.outputs.length)return;
+  wrap.innerHTML=S.outputs.map(function(o,i){
+    return '<div class="output"><video controls playsinline src="'+o.url+'"></video>'+
+      '<div class="kv"><b>'+esc(o.name)+'</b> · '+esc(o.label)+' · '+esc(o.ratio)+
+      (o.part?" · Part "+o.part:"")+' · '+fmtSize(o.size)+
+      '<br>မျှော်မှန်းကြာချိန် '+o.expected.toFixed(2)+'s'+
+      (o.measured?" · ဖိုင်အစစ် "+o.measured.toFixed(2)+"s":"")+
+      (o.diag?'<br>Frame — ပစ်မှတ် '+o.diag.fps+' FPS · ထုတ်ပြီး '+o.diag.emitted+
+        ' · လွတ် '+o.diag.droppedPct.toFixed(1)+'% · အများဆုံး ကွာဟချက် '+o.diag.maxGapMs+' ms':'')+'</div>'+
+      '<div class="btnrow" style="margin:6px 0 0"><a class="btn primary small" href="'+o.url+'" download="'+esc(o.name)+'">ဒေါင်းလုဒ် လုပ်မယ်</a></div></div>';
+  }).join("");
+}
+
+/* ================= thumbnail & exports ================= */
+$("#thumbBtn").addEventListener("click",async function(){
+  var W=1280,H=720,c=document.createElement("canvas");c.width=W;c.height=H;
+  var x=c.getContext("2d");
+  var thumb=(S.scenes[0]&&S.scenes[0].thumb)||(S.candidates[0]&&S.candidates[0].thumb);
+  if(S.sample||!thumb){drawSampleScene(x,W,H,0,3,1)}
+  else{
+    await new Promise(function(res){var img=new Image();
+      img.onload=function(){drawCover(x,img,img.width,img.height,W,H,1);res()};
+      img.onerror=function(){drawSampleScene(x,W,H,0,3,1);res()};
+      img.src=thumb});
+  }
+  var g=x.createLinearGradient(0,H*0.35,0,H);
+  g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,0.88)");
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var title=$("#titleInput").value.trim()||"ရွှေမြန်မာ Recap";
+  x.font="800 72px 'Noto Sans Myanmar','Padauk',sans-serif";
+  x.textAlign="center";x.textBaseline="middle";
+  var lines=wrapLines(x,title,W*0.9).slice(0,2);
+  lines.forEach(function(line,i){
+    var y=H-150+(i-(lines.length-1)/2)*92;
+    x.lineWidth=12;x.strokeStyle="rgba(0,0,0,0.9)";x.strokeText(line,W/2,y);
+    x.fillStyle="#ffd83d";x.fillText(line,W/2,y);
+  });
+  if(S.logoImg){var lw=170,lh=lw*S.logoImg.height/S.logoImg.width;x.drawImage(S.logoImg,28,24,lw,lh)}
+  c.toBlob(function(b){downloadBlob(b,safeName(title)+"_thumbnail.png");
+    logLine("#log-render","Thumbnail ထုတ်ပြီးပါပြီ (1280×720)။")},"image/png");
+});
+function srtTime(sec){
+  var ms=Math.round(sec*1000),h=Math.floor(ms/3600000);ms%=3600000;
+  var m=Math.floor(ms/60000);ms%=60000;var s=Math.floor(ms/1000);ms%=1000;
+  return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+","+String(ms).padStart(3,"0");
+}
+function needScenes(){
+  if(!S.scenes.length){alertNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။");return false}
+  return true;
+}
+$("#exportSrt").addEventListener("click",function(){
+  if(!needScenes())return;
+  var out=[],cursor=0,n=1;
+  S.scenes.forEach(function(sc){
+    var dur=sceneDur(sc),cards=splitCards(sc.text),each=dur/cards.length;
+    cards.forEach(function(card,i){
+      out.push(n+++"\n"+srtTime(cursor+i*each)+" --> "+srtTime(cursor+(i+1)*each)+"\n"+card+"\n");
+    });
+    cursor+=dur;
+  });
+  downloadText(out.join("\n"),safeName($("#titleInput").value||"recap")+".srt","text/plain;charset=utf-8");
+});
+$("#exportScript").addEventListener("click",function(){
+  if(!needScenes())return;
+  var lines=[$("#titleInput").value,"",$("#descInput").value,"",$("#tagsInput").value,"","--- Script ---"];
+  S.scenes.forEach(function(sc,i){
+    lines.push("\nScene "+(i+1)+" ["+fmt(sc.start)+" → "+fmt(sc.end)+"] ("+sc.emotion+", ~"+sceneDur(sc).toFixed(1)+"s)");
+    lines.push(sc.text);
+  });
+  lines.push("\n--- Rights ---","Owner/source: "+$("#rightsOwner").value,
+    "License: "+$("#rightsLicense").value,"Notes: "+$("#rightsNotes").value);
+  downloadText(lines.join("\n"),safeName($("#titleInput").value||"recap")+"_script.txt");
+});
+function timelineData(){
+  var cursor=0;
+  return{
+    app:"Shwe Myanmar Recap Studio",version:1,exportedAt:new Date().toISOString(),
+    title:$("#titleInput").value,description:$("#descInput").value,hashtags:$("#tagsInput").value,
+    source:S.sample?{sample:true}:{name:S.file?S.file.name:"",duration:S.duration,width:S.width,height:S.height},
+    rights:{owner:$("#rightsOwner").value,license:$("#rightsLicense").value,notes:$("#rightsNotes").value,
+      confirmed:$("#rightsConfirm").checked},
+    settings:{targetSeconds:+$("#targetSec").value||95,voice:$("#voicePreset").value,
+      ratio:$("#ratio").value,quality:+$("#quality").value||720,fps:+$("#fps").value||30,
+      subtitleStyle:$("#subStyle").value,subtitlePosition:$("#subPos").value,
+      blurMask:!!(MASKS.top.enabled||MASKS.bottom.enabled),
+      blurMasks:JSON.parse(JSON.stringify({top:MASKS.top,bottom:MASKS.bottom})),
+      originalAudio:$("#origAudio").value,
+      watermark:$("#watermark").value,partSeconds:+$("#partSec").value||0},
+    scenes:S.scenes.map(function(sc,i){
+      var d=sceneDur(sc),row={index:i+1,sourceStart:sc.start,sourceEnd:sc.end,
+        outputStart:Math.round(cursor*100)/100,outputEnd:Math.round((cursor+d)*100)/100,
+        duration:Math.round(d*100)/100,text:sc.text,emotion:sc.emotion,
+        hasNarrationAudio:!!sc.audioDur};
+      cursor+=d;return row;
+    }),
+    totalDuration:Math.round(cursor*100)/100
+  };
+}
+$("#exportTimeline").addEventListener("click",function(){
+  if(!needScenes())return;
+  downloadText(JSON.stringify(timelineData(),null,2),
+    safeName($("#titleInput").value||"recap")+"_timeline.json","application/json");
+});
+$("#exportProject").addEventListener("click",function(){
+  downloadText(JSON.stringify(timelineData(),null,2),
+    safeName($("#titleInput").value||"recap")+"_project.json","application/json");
+  logLine("#log-render","Project JSON ထုတ်ပြီးပါပြီ။ API Key နဲ့ ဗီဒီယိုဖိုင် မပါပါ — ပြန်ဖွင့်ရင် ဗီဒီယို ပြန်ရွေးပေးပါ။");
+});
+$("#importProjectBtn").addEventListener("click",function(){$("#importProjectInput").click()});
+$("#importProjectInput").addEventListener("change",async function(){
+  var f=this.files[0];if(!f)return;
+  try{
+    var data=JSON.parse(await f.text());
+    $("#titleInput").value=data.title||"";$("#descInput").value=data.description||"";
+    $("#tagsInput").value=data.hashtags||"";
+    if(data.rights){$("#rightsOwner").value=data.rights.owner||"";
+      $("#rightsLicense").value=data.rights.license||"";$("#rightsNotes").value=data.rights.notes||"";
+      $("#rightsConfirm").checked=!!data.rights.confirmed}
+    if(data.settings){var st=data.settings;
+      if(st.targetSeconds)$("#targetSec").value=st.targetSeconds;
+      if(st.voice)$("#voicePreset").value=st.voice;
+      if(st.ratio)$("#ratio").value=st.ratio;
+      if(st.quality)$("#quality").value=String(st.quality);
+      if(st.fps)$("#fps").value=String(st.fps);
+      if(st.subtitleStyle)$("#subStyle").value=st.subtitleStyle;
+      if(st.subtitlePosition)$("#subPos").value=st.subtitlePosition;
+      if(st.blurMasks&&st.blurMasks.top&&st.blurMasks.bottom){
+        MASKS.top=clampMask(Object.assign(defaultMask("top"),st.blurMasks.top));
+        MASKS.bottom=clampMask(Object.assign(defaultMask("bottom"),st.blurMasks.bottom));
+      }else{ /* old project: single bottom mask flag */
+        MASKS.top=defaultMask("top");MASKS.bottom=defaultMask("bottom");
+        MASKS.bottom.enabled=st.blurMask!==false;
+      }
+      syncMaskUI();drawMaskPreview();
+      if(st.originalAudio)$("#origAudio").value=st.originalAudio;
+      $("#watermark").value=st.watermark||"";
+      $("#partSec").value=st.partSeconds||0;
+    }
+    S.scenes=(data.scenes||[]).map(function(s){
+      var sc=mkScene(s.sourceStart||0,s.sourceEnd||0,s.text||"",s.emotion||"neutral");
+      sc.thumb=nearestThumb(sc.start);return sc;
+    });
+    renderScenes();renderVoiceScenes();updateRenderPlan();
+    logLine("#log-render","Project ပြန်တင်ပြီးပါပြီ — Scene "+S.scenes.length+" ခု။ ဗီဒီယိုဖိုင် ပြန်ရွေးဖို့ လိုရင် အဆင့် ၁ မှာ တင်ပါ။");
+    gotoPanel("p-script");
+  }catch(e){alertNote("Project JSON ဖတ်မရပါ — ဒီ App က ထုတ်ထားတဲ့ ဖိုင်လား စစ်ပါ။")}
+  this.value="";
+});
+
+/* init */
+renderScenes();renderVoiceScenes();updateRenderPlan();
+window.addEventListener("beforeunload",function(){
+  if(S.rendering||S.analyzing)return;
+});
+</script>
+</body>
+</html>
