@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>ရွှေမြန်မာ Recap Studio v1.8.0</title>
+<title>ရွှေမြန်မာ Recap Studio v1.8.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -413,7 +413,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <div class="appbar-in">
     <div class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-film"/></svg></div>
     <div class="brand-text"><b>ရွှေမြန်မာ Recap Studio</b><span>မြန်မာ Movie Recap ဖန်တီးရန်</span></div>
-    <span class="version-badge">v1.8.0</span>
+    <span class="version-badge">v1.8.1</span>
     <button class="icon-btn" type="button" data-install-open aria-label="ဖုန်းထဲ Install လုပ်ရန်" title="ဖုန်းထဲ Install လုပ်ရန်"><svg class="ic"><use href="#i-install"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="အလင်း/အမှောင် ပြောင်းရန်"><svg class="ic"><use href="#i-theme"/></svg></button>
     <button class="icon-btn" type="button" data-goto="p-settings" aria-label="ဆက်တင်"><svg class="ic"><use href="#i-gear"/></svg></button>
@@ -421,7 +421,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
 </header>
 <div class="wrap">
   <div class="intro">
-    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.8.0</span></h1>
+    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.8.1</span></h1>
     <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်၊ ဇာတ်ကောင်စကားပြောဆိုရင် မူရင်းအသံအပိုင်းတွေ) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ်။ အခမဲ့ Edge TTS သုံးရင် အသံထုတ်မယ့် မြန်မာစာသားကိုပဲ Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယိုဖိုင် မပို့ပါ)။</p>
     <div class="flow">
       <span><b>၁</b> ကားတင်</span><span><b>၂</b> ဆန်းစစ်</span><span><b>၃</b> Script</span>
@@ -431,9 +431,9 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <button class="btn primary" type="button" data-install-open><svg class="ic"><use href="#i-install"/></svg>ဖုန်းထဲ Install လုပ်ရန် — နည်းလမ်းကြည့်မယ်</button>
     </div>
     <details class="whatsnew">
-      <summary>v1.8.0 မှာ အသစ်ပါတာများ</summary>
+      <summary>v1.8.1 မှာ အသစ်ပါတာများ</summary>
       <ul>
-        <li><b>အသံ-ရုပ် ဟန်ချက်လွဲတာ ပြင်ပြီး (v1.8.0)</b> — ရှည် Render (ဥပမာ ၄ မိနစ်) မှာ နောက်ဆုံးတစ်ဝက် အသံစောဝင်ပြီး ရုပ်နောက်ကျသွားတာကို ပြင်ထားပါတယ်။ Scene ပြောင်းတိုင်း ရုပ်ကို သတ်မှတ်စချိန်ဆီ ပြန်ညှိမယ်၊ ရုပ်အပိုင်းက အသံထက် 1.5 ဆ ထက် ရှည်ရင် အသံနဲ့ ကိုက်အောင် ဖြတ်ပြမယ် (Log မှာ ပြမယ်)၊ Render လုပ်နေတုန်း Frame တိုင်းမှာ လွဲချိန်စစ်ပြီး 0.3 စက္ကန့်ထက် လွဲရင် အလိုအလျောက် ပြန်ညှိမယ်။ Render ပြီးရင် <b>အများဆုံး လွဲချိန်</b> ကို ပြပေးပါမယ်။ အသံတွေ ပြန်ထုတ်စရာ မလိုပါ — အရင်အသံတွေနဲ့ပဲ ပြန် Render ထုတ်ရုံပါ။</li>
+        <li><b>အသံ-ရုပ် ဟန်ချက်လွဲတာ ပြင်ပြီး (v1.8.1)</b> — ရှည် Render (ဥပမာ ၄ မိနစ်) မှာ နောက်ဆုံးတစ်ဝက် အသံစောဝင်ပြီး ရုပ်နောက်ကျသွားတာကို ပြင်ထားပါတယ်။ Scene ပြောင်းတိုင်း ရုပ်ကို သတ်မှတ်စချိန်ဆီ ပြန်ညှိမယ်၊ ရုပ်အပိုင်းက အသံထက် 1.5 ဆ ထက် ရှည်ရင် အသံနဲ့ ကိုက်အောင် ဖြတ်ပြမယ် (Log မှာ ပြမယ်)၊ Render လုပ်နေတုန်း Frame တိုင်းမှာ လွဲချိန်စစ်ပြီး 0.3 စက္ကန့်ထက် လွဲရင် အလိုအလျောက် ပြန်ညှိမယ်။ Render ပြီးရင် <b>အများဆုံး လွဲချိန်</b> ကို ပြပေးပါမယ်။ အသံတွေ ပြန်ထုတ်စရာ မလိုပါ — အရင်အသံတွေနဲ့ပဲ ပြန် Render ထုတ်ရုံပါ။</li>
         <li><b>Edge TTS 403 ပြင်ပြီး (v1.7.1)</b> — Microsoft က လိုအပ်တဲ့ <b>Sec-MS-GEC Token ပုံစံအသစ် (v2)</b> နဲ့ ပြောင်းချိတ်ထားလို့ “403 Forbidden” ဖြစ်နေတာ ပြင်ပြီးပါပြီ။ APK Native Bridge က မရရင် Edge ကိုပဲ Browser WebSocket နဲ့ တစ်ကြိမ် ပြန်ကြိုးစားပါမယ် — <b>Gemini ကို တိတ်တိတ် မပြောင်းပါ</b>၊ မရရင် အရင်အတိုင်း ရပ်ပြီး ရွေးခိုင်းပါမယ်။</li>
         <li><b>Edge TTS ပြင်ဆင်ချက် (v1.7.0)</b> — APK ထဲမှာ Native Bridge ရှိရင် အဲဒီကနေ Edge အသံ ထုတ်ပါမယ်။ Scene တွေ မထုတ်ခင် Edge ကို တစ်ကြိမ် အရင် စစ်ဆေး (Preflight) ပြီး မရရင် <b>Gemini ကို တိတ်တိတ် မပြောင်းဘဲ</b> ရပ်ပြီး “Gemini နဲ့ ဆက်ထုတ်မယ် / ပြန်ကြိုးစားမယ် / ရပ်မယ်” ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံတွေကို မဖျက်ဘဲ အသံမရှိတဲ့ Scene တွေပဲ ပုံမှန် ထုတ်ပေးပြီး Scene တိုင်းမှာ Edge/Gemini ဘယ်ကထုတ်လဲ ပြပါမယ်။</li>
         <li><b>အသံတစ်မျိုးတည်း</b> — ဇာတ်ကောင်အလိုက် အသံမခွဲတော့ဘဲ Scene အားလုံး ရွေးထားတဲ့ အသံတစ်မျိုးတည်းနဲ့ ထုတ်ပါမယ်။ စာတန်းထိုး/SRT/Render မှာ ပြောသူနာမည် လုံးဝ မပြတော့ပါ (ပြောသူအချက်အလက်က Script ထဲမှာပဲ ရှိပါမယ်)။</li>
@@ -881,8 +881,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <p class="sub">အသွင်အပြင်၊ စာလုံးအရွယ်နဲ့ App အကြောင်း ဒီမှာ ပြောင်းနိုင်ပါတယ်။</p>
 
     <div class="version-hero">
-      <div><div class="v-num">v1.8.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
-      <p>v1.8.0 မှာ ရှည် Render မှာ အသံ-ရုပ် ဟန်ချက်လွဲတာ (နောက်ဆုံးတစ်ဝက် ရုပ်နောက်ကျတာ) ကို ပြင်ထားပါတယ် — Scene ပြောင်းတိုင်း ပြန်ညှိ၊ ရုပ်ရှည်လွန်းရင် အသံ×1.5 အထိ ဖြတ်ပြ၊ Frame တိုင်း လွဲချိန်စစ်ပြီး ပြန်ညှိ၊ ပြီးရင် အများဆုံး လွဲချိန် ပြပေးပါမယ်။ v1.7.1 မှာ Edge TTS “403 Forbidden” ကို Sec-MS-GEC Token ပုံစံအသစ် (v2) နဲ့ ပြင်ထားပါတယ်။ Edge TTS ကို APK Native Bridge နဲ့ ချိတ်နိုင်ပြီး မရရင် တိတ်တိတ် Gemini မပြောင်းဘဲ ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံ မပျက်ဘဲ ကျန်တဲ့ Scene ပဲ ဆက်ထုတ်နိုင်ပါတယ်။ အသံတစ်မျိုးတည်း၊ စာတန်းထိုးမှာ ပြောသူနာမည် မပြတာ၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
+      <div><div class="v-num">v1.8.1</div><p>ရွှေမြန်မာ Recap Studio</p></div>
+      <p>v1.8.1 မှာ ရှည် Render မှာ အသံ-ရုပ် ဟန်ချက်လွဲတာ (နောက်ဆုံးတစ်ဝက် ရုပ်နောက်ကျတာ) ကို ပြင်ထားပါတယ် — Scene ပြောင်းတိုင်း ပြန်ညှိ၊ ရုပ်ရှည်လွန်းရင် အသံ×1.5 အထိ ဖြတ်ပြ၊ Frame တိုင်း လွဲချိန်စစ်ပြီး ပြန်ညှိ၊ ပြီးရင် အများဆုံး လွဲချိန် ပြပေးပါမယ်။ v1.7.1 မှာ Edge TTS “403 Forbidden” ကို Sec-MS-GEC Token ပုံစံအသစ် (v2) နဲ့ ပြင်ထားပါတယ်။ Edge TTS ကို APK Native Bridge နဲ့ ချိတ်နိုင်ပြီး မရရင် တိတ်တိတ် Gemini မပြောင်းဘဲ ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံ မပျက်ဘဲ ကျန်တဲ့ Scene ပဲ ဆက်ထုတ်နိုင်ပါတယ်။ အသံတစ်မျိုးတည်း၊ စာတန်းထိုးမှာ ပြောသူနာမည် မပြတာ၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
     </div>
 
     <div class="install-card" id="installCard">
@@ -943,7 +943,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <label class="check" style="flex:0 0 auto"><input type="checkbox" class="remember-keys" checked><span>မှတ်ထားမယ်</span></label>
       <button class="btn small danger clear-keys" type="button">Key အားလုံး ဖျက်မယ်</button>
     </div>
-    <h3 style="margin:22px 0 8px">v1.8.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <h3 style="margin:22px 0 8px">v1.8.1 — ဘာတွေ ပြောင်းသွားလဲ</h3>
     <ul class="changelog">
       <li><b>အသံ-ရုပ် ဟန်ချက်လွဲတာ ပြင်ပြီး</b> — အရင်က ရုပ်နှုန်း (playbackRate) ကို 1.5 ဆ အထိပဲ တင်လို့ရလို့ ရုပ်အပိုင်းရှည်တဲ့ Scene တွေမှာ ရုပ်နောက်ကျမှုက Scene တိုင်း စုလာပြီး ၄ မိနစ် Render ရဲ့ နောက်ဆုံးတစ်ဝက်မှာ အသံစောဝင်၊ ရုပ်နောက်ကျသွားတာပါ။ အခုဆို (၁) Scene ပြောင်းတိုင်း ရုပ်ကို သတ်မှတ်စချိန်ဆီ ပြန်ညှိပါမယ် (Ping-Pong ပြောင်းတာ (သို့) လွဲချိန် 0.3 စက္ကန့်ထက် များရင် Seek လုပ်တာ)၊ (၂) ရုပ်အပိုင်းက အသံထက် 1.5 ဆ ထက် ရှည်ရင် အသံ×1.5 အထိ ဖြတ်ပြပြီး Log မှာ ဘယ် Scene တွေ ဖြတ်ပြလဲ ပြပါမယ်၊ (၃) Render လုပ်နေတုန်း Frame တိုင်းမှာ လွဲချိန်စစ်ပြီး နည်းနည်းလွဲရင် နှုန်းညှိ၊ 0.3 စက္ကန့်ထက် လွဲရင် အလိုအလျောက် ပြန်ညှိ (Seek) ပါမယ်၊ (၄) Render ပြီးရင် <b>အများဆုံး လွဲချိန်</b> နဲ့ ပြန်ညှိတဲ့ အကြိမ်ရေကို Log နဲ့ စစ်ဆေးချက်မှာ ပြပေးပါမယ်။ <b>အသံတွေ ပြန်ထုတ်စရာ မလိုပါ</b> — ရှိပြီးသား အသံတွေနဲ့ပဲ ပြန် Render ထုတ်ရုံပါ။ Edge TTS (Token v2)၊ အသံတစ်မျိုးတည်း၊ စာတန်းထိုးမှာ ပြောသူနာမည် မပြတာ၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</li>
     </ul>
@@ -1003,7 +1003,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <div class="btnrow"><button class="btn primary" type="button" data-goto="p-upload">ကားတင်ရန် ပြန်သွားမယ်</button></div>
   </section>
 
-  <footer>ရွှေမြန်မာ Recap Studio v1.8.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
+  <footer>ရွှေမြန်မာ Recap Studio v1.8.1 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
   ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — AI သုံးရင် Frame ပုံ / ဗီဒီယိုအသေး / အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ၊ Edge TTS သုံးရင် အသံထုတ်မယ့် စာသားကိုပဲ Microsoft ဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
 </div>
 
@@ -1105,7 +1105,7 @@ function gotoPanel(id){
   });
   var nameEl=$("#stepName"),countEl=$("#stepCount");
   if(nameEl)nameEl.textContent=STEP_NAMES[id]||"";
-  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.8.0";
+  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.8.1";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$("#tabs button").forEach(function(b){b.addEventListener("click",function(){gotoPanel(b.dataset.panel)})});
@@ -4322,7 +4322,7 @@ function roundRect(ctx,x,y,w,h,r){
   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
 
-/* ================= audio/video sync (v1.8.0) =================
+/* ================= audio/video sync (v1.8.1) =================
    Narration audio is locked to the render timeline; the picture must
    follow it, never the other way round. Root cause of the old drift:
    playbackRate was clamped to [0.5, 1.5], so a source span longer than
@@ -4544,7 +4544,7 @@ async function renderOnce(R,opt){
   logLine("#log-render","Render ထုတ်နေတယ်"+opt.label+" — "+W+"×"+H+" · "+fps+" FPS");
   progRender.set(0,"Render ပြင်ဆင်နေတယ်…");
 
-  /* v1.8.0 sync windows: trim spans longer than audio*1.5 (logged once) */
+  /* v1.8.1 sync windows: trim spans longer than audio*1.5 (logged once) */
   var trimmedScenes=[];
   timings.forEach(function(tm,i){
     tm.win=syncWindow(tm.sc,tm.dur);
