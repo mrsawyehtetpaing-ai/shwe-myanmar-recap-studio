@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
         s.setSupportZoom(false);
 
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
+        webView.addJavascriptInterface(new EdgeTtsBridge(this, webView), "EdgeTtsBridge");
         webView.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();

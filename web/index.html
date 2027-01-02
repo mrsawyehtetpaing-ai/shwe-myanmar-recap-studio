@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>ရွှေမြန်မာ Recap Studio v1.6.0</title>
+<title>ရွှေမြန်မာ Recap Studio v1.7.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -413,7 +413,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <div class="appbar-in">
     <div class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-film"/></svg></div>
     <div class="brand-text"><b>ရွှေမြန်မာ Recap Studio</b><span>မြန်မာ Movie Recap ဖန်တီးရန်</span></div>
-    <span class="version-badge">v1.6.0</span>
+    <span class="version-badge">v1.7.0</span>
     <button class="icon-btn" type="button" data-install-open aria-label="ဖုန်းထဲ Install လုပ်ရန်" title="ဖုန်းထဲ Install လုပ်ရန်"><svg class="ic"><use href="#i-install"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="အလင်း/အမှောင် ပြောင်းရန်"><svg class="ic"><use href="#i-theme"/></svg></button>
     <button class="icon-btn" type="button" data-goto="p-settings" aria-label="ဆက်တင်"><svg class="ic"><use href="#i-gear"/></svg></button>
@@ -421,7 +421,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
 </header>
 <div class="wrap">
   <div class="intro">
-    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.6.0</span></h1>
+    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.7.0</span></h1>
     <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်၊ ဇာတ်ကောင်စကားပြောဆိုရင် မူရင်းအသံအပိုင်းတွေ) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ်။ အခမဲ့ Edge TTS သုံးရင် အသံထုတ်မယ့် မြန်မာစာသားကိုပဲ Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယိုဖိုင် မပို့ပါ)။</p>
     <div class="flow">
       <span><b>၁</b> ကားတင်</span><span><b>၂</b> ဆန်းစစ်</span><span><b>၃</b> Script</span>
@@ -431,9 +431,9 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <button class="btn primary" type="button" data-install-open><svg class="ic"><use href="#i-install"/></svg>ဖုန်းထဲ Install လုပ်ရန် — နည်းလမ်းကြည့်မယ်</button>
     </div>
     <details class="whatsnew">
-      <summary>v1.6.0 မှာ အသစ်ပါတာများ</summary>
+      <summary>v1.7.0 မှာ အသစ်ပါတာများ</summary>
       <ul>
-        <li><b>Edge TTS အခမဲ့ အသံစနစ် (v1.6.0 · စမ်းသပ်ဆဲ)</b> — API Key မလိုဘဲ မြန်မာအသံ Thiha (ယောက်ျား) / Nilar (မ) နဲ့ အသံထုတ်နိုင်ပါပြီ၊ ပုံမှန်ရွေးထားပါတယ်။ အသံ Preset ၁၄ ခုလုံး အနိမ့်အမြင့်/အမြန်နှေး ပြောင်းပြီး ဆက်သုံးနိုင်ပါတယ်။ Edge မရရင် Gemini TTS ကို ပြောင်းသုံးနိုင်ပြီး Key ရှိရင် အလိုအလျောက် ပြောင်းပေးပါမယ်။ ဒါက Microsoft ရဲ့ တရားဝင် API မဟုတ်လို့ တစ်ချိန်ချိန် ရပ်သွားနိုင်ပါတယ် — အသံထုတ်မယ့် စာသားကို Microsoft ဆီ ပို့ပါတယ်။</li>
+        <li><b>Edge TTS ပြင်ဆင်ချက် (v1.7.0)</b> — APK ထဲမှာ Native Bridge ရှိရင် အဲဒီကနေ Edge အသံ ထုတ်ပါမယ်။ Scene တွေ မထုတ်ခင် Edge ကို တစ်ကြိမ် အရင် စစ်ဆေး (Preflight) ပြီး မရရင် <b>Gemini ကို တိတ်တိတ် မပြောင်းဘဲ</b> ရပ်ပြီး “Gemini နဲ့ ဆက်ထုတ်မယ် / ပြန်ကြိုးစားမယ် / ရပ်မယ်” ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံတွေကို မဖျက်ဘဲ အသံမရှိတဲ့ Scene တွေပဲ ပုံမှန် ထုတ်ပေးပြီး Scene တိုင်းမှာ Edge/Gemini ဘယ်ကထုတ်လဲ ပြပါမယ်။</li>
         <li><b>အသံတစ်မျိုးတည်း</b> — ဇာတ်ကောင်အလိုက် အသံမခွဲတော့ဘဲ Scene အားလုံး ရွေးထားတဲ့ အသံတစ်မျိုးတည်းနဲ့ ထုတ်ပါမယ်။ စာတန်းထိုး/SRT/Render မှာ ပြောသူနာမည် လုံးဝ မပြတော့ပါ (ပြောသူအချက်အလက်က Script ထဲမှာပဲ ရှိပါမယ်)။</li>
         <li><b>Blur Mask အားကောင်းပြီ</b> — ပုံမှန် Blur အား 12×၊ ဖုံးအား 100% နဲ့ အနက်ထပ်ဖုံးတာ ပိုထူလာလို့ မူရင်းစာတန်း ဖတ်လို့ မရတော့ပါ။ Preview မှာ Blur အစစ် မြင်ရပြီး <b>“စာတန်း အပြည့်ဖုံး”</b> ခလုတ် တစ်ချက်နှိပ်ရုံနဲ့ အပြည့်ဖုံး ဆက်တင် ရပါမယ်။</li>
         <li><b>စာတန်းထိုး နေရာရွှေ့နိုင်ပြီ</b> — Preview ပေါ်မှာ လက်နဲ့ ဆွဲရွှေ့နိုင်ပြီး ဘယ်/ညာ၊ အပေါ်/အောက်၊ စာလုံးအရွယ်နဲ့ နောက်ခံအနက် Slider တွေနဲ့ ညှိနိုင်ပါတယ်။ Render ထဲမှာလည်း အဲဒီနေရာအတိုင်း ထွက်ပြီး ဆက်တင်ကို ဖုန်းထဲမှာရော Project JSON ထဲမှာပါ မှတ်ထားပေးပါမယ်။</li>
@@ -683,9 +683,9 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <div class="field" style="margin-bottom:4px"><label id="ttsProviderLabel">အသံထုတ်စနစ် ရွေးပါ</label>
       <div class="radio-cards" role="radiogroup" aria-labelledby="ttsProviderLabel">
         <label><input type="radio" name="ttsProvider" value="edge" checked>
-          <span class="card"><b>Edge TTS — အခမဲ့ (ပုံမှန် · စမ်းသပ်ဆဲ)</b><span>API Key မလိုပါ · မြန်မာအသံ Thiha / Nilar · စာသားကို Microsoft ဆီ ပို့ပါတယ်</span></span></label>
+          <span class="card"><b>Edge TTS — အခမဲ့ (ပုံမှန် · စမ်းသပ်ဆဲ)</b><span>API Key မလိုပါ · မြန်မာအသံ Thiha / Nilar · <span id="edgeTransportLabel">ချိတ်ဆက်ပုံ စစ်နေတယ်…</span> · စာသားကို Microsoft ဆီ ပို့ပါတယ်</span></span></label>
         <label><input type="radio" name="ttsProvider" value="gemini">
-          <span class="card"><b>Gemini TTS — ကိုယ့် Key နဲ့</b><span>အဆင့် ၃ မှာ Gemini Key ထည့်ထားရင် သုံးနိုင်ပါတယ် · Edge မရရင် ဒါကို ပြောင်းသုံးပါ</span></span></label>
+          <span class="card"><b>Gemini TTS — ကိုယ့် Key နဲ့</b><span>အဆင့် ၃ မှာ Gemini Key ထည့်ထားရင် သုံးနိုင်ပါတယ် · ကိုယ်တိုင် ရွေးမှပဲ သုံးပါမယ် — Edge မရရင် တိတ်တိတ် မပြောင်းပါ</span></span></label>
       </div>
     </div>
     <div class="grid2">
@@ -694,7 +694,18 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <div class="field"><label>အသံ စမ်းနားထောင်ရန်</label>
         <button class="btn" id="voicePreviewBtn" type="button" style="width:100%">အသံစမ်း နားထောင်မယ်</button></div>
     </div>
-    <div class="note" id="voiceNote">မြန်မာအသံအစစ်က ယောက်ျား Thiha နဲ့ မ Nilar <b>၂ မျိုးပဲ</b> ရှိပြီး Preset ၁၄ ခုက အနိမ့်အမြင့်/အမြန်နှေး ပြောင်းထားတာပါ — လူအသစ် မဟုတ်ပါဘူး။ <b>Edge TTS</b> က Microsoft ရဲ့ တရားဝင် API မဟုတ်တဲ့ စမ်းသပ်စနစ်ဖြစ်လို့ တစ်ချိန်ချိန် ရပ်သွားနိုင်ပါတယ်၊ အသံထုတ်မယ့် စာသားကို Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယို မပို့ပါ)။ Edge မရရင် Gemini TTS ကို ပြောင်းသုံးနိုင်ပြီး Key ရှိရင် အလိုအလျောက် ပြောင်းပေးပါမယ်။</div>
+    <div class="note" id="voiceNote">မြန်မာအသံအစစ်က ယောက်ျား Thiha နဲ့ မ Nilar <b>၂ မျိုးပဲ</b> ရှိပြီး Preset ၁၄ ခုက အနိမ့်အမြင့်/အမြန်နှေး ပြောင်းထားတာပါ — လူအသစ် မဟုတ်ပါဘူး။ <b>Edge TTS</b> က Microsoft ရဲ့ တရားဝင် API မဟုတ်တဲ့ စမ်းသပ်စနစ်ဖြစ်လို့ တစ်ချိန်ချိန် ရပ်သွားနိုင်ပါတယ်၊ အသံထုတ်မယ့် စာသားကို Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယို မပို့ပါ)။ <b>Edge မရရင် Gemini ကို တိတ်တိတ် မပြောင်းပါ</b> — ရပ်ပြီး ရွေးခိုင်းပါမယ်။</div>
+    <div class="note" id="edgeStatus" role="status">Edge TTS ချိတ်ဆက်ပုံ စစ်နေတယ်…</div>
+    <div class="note" id="voiceSummary" role="status">အသံ အခြေအနေ — Scene မရှိသေးပါ။</div>
+    <div class="note err" id="edgeChoice" hidden>
+      <b id="edgeChoiceTitle">Edge TTS မရပါ</b>
+      <div id="edgeChoiceText" style="margin:6px 0"></div>
+      <div class="btnrow" style="margin:8px 0 0">
+        <button class="btn primary" type="button" data-edge-choice="gemini">Gemini နဲ့ ဆက်ထုတ်မယ်</button>
+        <button class="btn" type="button" data-edge-choice="retry">ပြန်ကြိုးစားမယ်</button>
+        <button class="btn danger" type="button" data-edge-choice="stop">ရပ်မယ်</button>
+      </div>
+    </div>
     <div id="voicePreviewAudio"></div>
 
     <label style="margin-top:6px">အသံထုတ်မရရင်</label>
@@ -708,7 +719,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     </div>
 
     <div class="btnrow">
-      <button class="btn primary" id="ttsAllBtn" type="button">Scene အားလုံး အသံထုတ်မယ်</button>
+      <button class="btn primary" id="ttsAllBtn" type="button">အသံမရှိတဲ့ Scene တွေ ထုတ်မယ်</button>
+      <button class="btn" id="ttsRegenBtn" type="button">Scene အားလုံး ပြန်ထုတ်မယ်</button>
       <button class="btn" data-goto="p-render" type="button">Render အဆင့်သို့ →</button>
     </div>
     <div class="prog" id="prog-voice">
@@ -867,8 +879,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <p class="sub">အသွင်အပြင်၊ စာလုံးအရွယ်နဲ့ App အကြောင်း ဒီမှာ ပြောင်းနိုင်ပါတယ်။</p>
 
     <div class="version-hero">
-      <div><div class="v-num">v1.6.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
-      <p>Edge TTS အခမဲ့ အသံ (Key မလို · Thiha/Nilar)၊ အသံတစ်မျိုးတည်း၊ Blur Mask အားကောင်းတာနဲ့ စာတန်းထိုး နေရာရွှေ့လို့ရတာ ပါလာပါပြီ။ Character Dialogue Pipeline၊ Script စတိုင် ၈ မျိုး၊ Model Fallback နဲ့ Render (Smooth 720p) အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
+      <div><div class="v-num">v1.7.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
+      <p>v1.7.0 မှာ Edge TTS ကို APK Native Bridge နဲ့ ချိတ်နိုင်ပြီး မရရင် တိတ်တိတ် Gemini မပြောင်းဘဲ ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံ မပျက်ဘဲ ကျန်တဲ့ Scene ပဲ ဆက်ထုတ်နိုင်ပါတယ်။ အသံတစ်မျိုးတည်း၊ စာတန်းထိုးမှာ ပြောသူနာမည် မပြတာ၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
     </div>
 
     <div class="install-card" id="installCard">
@@ -929,9 +941,9 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <label class="check" style="flex:0 0 auto"><input type="checkbox" class="remember-keys" checked><span>မှတ်ထားမယ်</span></label>
       <button class="btn small danger clear-keys" type="button">Key အားလုံး ဖျက်မယ်</button>
     </div>
-    <h3 style="margin:22px 0 8px">v1.6.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <h3 style="margin:22px 0 8px">v1.7.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
     <ul class="changelog">
-      <li><b>Edge TTS အခမဲ့ အသံစနစ် (စမ်းသပ်ဆဲ · ပုံမှန်)</b> — API Key မလိုဘဲ မြန်မာအသံ <b>my-MM-ThihaNeural</b> (ယောက်ျား) / <b>my-MM-NilarNeural</b> (မ) နဲ့ Scene အားလုံး အသံထုတ်နိုင်ပါပြီ။ Preset ၁၄ ခုလုံး အနိမ့်အမြင့် (Pitch) / အမြန်နှေး (Rate) ပြောင်းပြီး သုံးနိုင်ပါတယ်။ ဒါက Microsoft Read Aloud ရဲ့ တရားဝင်မဟုတ်တဲ့ စနစ်ဖြစ်လို့ တစ်ချိန်ချိန် ရပ်သွားနိုင်ပြီး အသံထုတ်မယ့် စာသားကို Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယို/Key မပို့ပါ)။ Edge မရရင် မြန်မာလို ရှင်းပြပြီး Gemini TTS ကို ပြောင်းသုံးဖို့ ပြပါမယ် — Gemini Key ရှိရင် အလိုအလျောက် ပြောင်းထုတ်ပေးပါမယ်။ Progress နဲ့ ရပ်မယ် ခလုတ် အလုပ်လုပ်ပါတယ်။</li>
+      <li><b>Edge TTS ပြင်ဆင်ချက် (v1.7.0)</b> — APK မှာ <b>Native Bridge</b> ပါရင် အဲဒီကနေ ထုတ်ပြီး Browser မှာဆိုရင် WebSocket နဲ့ ကြိုးစားပါမယ် (Browser/WebView က ပိတ်ထားရင် APK Native လိုနိုင်ပါတယ်)။ Batch မစခင် Edge ကို တစ်ကြိမ် <b>Preflight</b> စစ်ပြီး မရရင် Scene တိုင်း ထပ်မကြိုးစားဘဲ ရပ်ကာ <b>Gemini နဲ့ ဆက်ထုတ်မယ် / ပြန်ကြိုးစားမယ် / ရပ်မယ်</b> ရွေးခိုင်းပါမယ် — တိတ်တိတ် Gemini မပြောင်းပါ။ ရပြီးသား အသံတွေ (ဥပမာ 37 ခု) မဖျက်ဘဲ အသံမရှိတဲ့ Scene ပဲ ပုံမှန် ထုတ်ပြီး “Scene အားလုံး ပြန်ထုတ်မယ်” လည်း ရွေးနိုင်ပါတယ်။ Scene တိုင်းမှာ <b>Edge/Gemini</b> အမှတ်အသားနဲ့ အရေအတွက် အကျဉ်းချုပ် ပြပြီး Gemini Quota (HTTP 429) ဖြစ်ရင် Batch ရပ်ကာ ရပြီးသားတွေ သိမ်းထားပါမယ်။</li>
       <li><b>အသံတစ်မျိုးတည်းပဲ</b> — ဇာတ်ကောင်အလိုက် အသံခွဲတာ ဖြုတ်လိုက်ပါပြီ။ Scene အားလုံး အဆင့် ၄ မှာ ရွေးထားတဲ့ အသံတစ်မျိုးတည်းနဲ့ ထုတ်ပြီး စာတန်းထိုး/SRT/Render မှာ <b>ပြောသူနာမည် လုံးဝ မပြတော့ပါ</b>။ ပြောသူ/မူရင်းစကား အချက်အလက်က Script ထဲမှာပဲ ဆက်ရှိပါမယ်။</li>
       <li><b>Blur Mask အားကောင်းပြီ</b> — ပုံမှန် Blur အား <b>12×</b>၊ ဖုံးအား <b>100%</b>၊ အနက်ထပ်ဖုံးအား ပိုထူပြီး အဆင့်ဆင့် ချုံ့ဖုံးတဲ့ နည်းနဲ့ မူရင်းစာတန်း ဖတ်လို့ မရအောင် လုပ်ထားပါတယ်။ Preview မှာ Blur အစစ် မြင်ရပြီး <b>“စာတန်း အပြည့်ဖုံး”</b> ခလုတ် တစ်ချက်နှိပ်ရင် အောက် Mask ကို အကျယ်အပြည့်၊ အားအပြည့်နဲ့ ဖွင့်ပေးပါမယ်။ Project အဟောင်း (4×/95%) တင်ရင် အလိုအလျောက် အားတင်ပေးပါမယ်။</li>
       <li><b>စာတန်းထိုး နေရာရွှေ့နိုင်ပြီ</b> — Preview ပေါ်မှာ လက်နဲ့ ဆွဲရွှေ့၊ ဘယ်/ညာ · အပေါ်/အောက် · စာလုံးအရွယ် · နောက်ခံအနက် Slider တွေနဲ့ ညှိနိုင်ပြီး Reset လည်း ပါပါတယ်။ Render ထဲမှာ အဲဒီနေရာ/အရွယ်အတိုင်း ထွက်ပြီး ဆက်တင်ကို ဒီဖုန်း Browser ထဲမှာရော Project JSON ထဲမှာပါ မှတ်ထားပေးပါမယ်။</li>
@@ -981,7 +993,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <div class="btnrow"><button class="btn primary" type="button" data-goto="p-upload">ကားတင်ရန် ပြန်သွားမယ်</button></div>
   </section>
 
-  <footer>ရွှေမြန်မာ Recap Studio v1.6.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
+  <footer>ရွှေမြန်မာ Recap Studio v1.7.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
   ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — AI သုံးရင် Frame ပုံ / ဗီဒီယိုအသေး / အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ၊ Edge TTS သုံးရင် အသံထုတ်မယ့် စာသားကိုပဲ Microsoft ဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
 </div>
 
@@ -1083,7 +1095,7 @@ function gotoPanel(id){
   });
   var nameEl=$("#stepName"),countEl=$("#stepCount");
   if(nameEl)nameEl.textContent=STEP_NAMES[id]||"";
-  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.6.0";
+  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.7.0";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$("#tabs button").forEach(function(b){b.addEventListener("click",function(){gotoPanel(b.dataset.panel)})});
@@ -1837,7 +1849,7 @@ function sampleThumb(i){
 function mkScene(start,end,text,emotion){
   return{id:uid(),start:start||0,end:end||0,text:text||"",emotion:emotion||"neutral",
     speaker:"",speakerId:"",originalText:"",voiceType:"unknown",voicePreset:"",
-    thumb:null,audioUrl:null,audioBuf:null,audioDur:0,status:""};
+    thumb:null,audioUrl:null,audioBuf:null,audioDur:0,audioProvider:"",audioTransport:"",status:""};
 }
 function sceneEstDur(sc){return Math.max(2.5,(sc.text||"").length/CPS)}
 function sceneDur(sc){return sc.audioDur>0?sc.audioDur+0.25:sceneEstDur(sc)+0.25}
@@ -2227,7 +2239,7 @@ function voicePresetForScene(sc){
 }
 function invalidateSceneAudio(sc,reason){
   if(sc.audioDur||sc.audioBuf||sc.audioUrl){
-    sc.audioDur=0;sc.audioBuf=null;
+    sc.audioDur=0;sc.audioBuf=null;sc.audioProvider="";sc.audioTransport="";
     if(sc.audioUrl)URL.revokeObjectURL(sc.audioUrl);
     sc.audioUrl=null;sc.status=reason||"အသံ ပြန်ထုတ်ရမယ်";
   }
@@ -3063,7 +3075,7 @@ function renderScenes(){
           '<span class="tag">'+fmt(sc.start)+' → '+fmt(sc.end)+'</span> '+
           '<span class="tag">~'+sceneDur(sc).toFixed(1)+'s</span>'+
           (showSpeaker?' <span class="tag">အသံတစ်မျိုးတည်း: '+esc(vp.label)+'</span>':"")+
-          (sc.audioDur?' <span class="tag gold">အသံရှိ '+sc.audioDur.toFixed(1)+'s</span>':"")+
+          (sc.audioDur?' <span class="tag gold">အသံရှိ · '+(sc.audioProvider==="edge"?"Edge TTS":sc.audioProvider==="gemini"?"Gemini TTS":"Provider မသိ")+' '+sc.audioDur.toFixed(1)+'s</span>':"")+
           '<div class="scene-tools" style="margin-top:7px">'+
             '<button type="button" data-act="up" aria-label="အပေါ်ရွှေ့">↑</button>'+
             '<button type="button" data-act="down" aria-label="အောက်ရွှေ့">↓</button>'+
@@ -3205,18 +3217,37 @@ async function geminiTTS(text,signal,logId,opts){
   }else blob=pcmToWavBlob(inline.data,rate);
   var ctx=ensureAudioCtx();
   var audioBuf=await ctx.decodeAudioData(await blob.arrayBuffer());
-  return{blob:blob,buffer:audioBuf,duration:audioBuf.duration};
+  return{blob:blob,buffer:audioBuf,duration:audioBuf.duration,provider:"gemini"};
 }
 
-/* ================= Edge TTS (v1.6.0, free, experimental) =================
-   Microsoft Edge Read Aloud over WebSocket. No API key. Only two real
-   Burmese voices exist (my-MM-ThihaNeural / my-MM-NilarNeural); the 14
-   presets bend pitch/rate. This is NOT an official Microsoft API and may
-   stop working — Gemini TTS stays available as the fallback. The text
-   being spoken is sent to Microsoft; the video and keys never are. */
+/* ================= Edge TTS (v1.7.0, free, experimental) =================
+   Microsoft Edge Read Aloud. No API key. Only two real Burmese voices
+   exist (my-MM-ThihaNeural / my-MM-NilarNeural); the 14 presets bend
+   pitch/rate. This is NOT an official Microsoft API and may stop working.
+   The text being spoken is sent to Microsoft; video/keys never are.
+
+   Transport order (v1.7.0):
+   1. APK Native Bridge — window.EdgeTtsBridge { isAvailable(),
+      synthesize(requestId, jsonString), cancel(requestId) } and native
+      replies via window.__edgeTtsCallback(requestId, ok, base64OrError,
+      diagnostic). The JSON is {text, voice, rate, pitch, ssml}.
+   2. Browser WebSocket — allowed, but WebView/browser may block it, so
+      the UI explains Edge may need the APK native bridge.
+   NO silent Gemini fallback anywhere: Edge failure stops and asks. */
 var EDGE_TRUSTED_TOKEN="6A5AA1D4EAFF4E9FB37E23D68491D6F4";
-var EDGE_GEC_VERSION="1-130.0.2849.68";
+var EDGE_GEC_VERSION="2-143.0.3650.75";
+/* UA-matched to the Sec-MS-GEC version above. Browsers cannot set the
+   User-Agent header on a WebSocket, so this documents the matched pair
+   for the native bridge / diagnostics. */
+var EDGE_USER_AGENT="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.3650.75";
 var TTS_PROVIDER_STORE="shweMyanmarRecapStudio.ttsProvider.v1";
+/* Circuit breaker: after an Edge failure, do not retry Edge per scene.
+   Only an explicit user action (preview / single scene / "ပြန်ကြိုးစားမယ်"
+   / a fresh batch preflight) clears it. */
+var EDGE_CIRCUIT={broken:false,error:null,at:0};
+var EDGE_PENDING={};
+var EDGE_REQ_SEQ=0;
+var TTS_BATCH_RUNNING=false;
 function ttsProvider(){
   var r=$('input[name="ttsProvider"]:checked');
   return r&&r.value==="gemini"?"gemini":"edge";
@@ -3224,6 +3255,94 @@ function ttsProvider(){
 function setTtsProvider(v,save){
   $$('input[name="ttsProvider"]').forEach(function(r){r.checked=r.value===v});
   if(save!==false)lsSet(TTS_PROVIDER_STORE,v);
+  if(typeof updateVoiceSummary==="function")updateVoiceSummary();
+}
+function providerLabel(v){
+  return v==="gemini"?"Gemini TTS":v==="edge"?"Edge TTS":"Provider မသိ";
+}
+function edgeBridge(){
+  try{
+    var b=window.EdgeTtsBridge;
+    if(!b||typeof b.synthesize!=="function")return null;
+    if(typeof b.isAvailable==="function"){
+      var v=b.isAvailable();
+      if(!(v===true||v===1||v==="1"||v==="true"))return null;
+    }
+    return b;
+  }catch(e){return null}
+}
+function edgeTransport(){
+  return edgeBridge()?"native-bridge":"browser-websocket";
+}
+function edgeTransportLabel(){
+  return edgeBridge()?"APK Native Bridge":"Browser WebSocket";
+}
+/* Native bridge callback — exact contract from the APK. */
+window.__edgeTtsCallback=function(requestId,ok,payload,diagnostic){
+  var pending=EDGE_PENDING[requestId];
+  if(!pending)return;
+  delete EDGE_PENDING[requestId];
+  pending(ok,payload,diagnostic);
+};
+function formatDiagnostic(d){
+  if(d==null||d==="")return "";
+  if(typeof d==="string")return d.slice(0,400);
+  try{return JSON.stringify(d).slice(0,400)}catch(e){return String(d).slice(0,400)}
+}
+function edgeError(msg,diagnostic){
+  var e=new Error(msg);
+  e.provider="edge";e.isEdgeFailure=true;
+  e.diagnostic=formatDiagnostic(diagnostic);
+  return e;
+}
+function isGeminiQuotaErr(e){
+  return !!e&&(e.status===429||/HTTP 429|quota/i.test(String(e.message||"")));
+}
+function audioProviderCounts(){
+  var c={edge:0,gemini:0,unknown:0,missing:0,total:S.scenes.length,withAudio:0};
+  S.scenes.forEach(function(sc){
+    if(sc.audioDur>0){
+      c.withAudio++;
+      if(sc.audioProvider==="edge")c.edge++;
+      else if(sc.audioProvider==="gemini")c.gemini++;
+      else c.unknown++;
+    }else c.missing++;
+  });
+  return c;
+}
+function updateVoiceSummary(){
+  var c=audioProviderCounts();
+  var sum=$("#voiceSummary");
+  if(sum){
+    sum.innerHTML=c.total?
+      "အသံ အခြေအနေ — ရပြီးသား <b>"+c.withAudio+" / "+c.total+"</b> ခု"+
+      " (Edge TTS <b>"+c.edge+"</b> ခု · Gemini TTS <b>"+c.gemini+"</b> ခု"+
+      (c.unknown?" · Provider မသိ <b>"+c.unknown+"</b> ခု":"")+")"+
+      (c.missing?" · အသံမရှိသေးတာ <b>"+c.missing+"</b> ခု — ပုံမှန် ခလုတ်က အဲဒါတွေပဲ ထုတ်ပြီး ရပြီးသားတွေ မဖျက်ပါ။"
+                :" · Scene အားလုံး အသံရှိပြီးပါပြီ။"):
+      "အသံ အခြေအနေ — Scene မရှိသေးပါ။";
+  }
+  var btn=$("#ttsAllBtn");
+  if(btn){
+    btn.disabled=TTS_BATCH_RUNNING;
+    btn.textContent=c.missing?("အသံမရှိတဲ့ Scene "+c.missing+" ခု ထုတ်မယ်")
+                              :"Scene အားလုံး အသံရှိပြီးပါပြီ";
+  }
+  var regen=$("#ttsRegenBtn");
+  if(regen)regen.disabled=TTS_BATCH_RUNNING||!c.total;
+  var bridge=!!edgeBridge();
+  var tl=$("#edgeTransportLabel");
+  if(tl)tl.textContent=bridge?"APK Native Bridge နဲ့ ချိတ်ထားပါတယ်":"Browser WebSocket နဲ့ ကြိုးစားပါမယ်";
+  var st=$("#edgeStatus");
+  if(st){
+    if(bridge){
+      st.className="note ok";
+      st.innerHTML="<b>Edge TTS — APK Native Bridge တွေ့ပါတယ်။</b> Edge ရွေးထားရင် အသံကို Native နည်းနဲ့ ထုတ်ပါမယ်။";
+    }else{
+      st.className="note warn";
+      st.innerHTML="<b>Edge TTS — Native Bridge မတွေ့ပါ။</b> Browser WebSocket နဲ့ ကြိုးစားပါမယ်၊ ဒါပေမယ့် Browser/WebView က ပိတ်ထားရင် မရနိုင်ပါ — အဲဒီအခါ <b>APK Native Bridge ပါတဲ့ App</b> လိုနိုင်ပါတယ်။ မရရင် Gemini ကို တိတ်တိတ် မပြောင်းဘဲ ရွေးခိုင်းပါမယ်။";
+    }
+  }
 }
 (function restoreTtsProvider(){
   setTtsProvider(lsGet(TTS_PROVIDER_STORE)==="gemini"?"gemini":"edge",false);
@@ -3231,7 +3350,7 @@ function setTtsProvider(v,save){
     r.addEventListener("change",function(){
       setTtsProvider(r.value);
       logLine("#log-voice",r.value==="edge"
-        ?"အသံစနစ် — Edge TTS အခမဲ့ (Key မလို၊ စာသားကို Microsoft ဆီ ပို့ပါတယ်)။"
+        ?"အသံစနစ် — Edge TTS အခမဲ့ ("+edgeTransportLabel()+"၊ Key မလို၊ စာသားကို Microsoft ဆီ ပို့ပါတယ်)။"
         :"အသံစနစ် — Gemini TTS (အဆင့် ၃ မှာ Key ထည့်ထားဖို့ လိုပါတယ်)။");
     });
   });
@@ -3244,6 +3363,7 @@ function setTtsProvider(v,save){
       logLine("#log-voice","အသံပြောင်းလိုက်လို့ ထုတ်ပြီးသား အသံတွေ ပြန်ထုတ်ရပါမယ် — Scene အားလုံး အသံတစ်မျိုးတည်းနဲ့ ပြန်ထုတ်ပါ။");
     }
   });
+  updateVoiceSummary();
 })();
 function edgeUuid(){
   if(window.crypto&&crypto.randomUUID)return crypto.randomUUID().replace(/-/g,"");
@@ -3259,7 +3379,7 @@ function edgeTimestamp(){
    BigInt keeps the 17-digit tick count exact. */
 async function edgeSecMsGec(nowMs){
   if(!window.crypto||!crypto.subtle||typeof BigInt==="undefined")
-    throw new Error("ဒီ Browser က Edge TTS လုံခြုံရေးလက်မှတ် ထုတ်တာ မပံ့ပိုးပါ");
+    throw edgeError("ဒီ Browser က Edge TTS လုံခြုံရေးလက်မှတ် ထုတ်တာ မပံ့ပိုးပါ — APK Native Bridge လိုနိုင်ပါတယ်။");
   var seconds=BigInt(Math.floor((nowMs||Date.now())/1000))+11644473600n;
   var rounded=seconds-(seconds%300n);
   var ticks=rounded*10000000n;
@@ -3279,14 +3399,17 @@ var EDGE_EMOTION={
   calm:{rate:-6,pitch:-5},mysterious:{rate:-8,pitch:-12},
   dramatic:{rate:-2,pitch:5},romantic:{rate:-6,pitch:5},funny:{rate:6,pitch:12}
 };
-function edgeSsml(text,p,emotion){
+function edgeProsody(p,emotion){
   var emo=EDGE_EMOTION[emotion]||{rate:0,pitch:0};
-  var rate=clamp((p.rate||0)+emo.rate,-50,60);
-  var pitch=clamp((p.pitch||0)+emo.pitch,-100,120);
+  return{rate:clamp((p.rate||0)+emo.rate,-50,60),
+         pitch:clamp((p.pitch||0)+emo.pitch,-100,120)};
+}
+function edgeSsml(text,p,emotion){
+  var pr=edgeProsody(p,emotion);
   function signed(v,unit){return (v>=0?"+":"")+v+unit}
   return "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='my-MM'>"+
-    "<voice name='"+p.edge+"'><prosody pitch='"+signed(pitch,"Hz")+
-    "' rate='"+signed(rate,"%")+"' volume='+0%'>"+xmlEscape(text)+
+    "<voice name='"+p.edge+"'><prosody pitch='"+signed(pr.pitch,"Hz")+
+    "' rate='"+signed(pr.rate,"%")+"' volume='+0%'>"+xmlEscape(text)+
     "</prosody></voice></speak>";
 }
 function edgeChunks(text){
@@ -3301,30 +3424,111 @@ function edgeChunks(text){
   if(rest)chunks.push(rest);
   return chunks.length?chunks:[clean];
 }
-function edgeTtsOnce(text,p,emotion,signal){
+function base64ToBlob(b64,type){
+  var clean=String(b64||"").replace(/^data:[^,]*,/,"").replace(/\s+/g,"");
+  if(!clean)throw edgeError("Edge TTS က အသံဖိုင် အလွတ် ပြန်လာပါတယ်။");
+  var bin=atob(clean),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:type||"audio/mpeg"});
+}
+/* --- Transport 1: APK Native Bridge (exact contract) --- */
+function edgeNativeOnce(text,p,emotion,signal,logId){
   return new Promise(function(resolve,reject){
-    var settled=false,ws=null,timer=null,chunks=[];
-    function fail(msg){
-      if(settled)return;settled=true;
+    var bridge=edgeBridge();
+    if(!bridge){reject(edgeError("Edge TTS Native Bridge မတွေ့ပါ။"));return}
+    if(signal&&signal.aborted){reject(cancelledError());return}
+    var requestId="edge-"+Date.now()+"-"+(++EDGE_REQ_SEQ);
+    var started=Date.now(),settled=false,timer=null;
+    function cleanup(){
       clearTimeout(timer);
-      try{if(ws)ws.close()}catch(e){}
-      reject(new Error(msg));
+      if(signal&&signal.removeEventListener)signal.removeEventListener("abort",onAbort);
+      delete EDGE_PENDING[requestId];
     }
-    function done(){
-      if(settled)return;settled=true;
-      clearTimeout(timer);
-      try{if(ws)ws.close()}catch(e){}
-      if(!chunks.length){
-        reject(new Error("Edge TTS က အသံ မပေးပါ — Microsoft က ပိတ်ထားနိုင်ပါတယ်။ Gemini TTS ကို ပြောင်းသုံးပါ။"));
+    function fail(err){
+      if(settled)return;settled=true;cleanup();
+      if(logId&&!err.cancelled)
+        logLine(logId,"Edge TTS diagnostic — transport=native-bridge requestId="+requestId+
+          " durationMs="+(Date.now()-started)+
+          (err.diagnostic?" native="+err.diagnostic:""));
+      reject(err);
+    }
+    function onAbort(){
+      try{if(typeof bridge.cancel==="function")bridge.cancel(requestId)}catch(e){}
+      fail(cancelledError());
+    }
+    if(signal)signal.addEventListener("abort",onAbort,{once:true});
+    timer=setTimeout(function(){
+      try{if(typeof bridge.cancel==="function")bridge.cancel(requestId)}catch(e){}
+      fail(edgeError("Edge TTS (APK Native) က အချိန်မီ မပြန်ပါ (60 စက္ကန့်) — Internet စစ်ပြီး ပြန်ကြိုးစားပါ။",
+        "timeout requestId="+requestId));
+    },60000);
+    EDGE_PENDING[requestId]=function(ok,payload,diagnostic){
+      if(settled)return;
+      var good=(ok===true||ok===1||ok==="1"||ok==="true");
+      if(!good){
+        fail(edgeError("Edge TTS (APK Native) မရပါ"+
+          (payload?" — "+scrubErr(String(payload).slice(0,300)):"။"),diagnostic));
         return;
       }
+      try{
+        var blob=base64ToBlob(payload,"audio/mpeg");
+        settled=true;cleanup();
+        if(logId)logLine(logId,"Edge TTS diagnostic — transport=native-bridge requestId="+requestId+
+          " durationMs="+(Date.now()-started)+" bytes="+blob.size+
+          (diagnostic?" native="+formatDiagnostic(diagnostic):""));
+        resolve(blob);
+      }catch(e){fail(e&&e.isEdgeFailure?e:edgeError("Edge TTS အသံဖိုင် ဖတ်မရပါ။",diagnostic))}
+    };
+    var pr=edgeProsody(p,emotion);
+    var requestJson=JSON.stringify({
+      text:cleanTtsText(text),voice:p.edge,rate:pr.rate,pitch:pr.pitch,
+      ssml:edgeSsml(text,p,emotion)});
+    try{
+      var ret=bridge.synthesize(requestId,requestJson);
+      if(ret===false)fail(edgeError("Edge TTS (APK Native) က တောင်းဆိုချက်ကို လက်မခံပါ။"));
+    }catch(e){
+      fail(edgeError("Edge TTS (APK Native) ခေါ်မရပါ — "+scrubErr(e&&e.message||String(e))));
+    }
+  });
+}
+/* --- Transport 2: Browser WebSocket (may be blocked in WebView) --- */
+function edgeWsOnce(text,p,emotion,signal,logId){
+  return new Promise(function(resolve,reject){
+    var settled=false,ws=null,timer=null,errTimer=null,chunks=[];
+    var started=Date.now(),opened=false,closeCode="",closeReason="",errorSeen=false;
+    function diag(){
+      return "transport=browser-websocket open="+(opened?"yes":"no")+
+        " closeCode="+(closeCode===""?"-":closeCode)+
+        " closeReason="+(closeReason||"-")+
+        " errorEvent="+(errorSeen?"yes":"no")+
+        " durationMs="+(Date.now()-started)+
+        " gecVersion="+EDGE_GEC_VERSION;
+    }
+    function fail(msg){
+      if(settled)return;settled=true;
+      clearTimeout(timer);clearTimeout(errTimer);
+      try{if(ws)ws.close()}catch(e){}
+      if(logId&&msg!=="ရပ်လိုက်ပါပြီ")logLine(logId,"Edge TTS diagnostic — "+diag());
+      reject(msg==="ရပ်လိုက်ပါပြီ"?cancelledError():edgeError(msg,diag()));
+    }
+    function done(){
+      if(settled)return;
+      if(!chunks.length){
+        fail("Edge TTS က အသံ မပေးပါ — Microsoft က ပိတ်ထားနိုင်ပါတယ် (တရားဝင် API မဟုတ်ပါ)။");
+        return;
+      }
+      settled=true;
+      clearTimeout(timer);clearTimeout(errTimer);
+      try{if(ws)ws.close()}catch(e){}
+      if(logId)logLine(logId,"Edge TTS diagnostic — "+diag()+" bytes="+
+        chunks.reduce(function(a,c){return a+c.length},0));
       resolve(new Blob(chunks,{type:"audio/mpeg"}));
     }
     if(signal&&signal.aborted){fail("ရပ်လိုက်ပါပြီ");return}
     var onAbort=function(){fail("ရပ်လိုက်ပါပြီ")};
     if(signal)signal.addEventListener("abort",onAbort,{once:true});
     timer=setTimeout(function(){
-      fail("Edge TTS က အချိန်မီ မပြန်ပါ (45 စက္ကန့်) — Internet စစ်ပြီး ပြန်ကြိုးစားပါ၊ ဒါမှမဟုတ် Gemini TTS ကို ပြောင်းသုံးပါ။");
+      fail("Edge TTS က အချိန်မီ မပြန်ပါ (45 စက္ကန့်) — Internet စစ်ပြီး ပြန်ကြိုးစားပါ။ Browser/WebView က ပိတ်ထားရင် APK Native Bridge လိုနိုင်ပါတယ်။");
     },45000);
     edgeSecMsGec().then(function(gec){
       if(settled)return;
@@ -3333,11 +3537,12 @@ function edgeTtsOnce(text,p,emotion,signal){
         "&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version="+EDGE_GEC_VERSION+
         "&ConnectionId="+edgeUuid();
       try{ws=new WebSocket(url)}catch(e){
-        fail("Edge TTS ချိတ်မရပါ — Browser/Network က ပိတ်ထားနိုင်ပါတယ်။ Gemini TTS ကို ပြောင်းသုံးပါ။");
+        fail("Edge TTS ချိတ်မရပါ — Browser/Network က ပိတ်ထားနိုင်ပါတယ်။ APK Native Bridge လိုနိုင်ပါတယ်။");
         return;
       }
       ws.binaryType="arraybuffer";
       ws.onopen=function(){
+        opened=true;
         try{
           ws.send("X-Timestamp:"+edgeTimestamp()+"\r\n"+
             "Content-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+
@@ -3349,7 +3554,7 @@ function edgeTtsOnce(text,p,emotion,signal){
             "X-Timestamp:"+edgeTimestamp()+"\r\nPath:ssml\r\n\r\n"+
             edgeSsml(text,p,emotion));
         }catch(e){
-          fail("Edge TTS ကို စာသား ပို့မရပါ — ပြန်ကြိုးစားပါ၊ ဒါမှမဟုတ် Gemini TTS ကို ပြောင်းသုံးပါ။");
+          fail("Edge TTS ကို စာသား ပို့မရပါ — ပြန်ကြိုးစားပါ။");
         }
       };
       ws.onmessage=function(ev){
@@ -3366,67 +3571,157 @@ function edgeTtsOnce(text,p,emotion,signal){
           chunks.push(buf.slice(2+headerLen));
       };
       ws.onerror=function(){
-        fail("Edge TTS ချိတ်ဆက်မှု မအောင်မြင်ပါ — Microsoft က ပိတ်ထားနိုင်ပါတယ် (တရားဝင် API မဟုတ်ပါ)။ Gemini TTS ကို ပြောင်းသုံးပါ။");
+        errorSeen=true;
+        /* wait briefly for onclose so the close code/reason is logged */
+        errTimer=setTimeout(function(){
+          if(chunks.length)done();
+          else fail("Edge TTS ချိတ်ဆက်မှု မအောင်မြင်ပါ — Microsoft/Browser က ပိတ်ထားနိုင်ပါတယ် (တရားဝင် API မဟုတ်ပါ)။ APK Native Bridge လိုနိုင်ပါတယ်။");
+        },900);
       };
-      ws.onclose=function(){
+      ws.onclose=function(ev){
+        closeCode=ev&&ev.code!=null?ev.code:"";
+        closeReason=ev&&ev.reason?String(ev.reason).slice(0,120):"";
         if(chunks.length)done();
-        else fail("Edge TTS က အသံမပေးဘဲ ပိတ်သွားပါတယ် — Microsoft က ပိတ်ထားနိုင်ပါတယ်။ Gemini TTS ကို ပြောင်းသုံးပါ။");
+        else fail("Edge TTS က အသံမပေးဘဲ ပိတ်သွားပါတယ်"+
+          (closeCode!==""?" (close code "+closeCode+(closeReason?", "+closeReason:"")+")":"")+
+          " — Microsoft/Browser က ပိတ်ထားနိုင်ပါတယ်။ APK Native Bridge လိုနိုင်ပါတယ်။");
       };
-    }).catch(function(e){fail(scrubErr(e&&e.message||String(e)))});
+    }).catch(function(e){
+      fail(scrubErr(e&&e.message||String(e)));
+    });
   });
 }
 async function edgeTTS(text,signal,logId,opts){
   opts=opts||{};
+  if(EDGE_CIRCUIT.broken&&!opts.explicit){
+    if(logId)logLine(logId,"Edge TTS circuit breaker — Edge တစ်ခါ မရပြီးလို့ Scene တိုင်း ထပ်မကြိုးစားပါ။ ရွေးချယ်မှုကို စောင့်ပါမယ်။");
+    throw EDGE_CIRCUIT.error||edgeError("Edge TTS မရပါ။");
+  }
+  if(opts.explicit)EDGE_CIRCUIT={broken:false,error:null,at:0};
   var p=opts.presetId?presetById(opts.presetId):preset();
-  var parts=edgeChunks(text),blobs=[];
-  for(var i=0;i<parts.length;i++){
-    if(signal&&signal.aborted)throw new Error("ရပ်လိုက်ပါပြီ");
-    if(parts.length>1&&logId)
-      logLine(logId,"Edge TTS အပိုင်း "+(i+1)+"/"+parts.length+" ထုတ်နေတယ်…");
-    blobs.push(await edgeTtsOnce(parts[i],p,opts.emotion,signal));
+  var parts=edgeChunks(text),blobs=[],transport=edgeTransport();
+  try{
+    for(var i=0;i<parts.length;i++){
+      if(signal&&signal.aborted)throw cancelledError();
+      if(parts.length>1&&logId)
+        logLine(logId,"Edge TTS အပိုင်း "+(i+1)+"/"+parts.length+" ထုတ်နေတယ်…");
+      blobs.push(transport==="native-bridge"
+        ?await edgeNativeOnce(parts[i],p,opts.emotion,signal,logId)
+        :await edgeWsOnce(parts[i],p,opts.emotion,signal,logId));
+    }
+  }catch(e){
+    if(!isCancelledErr(e,signal)){
+      var err=e&&e.isEdgeFailure?e:edgeError(scrubErr(e&&e.message||String(e)));
+      EDGE_CIRCUIT={broken:true,error:err,at:Date.now()};
+      throw err;
+    }
+    throw e;
   }
   var blob=blobs.length===1?blobs[0]:new Blob(blobs,{type:"audio/mpeg"});
-  var ctx=ensureAudioCtx();
-  var audioBuf;
+  var ctx=ensureAudioCtx(),audioBuf;
   try{
     audioBuf=await ctx.decodeAudioData(await blob.arrayBuffer());
   }catch(e){
-    throw new Error("Edge TTS အသံဖိုင် ဖတ်မရပါ — ပြန်ကြိုးစားပါ၊ ဒါမှမဟုတ် Gemini TTS ကို ပြောင်းသုံးပါ။");
+    var derr=edgeError("Edge TTS အသံဖိုင် ဖတ်မရပါ — ပြန်ကြိုးစားပါ။");
+    EDGE_CIRCUIT={broken:true,error:derr,at:Date.now()};
+    throw derr;
   }
-  return{blob:blob,buffer:audioBuf,duration:audioBuf.duration};
+  return{blob:blob,buffer:audioBuf,duration:audioBuf.duration,
+         provider:"edge",transport:transport};
 }
-/* One entry point: selected provider first; Edge failure falls back to
-   Gemini automatically when a key exists, otherwise a clear Burmese error. */
+/* Preflight: one short real Edge synthesis before a batch, so a broken
+   Edge is discovered once — not retried scene after scene. */
+async function edgePreflight(signal,logId,opts){
+  opts=opts||{};
+  if(logId)logLine(logId,"Edge TTS စစ်ဆေးနေတယ် (Preflight) — "+edgeTransportLabel()+
+    " နဲ့ အသံတို တစ်ခု အရင် ထုတ်စမ်းပါမယ်…");
+  var r=await edgeTTS("မင်္ဂလာပါ။",signal,logId,
+    {presetId:opts.presetId||preset().id,explicit:true});
+  if(logId)logLine(logId,"Edge TTS Preflight အောင်မြင်ပါတယ် — "+edgeTransportLabel()+
+    " · "+r.duration.toFixed(1)+" စက္ကန့် အသံ ရပါတယ်။ Scene တွေ ဆက်ထုတ်ပါမယ်။");
+  return r;
+}
+/* Burmese choice after an Edge failure. Resolves "gemini" | "retry" | "stop".
+   Nothing switches provider until the user taps a button. */
+function askEdgeChoice(err,signal){
+  return new Promise(function(resolve){
+    var box=$("#edgeChoice"),txt=$("#edgeChoiceText");
+    if(!box){resolve("stop");return}
+    var hasKey=geminiKeys().length>0;
+    txt.innerHTML=esc(scrubErr(err&&err.message||"Edge TTS မရပါ။"))+
+      (err&&err.diagnostic?'<div style="margin-top:6px;font-size:13px">Diagnostic: '+esc(err.diagnostic)+"</div>":"")+
+      '<div style="margin-top:6px"><b>Gemini ကို တိတ်တိတ် မပြောင်းပါ။</b> ဘယ်လို ဆက်လုပ်မလဲ ရွေးပါ။'+
+      (hasKey?"":" (Gemini Key မရှိသေးလို့ Gemini နဲ့ ဆက်ထုတ်လို့ မရသေးပါ — အဆင့် ၃ မှာ Key ထည့်ပါ။)")+"</div>";
+    box.hidden=false;
+    var done=false,poll=null;
+    function finish(choice){
+      if(done)return;done=true;
+      clearInterval(poll);
+      box.hidden=true;
+      $$("[data-edge-choice]",box).forEach(function(b){b.onclick=null});
+      resolve(choice);
+    }
+    $$("[data-edge-choice]",box).forEach(function(b){
+      b.disabled=(b.dataset.edgeChoice==="gemini"&&!hasKey);
+      b.onclick=function(){
+        logLine("#log-voice","ရွေးချယ်မှု — "+
+          (b.dataset.edgeChoice==="gemini"?"Gemini နဲ့ ဆက်ထုတ်မယ်":
+           b.dataset.edgeChoice==="retry"?"Edge ပြန်ကြိုးစားမယ်":"ရပ်မယ်")+"။");
+        finish(b.dataset.edgeChoice);
+      };
+    });
+    poll=setInterval(function(){
+      if(signal&&signal.aborted)finish("stop");
+    },300);
+    try{box.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
+  });
+}
+/* Ensure Edge works (preflight), asking the user on failure.
+   Returns "edge" | "gemini" | "stop". */
+async function ensureEdgeReady(signal,logId){
+  while(true){
+    try{
+      await edgePreflight(signal,logId,{});
+      return "edge";
+    }catch(e){
+      if(isCancelledErr(e,signal))return "stop";
+      logLine(logId,"Edge TTS Preflight မရပါ: "+scrubErr(e.message));
+      var choice=await askEdgeChoice(e,signal);
+      if(choice==="retry")continue;
+      return choice; /* "gemini" or "stop" */
+    }
+  }
+}
+/* One entry point, strict provider: the selected provider only.
+   Edge failure NEVER falls back to Gemini here — callers stop and ask. */
 async function synthesizeTTS(text,signal,logId,opts){
   opts=opts||{};
   var provider=opts.provider||ttsProvider();
   if(provider==="gemini"){
     if(!geminiKeys().length)
       throw new Error("Gemini Key မရှိပါ — အဆင့် ၃ မှာ Key ထည့်ပါ၊ ဒါမှမဟုတ် Edge TTS အခမဲ့ကို ရွေးပါ။");
-    return geminiTTS(text,signal,logId,opts);
+    var gr=await geminiTTS(text,signal,logId,opts);
+    gr.provider="gemini";gr.transport="gemini-api";
+    return gr;
   }
-  try{
-    return await edgeTTS(text,signal,logId,opts);
-  }catch(e){
-    if((signal&&signal.aborted)||/ရပ်လိုက်ပါပြီ/.test(e.message||""))throw e;
-    if(geminiKeys().length){
-      if(logId)logLine(logId,"Edge TTS မရပါ ("+scrubErr(e.message)+") — Gemini TTS နဲ့ အလိုအလျောက် ပြောင်းထုတ်ပါမယ်…");
-      return geminiTTS(text,signal,logId,opts);
-    }
-    throw e;
-  }
+  return edgeTTS(text,signal,logId,opts);
 }
+
 
 function renderVoiceScenes(){
   var wrap=$("#voiceSceneList");
-  if(!S.scenes.length){wrap.innerHTML='<div class="note">Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။</div>';return}
+  if(!S.scenes.length){
+    wrap.innerHTML='<div class="note">Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။</div>';
+    updateVoiceSummary();return;
+  }
   wrap.innerHTML=S.scenes.map(function(sc,i){
     return '<div class="scene"><span class="scene-num">Scene '+(i+1)+'</span> '+
       (sc.speaker?'<span class="tag gold">'+esc(sc.speaker)+'</span> ':"")+
       '<span class="tag">'+fmt(sc.start)+'</span> '+
       '<span class="tag">အသံတစ်မျိုးတည်း: '+esc(preset().label)+'</span> '+
       '<span class="tag">'+esc(EMOTION_MY[sc.emotion]||sc.emotion)+'</span> '+
-      (sc.audioDur?'<span class="tag gold">အသံရှိ '+sc.audioDur.toFixed(1)+'s</span>':'<span class="tag">အသံမရှိ ~'+sceneEstDur(sc).toFixed(1)+'s ခန့်မှန်း</span>')+
+      (sc.audioDur?'<span class="tag gold">အသံရှိ · '+providerLabel(sc.audioProvider)+' '+sc.audioDur.toFixed(1)+'s</span>'
+                  :'<span class="tag">အသံမရှိ ~'+sceneEstDur(sc).toFixed(1)+'s ခန့်မှန်း</span>')+
       (sc.originalText?'<div style="margin:8px 0;color:var(--faint);font-size:13.5px">မူရင်း: '+esc(sc.originalText)+'</div>':"")+
       '<div style="margin:8px 0">'+esc(sc.text||"(စာမရှိသေး)")+'</div>'+
       '<div class="audio-line">'+
@@ -3438,78 +3733,203 @@ function renderVoiceScenes(){
   $$("[data-tts]",wrap).forEach(function(b){
     b.addEventListener("click",function(){
       var sc=S.scenes.filter(function(s){return s.id===b.dataset.tts})[0];
-      if(sc)ttsScene(sc);
+      if(sc)ttsSceneWithChoice(sc);
     });
   });
+  updateVoiceSummary();
 }
-async function ttsScene(sc){
-  if(!cleanTtsText(sc.text)){showNote("Scene မှာ စာသား မရှိပါ။");return false}
-  if(ttsProvider()==="gemini"&&!geminiKeys().length){
-    logLine("#log-voice","Gemini Key မရှိလို့ အသံ ထုတ်မရပါ။ အဆင့် ၃ မှာ Key ထည့်ပါ၊ ဒါမှမဟုတ် Edge TTS အခမဲ့ကို ရွေးပါ။");
-    showNote("Gemini Key မရှိပါ — အဆင့် ၃ မှာ ထည့်ပါ (သို့) Edge TTS အခမဲ့ ရွေးပါ။");
-    return false;
+/* Generate one scene with exactly the given provider.
+   Returns {ok, provider, error}. Existing audio is only replaced on success. */
+async function ttsScene(sc,opts){
+  opts=opts||{};
+  var provider=opts.provider||ttsProvider();
+  var label=opts.indexLabel||("Scene "+(S.scenes.indexOf(sc)+1));
+  if(!cleanTtsText(sc.text)){
+    showNote("Scene မှာ စာသား မရှိပါ။");
+    return{ok:false,provider:provider,error:new Error("Scene မှာ စာသား မရှိပါ။")};
   }
-  S.abort.tts=new AbortController();
-  sc.status="အသံထုတ်နေတယ်…";renderVoiceScenes();
+  if(provider==="gemini"&&!geminiKeys().length){
+    var kerr=new Error("Gemini Key မရှိပါ — အဆင့် ၃ မှာ Key ထည့်ပါ၊ ဒါမှမဟုတ် Edge TTS အခမဲ့ကို ရွေးပါ။");
+    logLine("#log-voice",kerr.message);
+    showNote("Gemini Key မရှိပါ — အဆင့် ၃ မှာ ထည့်ပါ (သို့) Edge TTS အခမဲ့ ရွေးပါ။");
+    return{ok:false,provider:provider,error:kerr};
+  }
+  var signal=opts.signal;
+  if(!signal){S.abort.tts=new AbortController();signal=S.abort.tts.signal}
+  sc.status="အသံထုတ်နေတယ်… ("+providerLabel(provider)+")";renderVoiceScenes();
   try{
     var vp=preset();
-    logLine("#log-voice","Scene အသံထုတ်နေတယ် — "+(ttsProvider()==="edge"?"Edge TTS အခမဲ့":"Gemini TTS")+
+    logLine("#log-voice",label+" အသံထုတ်နေတယ် — "+providerLabel(provider)+
+      (provider==="edge"?" ("+edgeTransportLabel()+")":"")+
       " · အသံတစ်မျိုးတည်း: "+vp.label+
       " · ခံစားချက် "+(EMOTION_MY[sc.emotion]||sc.emotion)+"…");
-    var r=await synthesizeTTS(sc.text,S.abort.tts.signal,"#log-voice",
-      {presetId:vp.id,emotion:sc.emotion});
+    var r=await synthesizeTTS(sc.text,signal,"#log-voice",
+      {presetId:vp.id,emotion:sc.emotion,provider:provider,explicit:!!opts.explicit});
     if(sc.audioUrl)URL.revokeObjectURL(sc.audioUrl);
     sc.audioBuf=r.buffer;sc.audioDur=r.duration;sc.audioUrl=URL.createObjectURL(r.blob);
-    sc.status="ပြီးပါပြီ ("+r.duration.toFixed(1)+"s)";
-    logLine("#log-voice","Scene အသံ ရပါပြီ — "+r.duration.toFixed(2)+" စက္ကန့်။");
+    sc.audioProvider=r.provider||provider;
+    sc.audioTransport=r.transport||"";
+    sc.status="ပြီးပါပြီ · "+providerLabel(sc.audioProvider)+" ("+r.duration.toFixed(1)+"s)";
+    logLine("#log-voice",label+" အသံ ရပါပြီ — "+providerLabel(sc.audioProvider)+
+      " · "+r.duration.toFixed(2)+" စက္ကန့်။");
     renderScenes();renderVoiceScenes();updateRenderPlan();
-    return true;
+    return{ok:true,provider:sc.audioProvider};
   }catch(e){
     sc.status="မရပါ: "+scrubErr(e.message);
-    logLine("#log-voice","အသံထုတ် မရပါ: "+scrubErr(e.message));
+    logLine("#log-voice",label+" အသံထုတ် မရပါ ("+providerLabel(provider)+"): "+scrubErr(e.message));
     renderVoiceScenes();
-    return false;
+    return{ok:false,provider:provider,error:e};
+  }
+}
+/* Single-scene button: Edge failure stops and asks — never silent Gemini. */
+async function ttsSceneWithChoice(sc){
+  var provider=ttsProvider();
+  while(true){
+    var res=await ttsScene(sc,{provider:provider,explicit:provider==="edge"});
+    if(res.ok)return true;
+    if(isCancelledErr(res.error,S.abort.tts&&S.abort.tts.signal))return false;
+    if(provider!=="edge"){
+      if(isGeminiQuotaErr(res.error))
+        logLine("#log-voice","Gemini Quota ပြည့်သွားပါတယ် (HTTP 429) — ရပြီးသား အသံတွေ သိမ်းထားပါတယ်။ နောက်မှ ကျန်တဲ့ Scene ပဲ ဆက်ထုတ်ပါ။");
+      return false;
+    }
+    var choice=await askEdgeChoice(res.error,S.abort.tts&&S.abort.tts.signal);
+    if(choice==="stop")return false;
+    if(choice==="gemini"){
+      provider="gemini";setTtsProvider("gemini");
+      logLine("#log-voice","ကိုယ်တိုင် ရွေးလိုက်လို့ Gemini TTS နဲ့ ဆက်ထုတ်ပါမယ်။");
+      continue;
+    }
+    /* retry: loop again with Edge (explicit user action clears breaker) */
   }
 }
 $$("#prog-voice .cancel").forEach(function(b){b.addEventListener("click",function(){
   S.cancel.tts=true;if(S.abort.tts)S.abort.tts.abort()})});
-$("#ttsAllBtn").addEventListener("click",async function(){
+/* Batch: by default only scenes WITHOUT audio (existing audio preserved);
+   regenAll=true regenerates every scene, replacing each only on success.
+   Edge: preflight once, circuit breaker on failure, user choice to switch.
+   Gemini HTTP 429 stops the batch, keeping everything already generated. */
+async function runTtsBatch(regenAll){
   if(!S.scenes.length){showNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script လုပ်ပါ။");return}
-  if(ttsProvider()==="gemini"&&!geminiKeys().length){
+  var targets=S.scenes.filter(function(sc){
+    return cleanTtsText(sc.text)&&(regenAll||!(sc.audioDur>0));
+  });
+  var preserved=S.scenes.filter(function(sc){return sc.audioDur>0}).length;
+  if(!targets.length){
+    var c0=audioProviderCounts();
+    showNote("Scene အားလုံး အသံရှိပြီးပါပြီ — Edge "+c0.edge+" ခု · Gemini "+c0.gemini+" ခု။ ပြန်ထုတ်ချင်ရင် “Scene အားလုံး ပြန်ထုတ်မယ်” ကို နှိပ်ပါ။");
+    logLine("#log-voice","အသံမရှိတဲ့ Scene မရှိပါ — ရပြီးသား "+preserved+" ခု အတိုင်း သိမ်းထားပါတယ်။");
+    updateVoiceSummary();return;
+  }
+  var provider=ttsProvider();
+  if(provider==="gemini"&&!geminiKeys().length){
     logLine("#log-voice","Gemini Key မရှိပါ။ Key ထည့်ပါ၊ ဒါမှမဟုတ် Edge TTS အခမဲ့ကို ရွေးပါ။");
     showNote("Gemini Key မရှိပါ — အဆင့် ၃ မှာ ထည့်ပါ (သို့) Edge TTS ရွေးပါ။");return;
   }
-  S.cancel.tts=false;$("#ttsAllBtn").disabled=true;
+  S.cancel.tts=false;
+  S.abort.tts=new AbortController();
+  var signal=S.abort.tts.signal;
+  TTS_BATCH_RUNNING=true;updateVoiceSummary();
   progVoice.start("အသံထုတ်နေတယ်…");
-  var ok=0,fail=0;
-  for(var i=0;i<S.scenes.length;i++){
-    if(S.cancel.tts){logLine("#log-voice","ရပ်လိုက်ပါပြီ။ ရပြီးသား အသံ "+ok+" ခု သိမ်းထားပါတယ်။");break}
-    progVoice.set(i/S.scenes.length*100,"Scene "+(i+1)+"/"+S.scenes.length+" အသံထုတ်နေတယ်…");
-    var done=await ttsScene(S.scenes[i]);
-    if(done)ok++;else{fail++;
-      if(S.cancel.tts)break;
-      logLine("#log-voice","Scene "+(i+1)+" မရပါ — နောက် Scene ဆက်ကြိုးစားပါမယ်။ ရွေးထားတဲ့ Fallback အတိုင်း Render မှာ ကိုင်တွယ်ပါမယ်။");
+  logLine("#log-voice",regenAll
+    ?"Scene အားလုံး ("+targets.length+" ခု) ပြန်ထုတ်ပါမယ် — အသံအသစ် ရမှပဲ အဟောင်းကို အစားထိုးပါမယ်။"
+    :"ရပြီးသား အသံ "+preserved+" ခု မဖျက်ဘဲ သိမ်းထားပြီး အသံမရှိတဲ့ "+targets.length+" ခုပဲ ထုတ်ပါမယ်။");
+  var ok=0,fail=0,stopped="";
+  try{
+    if(provider==="edge"){
+      progVoice.set(2,"Edge TTS စစ်ဆေးနေတယ် (Preflight)…");
+      var ready=await ensureEdgeReady(signal,"#log-voice");
+      if(ready==="stop"){stopped="ရပ်လိုက်ပါပြီ။"}
+      else if(ready==="gemini"){
+        provider="gemini";setTtsProvider("gemini");
+        logLine("#log-voice","ကိုယ်တိုင် ရွေးလိုက်လို့ Gemini TTS နဲ့ ဆက်ထုတ်ပါမယ်။");
+      }
     }
+    var i=0;
+    while(!stopped&&i<targets.length){
+      if(S.cancel.tts||signal.aborted){stopped="ရပ်လိုက်ပါပြီ။";break}
+      var sc=targets[i];
+      var label="Scene "+(S.scenes.indexOf(sc)+1);
+      progVoice.set(5+(i/targets.length)*90,
+        label+" အသံထုတ်နေတယ်… ("+providerLabel(provider)+" · "+(i+1)+"/"+targets.length+")");
+      var res=await ttsScene(sc,{provider:provider,signal:signal,indexLabel:label});
+      if(res.ok){ok++;i++;continue}
+      if(S.cancel.tts||isCancelledErr(res.error,signal)){stopped="ရပ်လိုက်ပါပြီ။";break}
+      if(provider==="edge"){
+        /* Circuit breaker is now open: do not retry Edge on the next scene. */
+        var choice=await askEdgeChoice(res.error,signal);
+        if(choice==="stop"){stopped="Edge TTS မရလို့ ရပ်လိုက်ပါပြီ။";break}
+        if(choice==="gemini"){
+          provider="gemini";setTtsProvider("gemini");
+          logLine("#log-voice","ကိုယ်တိုင် ရွေးလိုက်လို့ Gemini TTS နဲ့ ဆက်ထုတ်ပါမယ်။");
+          continue; /* same scene, now with Gemini */
+        }
+        /* retry: preflight once again, then retry the same scene */
+        var ready2=await ensureEdgeReady(signal,"#log-voice");
+        if(ready2==="stop"){stopped="ရပ်လိုက်ပါပြီ။";break}
+        if(ready2==="gemini"){
+          provider="gemini";setTtsProvider("gemini");
+          logLine("#log-voice","ကိုယ်တိုင် ရွေးလိုက်လို့ Gemini TTS နဲ့ ဆက်ထုတ်ပါမယ်။");
+        }
+        continue;
+      }
+      if(isGeminiQuotaErr(res.error)){
+        var left=targets.length-i;
+        logLine("#log-voice","Gemini Quota ပြည့်သွားပါတယ် (HTTP 429) — Batch ကို ရပ်လိုက်ပါပြီ။ "+
+          "ရပြီးသား အသံတွေ မပျက်ပါ၊ ကျန်တဲ့ "+left+" ခုကို နောက်မှ “အသံမရှိတဲ့ Scene တွေ ထုတ်မယ်” နဲ့ ဆက်ထုတ်ပါ။");
+        stopped="Gemini Quota (HTTP 429) ကြောင့် ရပ်လိုက်ပါပြီ။";
+        break;
+      }
+      fail++;i++;
+      logLine("#log-voice",label+" မရပါ — နောက် Scene ဆက်ကြိုးစားပါမယ်။ ရွေးထားတဲ့ Fallback အတိုင်း Render မှာ ကိုင်တွယ်ပါမယ်။");
+    }
+  }finally{
+    var c=audioProviderCounts();
+    progVoice.done((stopped?stopped+" ":"အသံထုတ်ပြီးပါပြီ — ")+
+      "အသံရတာ "+c.withAudio+" / "+c.total+" (Edge "+c.edge+" · Gemini "+c.gemini+
+      (c.unknown?" · Provider မသိ "+c.unknown:"")+")");
+    logLine("#log-voice","အကျဉ်းချုပ် — ဒီတစ်ခါ အောင်မြင် "+ok+" ခု"+
+      (fail?"၊ မရတာ "+fail+" ခု":"")+
+      " · စုစုပေါင်း အသံရှိတာ "+c.withAudio+"/"+c.total+
+      " (Edge TTS "+c.edge+" ခု · Gemini TTS "+c.gemini+" ခု"+
+      (c.unknown?" · Provider မသိ "+c.unknown+" ခု":"")+")"+
+      (c.missing?" · ကျန်သေးတာ "+c.missing+" ခု":"")+"။");
+    if(c.total&&!c.missing)markDone("p-voice");
+    TTS_BATCH_RUNNING=false;
+    renderVoiceScenes();updateRenderPlan();
   }
-  progVoice.done("အသံထုတ်ပြီးပါပြီ — အောင်မြင် "+ok+" / "+S.scenes.length);
-  logLine("#log-voice","ပြီးပါပြီ — အသံရတာ "+ok+" ခု"+(fail?"၊ မရတာ "+fail+" ခု":"")+"။");
-  if(ok===S.scenes.length)markDone("p-voice");
-  $("#ttsAllBtn").disabled=false;updateRenderPlan();
-});
+}
+$("#ttsAllBtn").addEventListener("click",function(){runTtsBatch(false)});
+$("#ttsRegenBtn").addEventListener("click",function(){runTtsBatch(true)});
+/* Voice preview: selected provider ONLY, labelled, no fallback. */
 $("#voicePreviewBtn").addEventListener("click",async function(){
   var sample="မင်္ဂလာပါ။ ဒါက ရွှေမြန်မာ Recap Studio ရဲ့ မြန်မာအသံ နမူနာပါ။";
   var box=$("#voicePreviewAudio");
   var provider=ttsProvider();
-  box.innerHTML='<div class="note">အသံနမူနာ ထုတ်နေတယ်… ('+
-    (provider==="edge"?"Edge TTS အခမဲ့":"Gemini TTS")+" · "+esc(preset().label)+")</div>";
+  var btn=$("#voicePreviewBtn");btn.disabled=true;
+  box.innerHTML='<div class="note">အသံနမူနာ ထုတ်နေတယ်… ('+providerLabel(provider)+
+    (provider==="edge"?" · "+edgeTransportLabel():"")+" · "+esc(preset().label)+")</div>";
+  logLine("#log-voice","အသံနမူနာ — "+providerLabel(provider)+
+    (provider==="edge"?" ("+edgeTransportLabel()+")":"")+" နဲ့ပဲ ထုတ်ပါမယ် (အစားထိုး မထုတ်ပါ)။");
   try{
-    var r=await synthesizeTTS(sample,null,"#log-voice",{presetId:preset().id});
+    var r=await synthesizeTTS(sample,null,"#log-voice",
+      {presetId:preset().id,provider:provider,explicit:provider==="edge"});
     var url=URL.createObjectURL(r.blob);
     box.innerHTML='<div class="audio-line"><audio controls autoplay src="'+url+'"></audio><span>'+
+      providerLabel(r.provider||provider)+
+      (provider==="edge"?" ("+edgeTransportLabel()+")":"")+" · "+
       esc(preset().label)+" · "+r.duration.toFixed(1)+'s</span></div>';
+    logLine("#log-voice","အသံနမူနာ ရပါပြီ — "+providerLabel(r.provider||provider)+
+      " · "+r.duration.toFixed(1)+" စက္ကန့်။");
   }catch(e){
-    box.innerHTML='<div class="note err">အသံနမူနာ မရပါ: '+esc(scrubErr(e.message))+"</div>";
-  }
+    box.innerHTML='<div class="note err">'+providerLabel(provider)+
+      ' အသံနမူနာ မရပါ: '+esc(scrubErr(e.message))+
+      (e.diagnostic?'<div style="margin-top:6px;font-size:13px">Diagnostic: '+esc(e.diagnostic)+"</div>":"")+
+      (provider==="edge"&&!edgeBridge()
+        ?'<div style="margin-top:6px">Browser WebSocket က ပိတ်ထားတာ ဖြစ်နိုင်ပါတယ် — APK Native Bridge ပါတဲ့ App မှာ စမ်းပါ၊ ဒါမှမဟုတ် Gemini TTS ကို ကိုယ်တိုင် ရွေးပါ။ တိတ်တိတ် အစားမထိုးထားပါ။</div>'
+        :"")+"</div>";
+    logLine("#log-voice","အသံနမူနာ မရပါ ("+providerLabel(provider)+"): "+scrubErr(e.message));
+  }finally{btn.disabled=false}
 });
 
 /* ================= render settings ================= */
@@ -4254,7 +4674,8 @@ $("#exportScript").addEventListener("click",function(){
   }
   S.scenes.forEach(function(sc,i){
     lines.push("\nScene "+(i+1)+" ["+fmt(sc.start)+" → "+fmt(sc.end)+"] ("+sc.emotion+", ~"+sceneDur(sc).toFixed(1)+"s)"+
-      (sc.speaker?" — ပြောသူ: "+sc.speaker:""));
+      (sc.speaker?" — ပြောသူ: "+sc.speaker:"")+
+      (sc.audioDur?" — အသံ: "+providerLabel(sc.audioProvider):""));
     if(sc.originalText)lines.push("မူရင်း: "+sc.originalText);
     lines.push(sc.text);
   });
@@ -4265,7 +4686,7 @@ $("#exportScript").addEventListener("click",function(){
 function timelineData(){
   var cursor=0;
   return{
-    app:"Shwe Myanmar Recap Studio",version:2,appVersion:"1.6.0",exportedAt:new Date().toISOString(),
+    app:"Shwe Myanmar Recap Studio",version:2,appVersion:"1.7.0",exportedAt:new Date().toISOString(),
     title:$("#titleInput").value,description:$("#descInput").value,hashtags:$("#tagsInput").value,
     source:S.sample?{sample:true}:{name:S.file?S.file.name:"",duration:S.duration,width:S.width,height:S.height},
     rights:{owner:$("#rightsOwner").value,license:$("#rightsLicense").value,notes:$("#rightsNotes").value,
@@ -4293,6 +4714,7 @@ function timelineData(){
         speaker:sc.speaker||"",speakerId:sc.speakerId||"",
         originalText:sc.originalText||"",voiceType:sc.voiceType||"unknown",
         voicePreset:preset().id,
+        audioProvider:sc.audioProvider||"",audioTransport:sc.audioTransport||"",
         hasNarrationAudio:!!sc.audioDur};
       cursor+=d;return row;
     }),
@@ -4369,6 +4791,8 @@ $("#importProjectInput").addEventListener("change",async function(){
       sc.originalText=s.originalText||s.original||"";
       sc.voiceType=s.voiceType||"unknown";
       sc.voicePreset=s.voicePreset||"";
+      sc.audioProvider=(s.audioProvider==="edge"||s.audioProvider==="gemini")?s.audioProvider:"";
+      sc.audioTransport=s.audioTransport||"";
       if(sc.speaker){
         var c=ensureCharacter(sc.speaker,sc.voiceType,sc.voicePreset);
         if(c){sc.speaker=c.name;sc.speakerId=c.id;sc.voicePreset=c.voicePreset}
