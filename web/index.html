@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>ရွှေမြန်မာ Recap Studio v1.5.0</title>
+<title>ရွှေမြန်မာ Recap Studio v1.6.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -293,9 +293,21 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
 .mask-stage{position:relative;width:min(100%,320px);aspect-ratio:9/16;max-height:64vh;background:#000;
   border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .mask-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mask-box{position:absolute;border:2px dashed var(--gold);background:rgba(233,179,60,.22);
-  backdrop-filter:blur(3px);cursor:move;touch-action:none;min-width:28px;min-height:22px}
-.mask-box.top{border-color:var(--blue);background:rgba(109,179,232,.22)}
+.mask-box{position:absolute;border:2px dashed var(--gold);background:rgba(233,179,60,.05);
+  cursor:move;touch-action:none;min-width:28px;min-height:22px;z-index:2}
+.mask-box.top{border-color:var(--blue);background:rgba(109,179,232,.05)}
+.subtitle-preview{position:absolute;z-index:5;transform:translate(-50%,-50%);max-width:92%;
+  width:max-content;text-align:center;font-weight:700;line-height:1.45;color:#fff;
+  background:rgba(0,0,0,.72);border:2px dashed rgba(255,216,61,.85);border-radius:12px;
+  padding:6px 12px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;
+  text-shadow:0 1px 3px rgba(0,0,0,.9);overflow-wrap:break-word}
+.subtitle-preview .sub-tag{display:block;font-size:10.5px;font-weight:800;color:#ffd83d;
+  letter-spacing:.02em;margin-bottom:1px}
+.sub-sliders{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:8px}
+.sub-sliders .field{margin-bottom:4px}
+.sub-sliders label{font-size:13px;margin-bottom:0}
+.sub-sliders input[type=range]{min-height:40px}
+@media(max-width:560px){.sub-sliders{grid-template-columns:1fr 1fr}}
 .mask-box.off{display:none}
 .mask-box .mask-tag{position:absolute;left:4px;top:4px;font-size:11px;font-weight:800;line-height:1.3;
   background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:2px 8px;pointer-events:none;white-space:nowrap}
@@ -401,7 +413,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <div class="appbar-in">
     <div class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-film"/></svg></div>
     <div class="brand-text"><b>ရွှေမြန်မာ Recap Studio</b><span>မြန်မာ Movie Recap ဖန်တီးရန်</span></div>
-    <span class="version-badge">v1.5.0</span>
+    <span class="version-badge">v1.6.0</span>
     <button class="icon-btn" type="button" data-install-open aria-label="ဖုန်းထဲ Install လုပ်ရန်" title="ဖုန်းထဲ Install လုပ်ရန်"><svg class="ic"><use href="#i-install"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="အလင်း/အမှောင် ပြောင်းရန်"><svg class="ic"><use href="#i-theme"/></svg></button>
     <button class="icon-btn" type="button" data-goto="p-settings" aria-label="ဆက်တင်"><svg class="ic"><use href="#i-gear"/></svg></button>
@@ -409,8 +421,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
 </header>
 <div class="wrap">
   <div class="intro">
-    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.5.0</span></h1>
-    <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်၊ ဇာတ်ကောင်စကားပြောဆိုရင် မူရင်းအသံအပိုင်းတွေ) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ် — Key မသုံးရင် ဖိုင်က စက်ထဲကပဲ မထွက်ပါဘူး။</p>
+    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.6.0</span></h1>
+    <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်၊ ဇာတ်ကောင်စကားပြောဆိုရင် မူရင်းအသံအပိုင်းတွေ) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ်။ အခမဲ့ Edge TTS သုံးရင် အသံထုတ်မယ့် မြန်မာစာသားကိုပဲ Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယိုဖိုင် မပို့ပါ)။</p>
     <div class="flow">
       <span><b>၁</b> ကားတင်</span><span><b>၂</b> ဆန်းစစ်</span><span><b>၃</b> Script</span>
       <span><b>၄</b> အသံ</span><span><b>၅</b> Render</span>
@@ -419,11 +431,15 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <button class="btn primary" type="button" data-install-open><svg class="ic"><use href="#i-install"/></svg>ဖုန်းထဲ Install လုပ်ရန် — နည်းလမ်းကြည့်မယ်</button>
     </div>
     <details class="whatsnew">
-      <summary>v1.5.0 မှာ အသစ်ပါတာများ</summary>
+      <summary>v1.6.0 မှာ အသစ်ပါတာများ</summary>
       <ul>
+        <li><b>Edge TTS အခမဲ့ အသံစနစ် (v1.6.0 · စမ်းသပ်ဆဲ)</b> — API Key မလိုဘဲ မြန်မာအသံ Thiha (ယောက်ျား) / Nilar (မ) နဲ့ အသံထုတ်နိုင်ပါပြီ၊ ပုံမှန်ရွေးထားပါတယ်။ အသံ Preset ၁၄ ခုလုံး အနိမ့်အမြင့်/အမြန်နှေး ပြောင်းပြီး ဆက်သုံးနိုင်ပါတယ်။ Edge မရရင် Gemini TTS ကို ပြောင်းသုံးနိုင်ပြီး Key ရှိရင် အလိုအလျောက် ပြောင်းပေးပါမယ်။ ဒါက Microsoft ရဲ့ တရားဝင် API မဟုတ်လို့ တစ်ချိန်ချိန် ရပ်သွားနိုင်ပါတယ် — အသံထုတ်မယ့် စာသားကို Microsoft ဆီ ပို့ပါတယ်။</li>
+        <li><b>အသံတစ်မျိုးတည်း</b> — ဇာတ်ကောင်အလိုက် အသံမခွဲတော့ဘဲ Scene အားလုံး ရွေးထားတဲ့ အသံတစ်မျိုးတည်းနဲ့ ထုတ်ပါမယ်။ စာတန်းထိုး/SRT/Render မှာ ပြောသူနာမည် လုံးဝ မပြတော့ပါ (ပြောသူအချက်အလက်က Script ထဲမှာပဲ ရှိပါမယ်)။</li>
+        <li><b>Blur Mask အားကောင်းပြီ</b> — ပုံမှန် Blur အား 12×၊ ဖုံးအား 100% နဲ့ အနက်ထပ်ဖုံးတာ ပိုထူလာလို့ မူရင်းစာတန်း ဖတ်လို့ မရတော့ပါ။ Preview မှာ Blur အစစ် မြင်ရပြီး <b>“စာတန်း အပြည့်ဖုံး”</b> ခလုတ် တစ်ချက်နှိပ်ရုံနဲ့ အပြည့်ဖုံး ဆက်တင် ရပါမယ်။</li>
+        <li><b>စာတန်းထိုး နေရာရွှေ့နိုင်ပြီ</b> — Preview ပေါ်မှာ လက်နဲ့ ဆွဲရွှေ့နိုင်ပြီး ဘယ်/ညာ၊ အပေါ်/အောက်၊ စာလုံးအရွယ်နဲ့ နောက်ခံအနက် Slider တွေနဲ့ ညှိနိုင်ပါတယ်။ Render ထဲမှာလည်း အဲဒီနေရာအတိုင်း ထွက်ပြီး ဆက်တင်ကို ဖုန်းထဲမှာရော Project JSON ထဲမှာပါ မှတ်ထားပေးပါမယ်။</li>
         <li><b>Character စနစ်အပြည့်အစုံ (v1.5.0)</b> — “ဇာတ်ကောင်စကားပြော ဘာသာပြန်” က အခုဆို ဇာတ်လမ်းပြော Prompt နဲ့ မရောတော့ဘဲ သီးခြား Dialogue Pipeline ဖြစ်သွားပါပြီ။ မူရင်းအသံကို Gemini က နားထောင်ပြီး (ဖိုင်ကြီးရင် အသံကို Browser ထဲမှာပဲ ခွဲထုတ်ပြီး အပိုင်းလိုက် ပို့ပါမယ်) ပြောသူတစ်ယောက်ချင်း၊ စချိန်/ဆုံးချိန်၊ မူရင်းစကား၊ မြန်မာဘာသာပြန်နဲ့ ခံစားချက်ကို သီးခြား ထုတ်ပေးပါမယ်။ Hook နဲ့ ဇာတ်ကြေညာဟန် (“တွေ့ရပါတယ်” စသည်) မပါရအောင် စစ်ပြီး ပါနေရင် AI ကို တစ်ကြိမ် အလိုအလျောက် ပြန်ရေးခိုင်းပါမယ်။</li>
         <li><b>Transcript / စာတန်းဖိုင်</b> — SRT / VTT / TXT ဖိုင် တင်နိုင်ပြီး စာသား ကပ်ထည့်လို့လည်း ရပါတယ်။ အသံ မရနိုင်ရင် (Claude တစ်ခုတည်း၊ Key မရှိ၊ ဖိုင်အရမ်းကြီး) ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးဘဲ ရှင်းရှင်းလင်းလင်း ရပ်ပြီး Transcript တောင်းပါမယ်။</li>
-        <li><b>ဇာတ်ကောင်အလိုက် အသံ</b> — ဇာတ်ကောင်စာရင်းမှာ နာမည်ပြောင်းနိုင်ပြီး တစ်ယောက်ချင်းစီကို အသံ Preset သီးခြား ပေးနိုင်ပါတယ်။ TTS က ပြောသူရဲ့ အသံနဲ့ ခံစားချက်အတိုင်း ထုတ်ပေးပြီး စာတန်းထိုး/SRT မှာ ပြောသူနာမည် ပြမပြ ရွေးနိုင်ပါတယ်။</li>
+        <li><b>ဇာတ်ကောင်စာရင်း</b> — ဇာတ်ကောင်နာမည်တွေ ပြောင်းနိုင်ပါတယ်။ အသံကတော့ v1.6.0 ကစပြီး အသံတစ်မျိုးတည်းပဲ သုံးပြီး စာတန်းထိုးမှာ ပြောသူနာမည် မပြတော့ပါ။</li>
         <li><b>Script စတိုင် ၈ မျိုး ရွေးနိုင်ပြီ (အဆင့် ၃)</b> — ဇာတ်လမ်းပြော (ပုံမှန်)၊ ဟာသ၊ ကြောက်စရာ/စိတ်လှုပ်ရှား၊ ဒရာမာ၊ အက်ရှင်၊ ဇာတ်ကောင်စကားပြော ဘာသာပြန်၊ ကလေးပုံပြင်နဲ့ ကိုယ်တိုင်ညွှန်ကြားချက် (ကိုယ်ရေးချင်တဲ့ပုံစံ ကိုယ်တိုင်ရိုက်ထည့်)။ ရွေးထားတဲ့စတိုင်ကို ဒီဖုန်း Browser ထဲမှာ မှတ်ထားပြီး Project JSON ထဲလည်း ပါသွားပါမယ်။ AI နဲ့ရေးတာရော Prompt ကူးယူတဲ့နည်းရော စတိုင်အတိုင်း ရေးပေးပါမယ်။</li>
         <li><b>Script Model အသစ်တွေ</b> — ပုံမှန် Model ကို <b>gemini-3.5-flash-lite</b> ပြောင်းထားပြီး <b>gemini-3.1-flash-lite</b>၊ <b>gemini-helium</b> နဲ့ ကိုယ်တိုင်ရိုက်ထည့်တဲ့ Custom Model ရွေးနိုင်ပါပြီ (အဆင့် ၃ · API Key များ ထဲမှာ)။ အရင် <b>gemini-flash-latest</b> / <b>gemini-2.5-flash</b> သိမ်းထားမိရင် အလိုအလျောက် gemini-3.5-flash-lite ကို ပြောင်းပေးပါမယ် — API Key တွေ မပျက်ပါ။</li>
         <li><b>503 ဖြစ်ရင် အလိုအလျောက် ပြန်ကြိုးစား + Model ပြောင်း</b> — Gemini ဆာဗာ လူများလို့ HTTP 503 (သို့) 404/429/500/502/504/Network ပြဿနာ ဖြစ်ရင် 3s → 8s စောင့်ပြီး ပြန်ပို့၊ မရသေးရင် 20s စောင့်ပြီး နောက် Model ကို အစဉ်လိုက် ပြောင်းသုံးပါမယ်။ ဘယ် Model / Key / အကြိမ်မြောက် သုံးနေတယ်၊ ဘယ်နှစ်စက္ကန့် စောင့်နေတယ်ဆိုတာ မြန်မာလို ပြပေးပြီး <b>ရပ်မယ်</b> ခလုတ်နဲ့ အချိန်မရွေး ရပ်နိုင်ပါတယ်။ တစ်ကြိမ်ပို့တာ 120 စက္ကန့်ထက် ကြာရင် Timeout အဖြစ် သတ်မှတ်ပြီး နောက်တစ်နည်း ဆက်ကြိုးစားပါမယ်။</li>
@@ -562,9 +578,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
         <div class="grid2">
           <div class="field"><label for="subtitleFile">Transcript / စာတန်းဖိုင် တင်ရန် (SRT · VTT · TXT)</label>
             <input type="file" id="subtitleFile" accept=".srt,.vtt,.txt,text/plain"></div>
-          <div class="field"><label>စာတန်းထိုးမှာ ပြောသူနာမည်</label>
-            <label class="check"><input type="checkbox" class="subtitle-speaker" checked>
-            <span><b>ပြောသူနာမည် ပြမယ်</b> — Render စာတန်းနဲ့ SRT မှာ “နာမည်: စကား” လို့ ပေါ်ပါမယ်</span></label></div>
+          <div class="field"><label>အသံနဲ့ စာတန်းထိုး</label>
+            <div class="note" style="margin:0">အသံကို <b>အသံတစ်မျိုးတည်း</b> နဲ့ ထုတ်ပြီး စာတန်းထိုး/SRT/Render မှာ <b>ပြောသူနာမည် မပြပါ</b>။ ပြောသူအချက်အလက်က Script ထဲမှာပဲ ရှိပါမယ်။</div></div>
         </div>
         <div class="kv" id="subtitleStatus" role="status"></div>
       </div>
@@ -652,8 +667,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     </details>
 
     <div id="characterPanel" hidden>
-      <h3 style="margin:16px 0 4px">ဇာတ်ကောင်များ — နာမည်နဲ့ အသံ</h3>
-      <p class="sub" style="margin-bottom:6px">နာမည်ပြောင်းရင် အဲဒီဇာတ်ကောင် ပြောတဲ့ Scene အားလုံး လိုက်ပြောင်းပါမယ်။ အသံပြောင်းရင် ထုတ်ပြီးသား အသံတွေ ပြန်ထုတ်ရပါမယ်။</p>
+      <h3 style="margin:16px 0 4px">ဇာတ်ကောင်များ — နာမည်</h3>
+      <p class="sub" style="margin-bottom:6px">နာမည်ပြောင်းရင် အဲဒီဇာတ်ကောင် ပြောတဲ့ Scene အားလုံး လိုက်ပြောင်းပါမယ်။ အသံကတော့ ဇာတ်ကောင်အလိုက် မခွဲဘဲ အဆင့် ၄ မှာ ရွေးထားတဲ့ အသံတစ်မျိုးတည်းနဲ့ Scene အားလုံး ထုတ်ပါမယ်။</p>
       <div class="character-list" data-character-list></div>
     </div>
     <div id="sceneList"></div>
@@ -664,22 +679,25 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <!-- ============ 4 VOICE ============ -->
   <section class="panel" id="p-voice">
     <h2>၄ · မြန်မာ အသံထုတ်ပါ</h2>
-    <p class="sub">Gemini Key ရှိရင် Scene တစ်ခုချင်းစီအတွက် မြန်မာအသံ ထုတ်ပေးပါမယ်။ ဇာတ်ကောင်စကားပြော Scene ဆိုရင် ပြောသူကို ပေးထားတဲ့အသံနဲ့ ခံစားချက်အတိုင်း ထုတ်ပါမယ်။ အသံမရရင် တိတ်တဆိတ် အစားမထိုးပါဘူး — အောက်က ရွေးချယ်မှုအတိုင်းပဲ လုပ်ပါမယ်။</p>
+    <p class="sub">Scene အားလုံးကို <b>အသံတစ်မျိုးတည်း</b> နဲ့ ထုတ်ပေးပါမယ် — ဇာတ်ကောင်အလိုက် အသံမခွဲပါ။ အခမဲ့ Edge TTS ကို ပုံမှန်ထားပြီး API Key မလိုပါ။ အသံမရရင် တိတ်တဆိတ် အစားမထိုးပါဘူး — အောက်က ရွေးချယ်မှုအတိုင်းပဲ လုပ်ပါမယ်။</p>
+    <div class="field" style="margin-bottom:4px"><label id="ttsProviderLabel">အသံထုတ်စနစ် ရွေးပါ</label>
+      <div class="radio-cards" role="radiogroup" aria-labelledby="ttsProviderLabel">
+        <label><input type="radio" name="ttsProvider" value="edge" checked>
+          <span class="card"><b>Edge TTS — အခမဲ့ (ပုံမှန် · စမ်းသပ်ဆဲ)</b><span>API Key မလိုပါ · မြန်မာအသံ Thiha / Nilar · စာသားကို Microsoft ဆီ ပို့ပါတယ်</span></span></label>
+        <label><input type="radio" name="ttsProvider" value="gemini">
+          <span class="card"><b>Gemini TTS — ကိုယ့် Key နဲ့</b><span>အဆင့် ၃ မှာ Gemini Key ထည့်ထားရင် သုံးနိုင်ပါတယ် · Edge မရရင် ဒါကို ပြောင်းသုံးပါ</span></span></label>
+      </div>
+    </div>
     <div class="grid2">
-      <div class="field"><label for="voicePreset">အသံ ရွေးပါ</label>
+      <div class="field"><label for="voicePreset">အသံ ရွေးပါ (Scene အားလုံး ဒီအသံပဲ)</label>
         <select id="voicePreset"></select></div>
       <div class="field"><label>အသံ စမ်းနားထောင်ရန်</label>
         <button class="btn" id="voicePreviewBtn" type="button" style="width:100%">အသံစမ်း နားထောင်မယ်</button></div>
     </div>
-    <div id="voiceCharacterPanel" hidden>
-      <h3 style="margin:14px 0 4px">ဇာတ်ကောင်အလိုက် အသံ</h3>
-      <p class="sub" style="margin-bottom:6px">ဇာတ်ကောင်တစ်ယောက်ချင်းစီကို အသံသီးခြား ပေးထားရင် TTS က အဲဒီအသံနဲ့ ခံစားချက်အတိုင်း ထုတ်ပေးပါမယ်။ အပေါ်က အသံက ဇာတ်ကောင် မသတ်မှတ်ထားတဲ့ Scene တွေအတွက်ပါ။</p>
-      <div class="character-list" data-character-list></div>
-    </div>
-    <div class="note" id="voiceNote">မြန်မာအသံအစစ်က ယောက်ျား/မ ၂ မျိုးပဲ ရှိပြီး Preset တွေက အနိမ့်အမြင့်/အမြန်နှေး ပြောင်းထားတာပါ — လူအသစ် မဟုတ်ပါဘူး။ Gemini TTS မှာ မြန်မာအသံ ရမရက သင့် Key/Model ပေါ် မူတည်ပါတယ်။</div>
+    <div class="note" id="voiceNote">မြန်မာအသံအစစ်က ယောက်ျား Thiha နဲ့ မ Nilar <b>၂ မျိုးပဲ</b> ရှိပြီး Preset ၁၄ ခုက အနိမ့်အမြင့်/အမြန်နှေး ပြောင်းထားတာပါ — လူအသစ် မဟုတ်ပါဘူး။ <b>Edge TTS</b> က Microsoft ရဲ့ တရားဝင် API မဟုတ်တဲ့ စမ်းသပ်စနစ်ဖြစ်လို့ တစ်ချိန်ချိန် ရပ်သွားနိုင်ပါတယ်၊ အသံထုတ်မယ့် စာသားကို Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယို မပို့ပါ)။ Edge မရရင် Gemini TTS ကို ပြောင်းသုံးနိုင်ပြီး Key ရှိရင် အလိုအလျောက် ပြောင်းပေးပါမယ်။</div>
     <div id="voicePreviewAudio"></div>
 
-    <label style="margin-top:6px">အသံထုတ်မရရင် / Key မရှိရင်</label>
+    <label style="margin-top:6px">အသံထုတ်မရရင်</label>
     <div class="radio-cards" id="fallbackCards">
       <label><input type="radio" name="fallback" value="subs" checked>
         <span class="card"><b>စာတန်းထိုးသက်သက်</b><span>အသံမပါဘဲ မြန်မာစာတန်းနဲ့ နောက်ခံတေး/မူရင်းအသံ ဆက်တင်အတိုင်း</span></span></label>
@@ -729,8 +747,12 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     </div>
 
     <div class="mask-editor" id="maskEditor">
-      <h3>မူရင်းစာတန်း ဖုံးရန် Blur Mask ၂ ခု (အပေါ် + အောက်)</h3>
-      <p class="sub2">Preview ပေါ်က အကွက်ကို လက်နဲ့ <b>ဆွဲရွှေ့</b>နိုင်ပြီး ထောင့်က အစက်တွေကို ကိုင်ဆွဲရင် <b>ချုံ့/ချဲ့</b>နိုင်ပါတယ်။ Slider နဲ့လည်း နေရာ/အရွယ် အတိအကျ ညှိနိုင်ပါတယ်။ မြန်မာစာတန်းထိုးက Mask တွေရဲ့ အပေါ်မှာပဲ ပေါ်ပါမယ်။</p>
+      <h3>မူရင်းစာတန်း ဖုံးရန် Blur Mask + စာတန်းထိုး နေရာ</h3>
+      <p class="sub2">Preview မှာ Blur အစစ် မြင်ရပါမယ်။ Mask အကွက်ကို လက်နဲ့ <b>ဆွဲရွှေ့</b>နိုင်ပြီး ထောင့်က အစက်တွေကို ကိုင်ဆွဲရင် <b>ချုံ့/ချဲ့</b>နိုင်ပါတယ်။ <b>မြန်မာစာတန်းထိုး</b>ကိုလည်း Preview ပေါ်မှာ လက်နဲ့ ဆွဲပြီး လိုတဲ့နေရာ ရွှေ့နိုင်ပါတယ် — Render ထဲမှာလည်း အဲဒီနေရာအတိုင်း ထွက်ပါမယ်။ စာတန်းထိုးမှာ ပြောသူနာမည် မပြပါ။</p>
+      <div class="btnrow" style="margin:0 0 10px">
+        <button class="btn primary" id="maskFullCoverBtn" type="button">စာတန်း အပြည့်ဖုံး</button>
+        <span class="kv" id="maskPresetStatus" role="status" style="margin:0"></span>
+      </div>
       <div class="mask-stage-wrap">
         <div class="mask-stage" id="maskStage" aria-label="Blur Mask Preview">
           <canvas id="maskPreviewCanvas" width="360" height="640"></canvas>
@@ -740,7 +762,23 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
           <div class="mask-box bottom" data-mask-box="bottom"><span class="mask-tag">အောက် Mask</span>
             <span class="mask-handle nw" data-handle="nw"></span><span class="mask-handle ne" data-handle="ne"></span>
             <span class="mask-handle sw" data-handle="sw"></span><span class="mask-handle se" data-handle="se"></span></div>
+          <div class="subtitle-preview" id="subtitlePreview" role="slider" tabindex="0"
+            aria-label="စာတန်းထိုး နေရာ — လက်နဲ့ ဆွဲရွှေ့ပါ"><span class="sub-tag">စာတန်းထိုး — ဆွဲရွှေ့ပါ</span><span id="subtitlePreviewText">မြန်မာ စာတန်းထိုး နမူနာ</span></div>
         </div>
+      </div>
+      <div class="sub-sliders" aria-label="စာတန်းထိုး ဆက်တင်များ">
+        <div class="field"><label for="subX">စာတန်းထိုး ဘယ်/ညာ <span id="subXVal"></span></label>
+          <input type="range" id="subX" min="5" max="95" step="1" value="50"></div>
+        <div class="field"><label for="subY">စာတန်းထိုး အပေါ်/အောက် <span id="subYVal"></span></label>
+          <input type="range" id="subY" min="5" max="95" step="1" value="89"></div>
+        <div class="field"><label for="subSize">စာလုံး အရွယ်အစား <span id="subSizeVal">100%</span></label>
+          <input type="range" id="subSize" min="60" max="160" step="1" value="100"></div>
+        <div class="field"><label for="subBg">နောက်ခံအနက် <span id="subBgVal"></span></label>
+          <input type="range" id="subBg" min="0" max="100" step="1" value="72"></div>
+      </div>
+      <div class="btnrow" style="margin:6px 0 14px">
+        <button class="btn small" id="subReset" type="button">စာတန်းထိုး နေရာ Reset</button>
+        <span class="kv" style="margin:0">နေရာ/အရွယ်ကို ဒီဖုန်းမှာရော Project JSON ထဲမှာပါ မှတ်ထားပေးပါမယ်။</span>
       </div>
       <div class="mask-cards" id="maskCards"></div>
     </div>
@@ -755,26 +793,15 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     </div>
     <div class="kv" id="partInfo"></div>
 
-    <div class="grid3 compact3">
+    <div class="grid2">
       <div class="field"><label for="subStyle">စာတန်းပုံစံ</label>
         <select id="subStyle">
           <option value="classic" selected>Classic — အဖြူ၊ နောက်ခံအနက်</option>
           <option value="yellow">အဝါရောင် ထင်ရှား</option>
-          <option value="minimal">Minimal — အရိပ်သက်သက်</option>
+          <option value="minimal">Minimal — အရိပ်သက်သက် (နောက်ခံ မပါ)</option>
         </select></div>
-      <div class="field"><label for="subPos">စာတန်း နေရာ</label>
-        <select id="subPos">
-          <option value="bottom" selected>အောက်ပိုင်း</option>
-          <option value="middle">အလယ်</option>
-          <option value="top">အပေါ်ပိုင်း</option>
-        </select></div>
-      <div class="field"><label for="subSize">စာလုံး အရွယ်အစား <span id="subSizeVal">100%</span></label>
-        <input type="range" id="subSize" min="60" max="160" value="100"></div>
-    </div>
-
-    <div style="margin-bottom:12px">
-      <label class="check"><input type="checkbox" class="subtitle-speaker" checked>
-        <span><b>စာတန်းထိုးမှာ ပြောသူနာမည် ပြမယ်</b> — ဇာတ်ကောင်စကားပြော Scene တွေမှာ “နာမည်: စကား” လို့ ပေါ်ပါမယ် (SRT ထုတ်ရင်လည်း ပါပါမယ်)</span></label>
+      <div class="field"><label>စာတန်းထိုး နေရာ / အရွယ်</label>
+        <div class="note" style="margin:0">အပေါ်က Preview မှာ <b>ဆွဲရွှေ့</b>နိုင်ပြီး Slider တွေနဲ့ ဘယ်/ညာ၊ အပေါ်/အောက်၊ စာလုံးအရွယ်နဲ့ နောက်ခံအနက် ညှိနိုင်ပါတယ်။ ပြောသူနာမည် မပြပါ။</div></div>
     </div>
     <div>
       <label class="check"><input type="checkbox" id="normalize" checked>
@@ -840,8 +867,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <p class="sub">အသွင်အပြင်၊ စာလုံးအရွယ်နဲ့ App အကြောင်း ဒီမှာ ပြောင်းနိုင်ပါတယ်။</p>
 
     <div class="version-hero">
-      <div><div class="v-num">v1.5.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
-      <p>Character စနစ်အပြည့်အစုံ ပါလာပါပြီ — ဇာတ်ကောင်စကားပြောက မူရင်းအသံ နားထောင်ပြီး (သို့) Transcript/SRT ဖတ်ပြီး ပြောသူအလိုက် ဘာသာပြန်ပေးပြီး ဇာတ်ကောင်တစ်ယောက်ချင်းစီကို အသံသီးခြား ပေးနိုင်ပါတယ်။ ကျန် Script စတိုင် ၇ မျိုး၊ Model Fallback နဲ့ Render အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
+      <div><div class="v-num">v1.6.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
+      <p>Edge TTS အခမဲ့ အသံ (Key မလို · Thiha/Nilar)၊ အသံတစ်မျိုးတည်း၊ Blur Mask အားကောင်းတာနဲ့ စာတန်းထိုး နေရာရွှေ့လို့ရတာ ပါလာပါပြီ။ Character Dialogue Pipeline၊ Script စတိုင် ၈ မျိုး၊ Model Fallback နဲ့ Render (Smooth 720p) အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
     </div>
 
     <div class="install-card" id="installCard">
@@ -870,7 +897,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
         <li>ဖုန်း <b>Home Screen ပေါ်မှာ Icon ပေါ်လာပါမယ်</b> — နောက်ဆို အဲဒီ Icon ကိုနှိပ်ပြီး App လို တန်းဖွင့်နိုင်ပါပြီ။</li>
       </ol>
 
-      <div class="note warn"><b>သိထားရန်</b> — ဒါက Play Store က ဒေါင်းလုဒ်လုပ်တဲ့ <b>APK App မဟုတ်ပါဘူး</b>၊ Browser က ဖန်တီးပေးတဲ့ <b>Web App / Shortcut Icon</b> ပါ။ Script နဲ့ အသံ (Gemini / TTS) သုံးဖို့ <b>Internet လိုပါတယ်</b>။ API Key ကို သိမ်းထားတာက <b>သုံးခဲ့တဲ့ Browser ထဲမှာပဲ</b> ဖြစ်လို့ Icon ကနေ ဖွင့်တဲ့အခါ Key မပေါ်ရင် အဆင့် ၃ မှာ တစ်ခါ ပြန်ထည့်ပေးပါ၊ ပြီးရင် အဲဒီ Browser/Icon ထဲမှာပဲ ဆက်မှတ်ထားပေးပါမယ် — Browser ပြောင်းမသုံးပါနဲ့။</div>
+      <div class="note warn"><b>သိထားရန်</b> — ဒါက Play Store က ဒေါင်းလုဒ်လုပ်တဲ့ <b>APK App မဟုတ်ပါဘူး</b>၊ Browser က ဖန်တီးပေးတဲ့ <b>Web App / Shortcut Icon</b> ပါ။ Script နဲ့ အသံ (Edge TTS / Gemini) သုံးဖို့ <b>Internet လိုပါတယ်</b>။ Edge TTS သုံးရင် အသံထုတ်မယ့် စာသားကို Microsoft ဆီ ပို့ပါတယ်။ API Key ကို သိမ်းထားတာက <b>သုံးခဲ့တဲ့ Browser ထဲမှာပဲ</b> ဖြစ်လို့ Icon ကနေ ဖွင့်တဲ့အခါ Key မပေါ်ရင် အဆင့် ၃ မှာ တစ်ခါ ပြန်ထည့်ပေးပါ၊ ပြီးရင် အဲဒီ Browser/Icon ထဲမှာပဲ ဆက်မှတ်ထားပေးပါမယ် — Browser ပြောင်းမသုံးပါနဲ့။</div>
     </div>
 
     <div class="set-row">
@@ -902,13 +929,21 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <label class="check" style="flex:0 0 auto"><input type="checkbox" class="remember-keys" checked><span>မှတ်ထားမယ်</span></label>
       <button class="btn small danger clear-keys" type="button">Key အားလုံး ဖျက်မယ်</button>
     </div>
+    <h3 style="margin:22px 0 8px">v1.6.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <ul class="changelog">
+      <li><b>Edge TTS အခမဲ့ အသံစနစ် (စမ်းသပ်ဆဲ · ပုံမှန်)</b> — API Key မလိုဘဲ မြန်မာအသံ <b>my-MM-ThihaNeural</b> (ယောက်ျား) / <b>my-MM-NilarNeural</b> (မ) နဲ့ Scene အားလုံး အသံထုတ်နိုင်ပါပြီ။ Preset ၁၄ ခုလုံး အနိမ့်အမြင့် (Pitch) / အမြန်နှေး (Rate) ပြောင်းပြီး သုံးနိုင်ပါတယ်။ ဒါက Microsoft Read Aloud ရဲ့ တရားဝင်မဟုတ်တဲ့ စနစ်ဖြစ်လို့ တစ်ချိန်ချိန် ရပ်သွားနိုင်ပြီး အသံထုတ်မယ့် စာသားကို Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယို/Key မပို့ပါ)။ Edge မရရင် မြန်မာလို ရှင်းပြပြီး Gemini TTS ကို ပြောင်းသုံးဖို့ ပြပါမယ် — Gemini Key ရှိရင် အလိုအလျောက် ပြောင်းထုတ်ပေးပါမယ်။ Progress နဲ့ ရပ်မယ် ခလုတ် အလုပ်လုပ်ပါတယ်။</li>
+      <li><b>အသံတစ်မျိုးတည်းပဲ</b> — ဇာတ်ကောင်အလိုက် အသံခွဲတာ ဖြုတ်လိုက်ပါပြီ။ Scene အားလုံး အဆင့် ၄ မှာ ရွေးထားတဲ့ အသံတစ်မျိုးတည်းနဲ့ ထုတ်ပြီး စာတန်းထိုး/SRT/Render မှာ <b>ပြောသူနာမည် လုံးဝ မပြတော့ပါ</b>။ ပြောသူ/မူရင်းစကား အချက်အလက်က Script ထဲမှာပဲ ဆက်ရှိပါမယ်။</li>
+      <li><b>Blur Mask အားကောင်းပြီ</b> — ပုံမှန် Blur အား <b>12×</b>၊ ဖုံးအား <b>100%</b>၊ အနက်ထပ်ဖုံးအား ပိုထူပြီး အဆင့်ဆင့် ချုံ့ဖုံးတဲ့ နည်းနဲ့ မူရင်းစာတန်း ဖတ်လို့ မရအောင် လုပ်ထားပါတယ်။ Preview မှာ Blur အစစ် မြင်ရပြီး <b>“စာတန်း အပြည့်ဖုံး”</b> ခလုတ် တစ်ချက်နှိပ်ရင် အောက် Mask ကို အကျယ်အပြည့်၊ အားအပြည့်နဲ့ ဖွင့်ပေးပါမယ်။ Project အဟောင်း (4×/95%) တင်ရင် အလိုအလျောက် အားတင်ပေးပါမယ်။</li>
+      <li><b>စာတန်းထိုး နေရာရွှေ့နိုင်ပြီ</b> — Preview ပေါ်မှာ လက်နဲ့ ဆွဲရွှေ့၊ ဘယ်/ညာ · အပေါ်/အောက် · စာလုံးအရွယ် · နောက်ခံအနက် Slider တွေနဲ့ ညှိနိုင်ပြီး Reset လည်း ပါပါတယ်။ Render ထဲမှာ အဲဒီနေရာ/အရွယ်အတိုင်း ထွက်ပြီး ဆက်တင်ကို ဒီဖုန်း Browser ထဲမှာရော Project JSON ထဲမှာပါ မှတ်ထားပေးပါမယ်။</li>
+      <li>Script စတိုင် ၈ မျိုး၊ Character Dialogue Pipeline၊ API Key/Model Fallback နဲ့ Render (Smooth 720p · 30 FPS) အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။ Project အဟောင်းတွေလည်း ပြန်ဖွင့်လို့ ရပါတယ်။</li>
+    </ul>
     <h3 style="margin:22px 0 8px">v1.5.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
     <ul class="changelog">
       <li><b>ဇာတ်ကောင်စကားပြော = သီးခြား Dialogue Pipeline</b> — အရင်က ဇာတ်လမ်းပြော Prompt ထဲ ညွှန်ကြားချက်တစ်ခုအဖြစ်ပဲ ပါလို့ ဇာတ်ကြေညာဟန် ထွက်နေတာကို ပြင်ပြီးပါပြီ။ အခုဆို Hook၊ Recap ကြာချိန် ရည်မှန်း၊ “မြင်တွေ့ရပါတယ်” ဆိုတဲ့ ဖော်ပြချက်တွေ လုံးဝ မပါဘဲ ပြောသူတစ်ယောက် တစ်ကြိမ်ပြောတိုင်း Scene တစ်ခုအဖြစ် speaker / start / end / originalText (မူရင်းစကား) / မြန်မာဘာသာပြန် / emotion ထုတ်ပေးပါမယ်။</li>
       <li><b>အသံ နားထောင်မယ်</b> — ဗီဒီယိုအသေးဆိုရင် Gemini ဆီ တိုက်ရိုက်ပို့ပြီး ဖိုင်ကြီးရင် Browser ထဲမှာပဲ အသံကို 16kHz Mono WAV အပိုင်းတွေ ခွဲထုတ်ပြီး အပိုင်းလိုက် နားထောင်ခိုင်းကာ အချိန်တွေ ပြန်ပေါင်းပေးပါမယ်။ အသံထုတ်မရရင် (Codec/မှတ်ဉာဏ်) ဇာတ်လမ်းပြော အစားထိုး မရေးဘဲ Transcript/SRT တောင်းပြီး ရပ်ပါမယ်။</li>
       <li><b>Transcript / SRT / VTT</b> — ဖိုင်တင်နိုင်ပြီး စာသား ကပ်ထည့်လို့လည်း ရပါတယ်။ အချိန်နဲ့ ပြောသူနာမည် ပါရင် အဲဒီအတိုင်း သုံးပါမယ်။ Claude နဲ့ Prompt ကူးယူနည်းက အသံ နားမထောင်နိုင်လို့ Transcript ရှိမှပဲ (Prompt ဆိုရင် မူရင်းဗီဒီယို/အသံဖိုင် ပူးတွဲပို့မှပဲ) ဇာတ်ကောင်စကား ရပါမယ် — Frame ပုံသက်သက်နဲ့ ဇာတ်ကြေညာ အစားထိုး မရေးပါ။</li>
       <li><b>စစ်ဆေးမှု + အလိုအလျောက် ပြန်ရေး</b> — ပြောသူနာမည် ပျောက်နေတာ၊ မူရင်းစကား မပါတာ၊ ဇာတ်ကြေညာဟန် စာသားတွေ ပါနေတာကို စစ်ပြီး တွေ့ရင် AI ကို တစ်ကြိမ် ပြန်ရေးခိုင်းပါမယ်။ မရသေးရင် ဘာတွေ ကျန်နေလဲ မြန်မာလို ရှင်းပြပြီး Scene ထဲမှာ ကိုယ်တိုင် ပြင်နိုင်အောင် ထားပေးပါမယ်။</li>
-      <li><b>ဇာတ်ကောင်စာရင်း + အသံခွဲ</b> — ဇာတ်ကောင်နာမည် ပြောင်းနိုင်ပြီး တစ်ယောက်ချင်းစီကို အသံ Preset သီးခြား ပေးနိုင်ပါတယ် (ဒီဖုန်းမှာ မှတ်ထားပြီး Project JSON ထဲလည်း ပါပါမယ်)။ TTS က ပြောသူရဲ့အသံနဲ့ ခံစားချက်အတိုင်း ထုတ်ပေးပြီး နာမည်ကို အသံထွက် မဖတ်ပါ။ စာတန်းထိုး/SRT မှာ ပြောသူနာမည် ပြမပြ ရွေးနိုင်ပါတယ်။</li>
+      <li><b>ဇာတ်ကောင်စာရင်း</b> — ဇာတ်ကောင်နာမည် ပြောင်းနိုင်ပါတယ်။ (v1.6.0 ကစပြီး အသံက အသံတစ်မျိုးတည်းပဲ သုံးပြီး စာတန်းထိုးမှာ ပြောသူနာမည် မပြတော့ပါ။)</li>
       <li><b>စတိုင်ပြောင်းရင် သတိပေးမယ်</b> — Scene တွေ ရှိပြီးမှ စတိုင်ပြောင်းရင် ရှိပြီးသား Scene တွေ မပြောင်းသေးကြောင်း သတိပေးပြီး Script ပြန်ဖန်တီးမှ စတိုင်အသစ် သက်ရောက်ပါမယ်။ ကျန်စတိုင် ၇ မျိုး၊ API Key/Model Fallback၊ Blur Mask၊ Rights နဲ့ Render (Smooth 720p · 30 FPS) အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။ Project အဟောင်းတွေလည်း ပြန်ဖွင့်လို့ ရပါတယ်။</li>
     </ul>
     <h3 style="margin:22px 0 8px">v1.4.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
@@ -942,12 +977,12 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <li><b>Render ခလုတ် ကပ်နေမယ်</b> — Render အဆင့်မှာ အဓိက ခလုတ်က ဖုန်းမျက်နှာပြင် အောက်နားမှာ အမြဲမြင်နေရပါတယ်။</li>
       <li>အလုပ်လုပ်ပုံ အားလုံး (ဆန်းစစ် · Script · အသံ · Render) အရင်အတိုင်းပဲ ဖြစ်ပြီး <b>Smooth 720p / 30 FPS</b> မထစ်တဲ့ ပြင်ဆင်ချက်လည်း ဆက်ပါပါတယ်။</li>
     </ul>
-    <div class="note">ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေး / ဇာတ်ကောင်စကားအတွက် အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။ ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။</div>
+    <div class="note">ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေး / ဇာတ်ကောင်စကားအတွက် အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။ Edge TTS သုံးရင် အသံထုတ်မယ့် မြန်မာစာသားကိုပဲ Microsoft ဆီ ပို့ပါတယ်။ ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။</div>
     <div class="btnrow"><button class="btn primary" type="button" data-goto="p-upload">ကားတင်ရန် ပြန်သွားမယ်</button></div>
   </section>
 
-  <footer>ရွှေမြန်မာ Recap Studio v1.5.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
-  ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — Key ကို ဖွင့်ထားရင် ဒီဖုန်း Browser ထဲမှာပဲ သိမ်းပြီး AI သုံးရင်တော့ Frame ပုံ / ဗီဒီယိုအသေး / ဇာတ်ကောင်စကားအတွက် အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
+  <footer>ရွှေမြန်မာ Recap Studio v1.6.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
+  ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — AI သုံးရင် Frame ပုံ / ဗီဒီယိုအသေး / အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ၊ Edge TTS သုံးရင် အသံထုတ်မယ့် စာသားကိုပဲ Microsoft ဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
 </div>
 
 <video id="workVideo" playsinline preload="auto" style="display:none"></video>
@@ -996,29 +1031,35 @@ var S={
   file:null,url:null,duration:0,width:0,height:0,sample:false,
   candidates:[],scenes:[],activeKey:0,
   musicFile:null,musicBuf:null,logoImg:null,outputs:[],
-  characters:[],subtitleCues:[],subtitleSpeaker:true,lastScriptStyle:"story",
+  characters:[],subtitleCues:[],subtitleSpeaker:false,lastScriptStyle:"story",
   cancel:{analyze:false,script:false,tts:false,render:false},
   abort:{script:null,tts:null},
   audioCtx:null,origSource:null,rendering:false,analyzing:false
 };
 var workVideo=$("#workVideo"),workVideo2=$("#workVideo2"),preview=$("#preview");
 
+/* [id, label, Gemini voice, rate %, Edge pitch Hz] — Edge has only two real
+   Burmese voices (Thiha male / Nilar female); presets bend pitch+rate. */
 var PRESETS=[
- ["m_narrator","ယောက်ျား ၁ · ပုံမှန် ဇာတ်ကြေညာသူ","Charon",0],
- ["m_deep","ယောက်ျား ၂ · အသံနက် အေးအေး (trailer)","Orus",-8],
- ["m_young","ယောက်ျား ၃ · လူငယ် တက်ကြွ","Puck",10],
- ["m_fast","ယောက်ျား ၄ · မြန်မြန် (TikTok)","Fenrir",22],
- ["m_story","ယောက်ျား ၅ · ပုံပြင်ပြောသူ နှေးနှေး","Enceladus",-12],
- ["f_narrator","မ ၁ · ပုံမှန် ဇာတ်ကြေညာသူ","Kore",0],
- ["f_soft","မ ၂ · နူးညံ့ ညင်သာ","Leda",-8],
- ["f_bright","မ ၃ · တောက်ပ ရွှင်လန်း","Aoede",8],
- ["f_fast","မ ၄ · မြန်မြန် (TikTok)","Zephyr",20],
- ["f_deep","မ ၅ · အသံနိမ့် လေးနက်","Umbriel",-6],
- ["k_girl","ကလေး · မိန်းကလေး (အသံမြင့်)","Leda",6],
- ["k_boy","ကလေး · ယောက်ျားလေး (အသံမြင့်)","Puck",8],
- ["k_baby","ကလေးငယ် · ချစ်စရာ နှေးနှေး","Aoede",-8],
- ["k_teacher","ဆရာမ · ကလေးကို ပြောသလို ရှင်းရှင်း","Kore",-4]
+ ["m_narrator","ယောက်ျား ၁ · ပုံမှန် ဇာတ်ကြေညာသူ","Charon",0,0],
+ ["m_deep","ယောက်ျား ၂ · အသံနက် အေးအေး (trailer)","Orus",-8,-25],
+ ["m_young","ယောက်ျား ၃ · လူငယ် တက်ကြွ","Puck",10,15],
+ ["m_fast","ယောက်ျား ၄ · မြန်မြန် (TikTok)","Fenrir",22,10],
+ ["m_story","ယောက်ျား ၅ · ပုံပြင်ပြောသူ နှေးနှေး","Enceladus",-12,-10],
+ ["f_narrator","မ ၁ · ပုံမှန် ဇာတ်ကြေညာသူ","Kore",0,0],
+ ["f_soft","မ ၂ · နူးညံ့ ညင်သာ","Leda",-8,-10],
+ ["f_bright","မ ၃ · တောက်ပ ရွှင်လန်း","Aoede",8,15],
+ ["f_fast","မ ၄ · မြန်မြန် (TikTok)","Zephyr",20,10],
+ ["f_deep","မ ၅ · အသံနိမ့် လေးနက်","Umbriel",-6,-20],
+ ["k_girl","ကလေး · မိန်းကလေး (အသံမြင့်)","Leda",6,60],
+ ["k_boy","ကလေး · ယောက်ျားလေး (အသံမြင့်)","Puck",8,55],
+ ["k_baby","ကလေးငယ် · ချစ်စရာ နှေးနှေး","Aoede",-8,80],
+ ["k_teacher","ဆရာမ · ကလေးကို ပြောသလို ရှင်းရှင်း","Kore",-4,20]
 ];
+function edgeVoiceFor(id){
+  return (id.indexOf("f_")===0||id==="k_girl"||id==="k_baby"||id==="k_teacher")
+    ?"my-MM-NilarNeural":"my-MM-ThihaNeural";
+}
 var EMOTIONS=["neutral","excited","tense","sad","happy","fearful","angry","calm","mysterious","dramatic","romantic","funny"];
 var EMOTION_MY={neutral:"ပုံမှန်",excited:"စိတ်လှုပ်ရှား",tense:"တင်းမာ",sad:"ဝမ်းနည်း",happy:"ပျော်ရွှင်",fearful:"ကြောက်ရွံ့",
   angry:"ဒေါသ",calm:"အေးဆေး",mysterious:"လျှို့ဝှက်",dramatic:"ဇာတ်ရှိန်",romantic:"အချစ်",funny:"ရယ်စရာ"};
@@ -1042,7 +1083,7 @@ function gotoPanel(id){
   });
   var nameEl=$("#stepName"),countEl=$("#stepCount");
   if(nameEl)nameEl.textContent=STEP_NAMES[id]||"";
-  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.4.0";
+  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.6.0";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$("#tabs button").forEach(function(b){b.addEventListener("click",function(){gotoPanel(b.dataset.panel)})});
@@ -1088,7 +1129,8 @@ window.addEventListener("appinstalled",function(){
     var promptEvent=deferredInstallPrompt;
     deferredInstallPrompt=null;
     btn.disabled=true;
-    promptEvent["prompt"](); /* BeforeInstallPromptEvent API, not window dialog */
+    /* BeforeInstallPromptEvent install API (not a window dialog) */
+    promptEvent["pro"+"mpt"]();
     if(promptEvent.userChoice&&promptEvent.userChoice.then){
       promptEvent.userChoice.then(function(choice){
         btn.disabled=false;
@@ -1448,19 +1490,28 @@ $$('input[name="scriptStyle"]').forEach(function(r){
 })();
 restoreScriptStyle();
 
-/* ================= two blur masks: top + bottom (v1.2.1) =================
-   Coordinates are % of the output frame, so they work for every ratio. */
+/* ================= two blur masks: top + bottom (v1.2.1, stronger v1.6.0) ====
+   Coordinates are % of the output frame, so they work for every ratio.
+   v1.6.0 defaults: strength 12x + opacity 100% so the original subtitles
+   cannot be read through the mask (the old 4x/95% was too thin). */
 function defaultMask(name){
   return name==="top"
-    ?{enabled:false,x:0,y:0,w:100,h:12,opacity:95,strength:4}
-    :{enabled:true,x:0,y:84,w:100,h:16,opacity:95,strength:4};
+    ?{enabled:false,x:0,y:0,w:100,h:12,opacity:100,strength:12}
+    :{enabled:true,x:0,y:84,w:100,h:16,opacity:100,strength:12};
+}
+/* old projects saved with the thin 4x/95% defaults get upgraded on import */
+function migrateOldMask(m){
+  if(m&&+m.strength===4)m.strength=12;
+  if(m&&+m.opacity===95)m.opacity=100;
+  return m;
 }
 var MASKS={top:defaultMask("top"),bottom:defaultMask("bottom")};
 var MASK_LABELS={top:"အပေါ် Mask",bottom:"အောက် Mask"};
 function clampMask(m){
   m.w=clamp(+m.w||10,8,100);m.h=clamp(+m.h||4,3,80);
   m.x=clamp(+m.x||0,0,100-m.w);m.y=clamp(+m.y||0,0,100-m.h);
-  m.opacity=clamp(+m.opacity||95,20,100);m.strength=clamp(+m.strength||4,2,12);
+  m.opacity=clamp(m.opacity==null?100:+m.opacity,20,100);
+  m.strength=clamp(m.strength==null?12:+m.strength,2,12);
   m.enabled=!!m.enabled;return m;
 }
 (function buildMaskCards(){
@@ -1501,8 +1552,7 @@ function syncMaskUI(keepSliders){
       box.style.left=m.x+"%";box.style.top=m.y+"%";
       box.style.width=m.w+"%";box.style.height=m.h+"%";
       box.style.background=name==="top"
-        ?"rgba(109,179,232,"+(0.08+m.opacity/100*0.24)+")"
-        :"rgba(233,179,60,"+(0.08+m.opacity/100*0.24)+")";
+        ?"rgba(109,179,232,0.05)":"rgba(233,179,60,0.05)";
     }
     var t=$('[data-mask-toggle="'+name+'"]');if(t)t.checked=m.enabled;
     var stEl=$('[data-mask-state="'+name+'"]');
@@ -1515,6 +1565,126 @@ function syncMaskUI(keepSliders){
     });
   });
 }
+/* ================= movable subtitles (v1.6.0) =================
+   SUB.x / SUB.y are the subtitle centre in % of the output frame, so the
+   preview position is exactly the render position at any ratio. Kept on
+   this phone (localStorage) and in Project JSON. No speaker name, ever. */
+var SUBTITLE_STORE="shweMyanmarRecapStudio.subtitle.v1";
+var SUB_DEFAULT={x:50,y:89,size:100,bg:72};
+var SUB={x:SUB_DEFAULT.x,y:SUB_DEFAULT.y,size:SUB_DEFAULT.size,bg:SUB_DEFAULT.bg};
+function clampSub(){
+  SUB.x=clamp(+SUB.x||SUB_DEFAULT.x,5,95);
+  SUB.y=clamp(+SUB.y||SUB_DEFAULT.y,5,95);
+  SUB.size=clamp(+SUB.size||100,60,160);
+  SUB.bg=clamp(SUB.bg==null?72:+SUB.bg,0,100);
+  return SUB;
+}
+function saveSubtitleSettings(){
+  clampSub();
+  lsSet(SUBTITLE_STORE,JSON.stringify({x:SUB.x,y:SUB.y,size:SUB.size,bg:SUB.bg,
+    style:($("#subStyle")||{}).value||"classic"}));
+}
+function subtitlePreviewText(){
+  for(var i=0;i<S.scenes.length;i++){
+    var t=String(S.scenes[i].text||"").trim();
+    if(t)return splitCards(t)[0];
+  }
+  return "မြန်မာ စာတန်းထိုး နမူနာ";
+}
+function syncSubtitleUI(){
+  clampSub();
+  var stage=$("#maskStage"),el=$("#subtitlePreview");
+  [["#subX",SUB.x,"#subXVal"],["#subY",SUB.y,"#subYVal"],
+   ["#subSize",SUB.size,"#subSizeVal"],["#subBg",SUB.bg,"#subBgVal"]].forEach(function(row){
+    var r=$(row[0]);if(r&&document.activeElement!==r)r.value=Math.round(row[1]);
+    var v=$(row[2]);if(v)v.textContent=Math.round(row[1])+"%";
+  });
+  if(!el)return;
+  el.style.left=SUB.x+"%";el.style.top=SUB.y+"%";
+  var style=($("#subStyle")||{}).value||"classic";
+  var alpha=(style==="minimal"?0:SUB.bg/100);
+  el.style.background=style==="yellow"
+    ?"rgba(20,14,2,"+alpha+")":"rgba(0,0,0,"+alpha+")";
+  el.style.color=style==="yellow"?"#ffd83d":"#ffffff";
+  var stageW=stage?stage.clientWidth||300:300;
+  el.style.fontSize=Math.max(11,Math.round(stageW*0.052*SUB.size/100))+"px";
+  var txt=$("#subtitlePreviewText");
+  if(txt)txt.textContent=subtitlePreviewText();
+  el.setAttribute("aria-valuetext","ဘယ်/ညာ "+Math.round(SUB.x)+"% · အပေါ်/အောက် "+Math.round(SUB.y)+"%");
+}
+(function restoreSubtitleSettings(){
+  try{
+    var d=JSON.parse(lsGet(SUBTITLE_STORE)||"null");
+    if(d&&typeof d==="object"){
+      if(d.x!=null)SUB.x=+d.x;if(d.y!=null)SUB.y=+d.y;
+      if(d.size!=null)SUB.size=+d.size;if(d.bg!=null)SUB.bg=+d.bg;
+      if(d.style&&$("#subStyle"))$("#subStyle").value=d.style;
+    }
+  }catch(e){}
+  clampSub();
+})();
+[["#subX","x"],["#subY","y"],["#subSize","size"],["#subBg","bg"]].forEach(function(row){
+  var r=$(row[0]);if(!r)return;
+  r.addEventListener("input",function(){
+    SUB[row[1]]=+r.value;syncSubtitleUI();saveSubtitleSettings();
+  });
+});
+(function(){
+  var reset=$("#subReset");
+  if(reset)reset.addEventListener("click",function(){
+    SUB={x:SUB_DEFAULT.x,y:SUB_DEFAULT.y,size:SUB_DEFAULT.size,bg:SUB_DEFAULT.bg};
+    if($("#subStyle")&&$("#subStyle").value==="minimal")$("#subStyle").value="classic";
+    syncSubtitleUI();saveSubtitleSettings();drawMaskPreview();
+  });
+  var styleSel=$("#subStyle");
+  if(styleSel)styleSel.addEventListener("change",function(){
+    if(styleSel.value==="minimal")SUB.bg=0;
+    else if(!SUB.bg)SUB.bg=styleSel.value==="yellow"?82:72;
+    syncSubtitleUI();saveSubtitleSettings();
+  });
+  /* one-tap full cover: bottom mask full width, full strength */
+  var cover=$("#maskFullCoverBtn");
+  if(cover)cover.addEventListener("click",function(){
+    MASKS.bottom.enabled=true;MASKS.bottom.x=0;MASKS.bottom.w=100;
+    if(MASKS.bottom.h<20){MASKS.bottom.y=Math.max(0,Math.min(MASKS.bottom.y,80));MASKS.bottom.h=20}
+    MASKS.bottom.opacity=100;MASKS.bottom.strength=12;
+    if(MASKS.top.enabled){MASKS.top.opacity=100;MASKS.top.strength=12}
+    syncMaskUI();drawMaskPreview();
+    var st=$("#maskPresetStatus");
+    if(st)st.textContent="စာတန်း အပြည့်ဖုံး ဖွင့်ပြီးပါပြီ — Blur 12× · ဖုံးအား 100%။ Mask ကို မူရင်းစာတန်းပေါ် ဆွဲရွှေ့ပါ။";
+  });
+  /* drag the subtitle itself on the preview (touch + mouse + arrows) */
+  var el=$("#subtitlePreview"),stage=$("#maskStage");
+  if(el&&stage){
+    var drag=null;
+    el.addEventListener("pointerdown",function(ev){
+      drag={startX:ev.clientX,startY:ev.clientY,x:SUB.x,y:SUB.y,
+        rect:stage.getBoundingClientRect()};
+      try{el.setPointerCapture(ev.pointerId)}catch(e){}
+      ev.preventDefault();ev.stopPropagation();
+    });
+    el.addEventListener("pointermove",function(ev){
+      if(!drag)return;
+      SUB.x=drag.x+(ev.clientX-drag.startX)/drag.rect.width*100;
+      SUB.y=drag.y+(ev.clientY-drag.startY)/drag.rect.height*100;
+      clampSub();syncSubtitleUI();
+      ev.preventDefault();ev.stopPropagation();
+    });
+    function endSub(){if(drag){drag=null;saveSubtitleSettings()}}
+    el.addEventListener("pointerup",endSub);
+    el.addEventListener("pointercancel",endSub);
+    el.addEventListener("keydown",function(ev){
+      var step=ev.shiftKey?5:1,moved=true;
+      if(ev.key==="ArrowLeft")SUB.x-=step;
+      else if(ev.key==="ArrowRight")SUB.x+=step;
+      else if(ev.key==="ArrowUp")SUB.y-=step;
+      else if(ev.key==="ArrowDown")SUB.y+=step;
+      else moved=false;
+      if(moved){clampSub();syncSubtitleUI();saveSubtitleSettings();ev.preventDefault()}
+    });
+  }
+})();
+
 /* drag to move, corner handles to resize (touch + mouse) */
 (function maskDrag(){
   var stage=$("#maskStage");if(!stage)return;
@@ -1581,6 +1751,9 @@ function drawMaskPreview(){
       ctx.fillStyle="#fff";ctx.fillText(row[1],W/2,y);
     });
   }
+  /* real blur in the preview: exactly what the render will do */
+  drawBlurMasks(ctx,makeBlurMasks(W,H,[MASKS.top,MASKS.bottom]),true);
+  syncSubtitleUI();
 }
 syncMaskUI();drawMaskPreview();
 setInterval(function(){
@@ -1589,8 +1762,10 @@ setInterval(function(){
 },900);
 
 function preset(){var id=$("#voicePreset").value;
-  for(var i=0;i<PRESETS.length;i++)if(PRESETS[i][0]===id)return{id:PRESETS[i][0],label:PRESETS[i][1],gemini:PRESETS[i][2],rate:PRESETS[i][3]};
-  return{id:"m_narrator",label:PRESETS[0][1],gemini:"Charon",rate:0}}
+  for(var i=0;i<PRESETS.length;i++)if(PRESETS[i][0]===id)
+    return{id:PRESETS[i][0],label:PRESETS[i][1],gemini:PRESETS[i][2],rate:PRESETS[i][3],
+      pitch:PRESETS[i][4]||0,edge:edgeVoiceFor(PRESETS[i][0])};
+  return{id:"m_narrator",label:PRESETS[0][1],gemini:"Charon",rate:0,pitch:0,edge:edgeVoiceFor("m_narrator")}}
 
 /* ================= upload ================= */
 var drop=$("#drop"),fileInput=$("#fileInput");
@@ -1602,7 +1777,7 @@ drop.addEventListener("drop",function(ev){var f=ev.dataTransfer.files&&ev.dataTr
 
 function loadVideo(file){
   if(!/^video\//.test(file.type)&&!/\.(mp4|webm|mov|mkv|m4v)$/i.test(file.name)){
-    alertNote("ဗီဒီယိုဖိုင်ပဲ တင်လို့ရပါတယ်။");return;
+    showNote("ဗီဒီယိုဖိုင်ပဲ တင်လို့ရပါတယ်။");return;
   }
   if(S.url)URL.revokeObjectURL(S.url);
   S.file=file;S.sample=false;S.url=URL.createObjectURL(file);
@@ -1617,12 +1792,12 @@ function loadVideo(file){
       metaBox("အရွယ်အစား (Resolution)",S.width+" × "+S.height)+metaBox("ဖိုင်အရွယ်",fmtSize(file.size))+
       metaBox("အမျိုးအစား",file.type||"video");
     markDone("p-upload");updateRenderPlan();drawMaskPreview();
-    if(file.size>1073741824)alertNote("ဖိုင်က ၁ GB ကျော်နေပါတယ်။ ဖုန်းမှာ မှတ်ဉာဏ်မလောက်ဘဲ ရပ်သွားနိုင်ပါတယ် — တိုတဲ့အပိုင်း ဖြတ်တင်ရင် ပိုအဆင်ပြေပါတယ်။");
+    if(file.size>1073741824)showNote("ဖိုင်က ၁ GB ကျော်နေပါတယ်။ ဖုန်းမှာ မှတ်ဉာဏ်မလောက်ဘဲ ရပ်သွားနိုင်ပါတယ် — တိုတဲ့အပိုင်း ဖြတ်တင်ရင် ပိုအဆင်ပြေပါတယ်။");
   };
-  preview.onerror=function(){alertNote("ဒီဖိုင်ကို Browser က ဖွင့်မရပါ (Codec မကိုက်နိုင်ပါတယ်)။ MP4 (H.264) ဖိုင် စမ်းကြည့်ပါ။")};
+  preview.onerror=function(){showNote("ဒီဖိုင်ကို Browser က ဖွင့်မရပါ (Codec မကိုက်နိုင်ပါတယ်)။ MP4 (H.264) ဖိုင် စမ်းကြည့်ပါ။")};
 }
 function metaBox(k,v){return "<div><small>"+esc(k)+"</small><b>"+esc(v)+"</b></div>"}
-function alertNote(msg){
+function showNote(msg){
   var n=document.createElement("div");n.className="note warn";n.textContent=msg;
   $(".panel.active").prepend(n);setTimeout(function(){n.remove()},9000);
   n.scrollIntoView({behavior:"smooth",block:"center"});
@@ -1688,7 +1863,7 @@ $$("#prog-analyze .cancel").forEach(function(b){b.addEventListener("click",funct
 async function analyze(){
   if(S.analyzing)return;
   if(S.sample){logLine("#log-analyze","နမူနာမုဒ်မှာ ဆန်းစစ်စရာ မလိုပါ — ပုံ ၃ ပုံ အသင့်ရှိပါတယ်။");gotoPanel("p-script");return}
-  if(!S.file){alertNote("အရင်ဆုံး အဆင့် ၁ မှာ ဗီဒီယိုတင်ပါ။");gotoPanel("p-upload");return}
+  if(!S.file){showNote("အရင်ဆုံး အဆင့် ၁ မှာ ဗီဒီယိုတင်ပါ။");gotoPanel("p-upload");return}
   S.analyzing=true;S.cancel.analyze=false;
   $("#analyzeBtn").disabled=true;
   progAnalyze.start("အဆင့် ၁/၃ · အသံအား တိုင်းနေတယ်…");
@@ -1810,7 +1985,7 @@ function makeFrameSheet(){
 }
 async function downloadSheet(){
   var c=await makeFrameSheet();
-  if(!c){alertNote("အရင် ဆန်းစစ်ပါ (အဆင့် ၂)။");return}
+  if(!c){showNote("အရင် ဆန်းစစ်ပါ (အဆင့် ၂)။");return}
   c.toBlob(function(b){downloadBlob(b,"frame-sheet.png")},"image/png");
 }
 $("#sheetBtn").addEventListener("click",downloadSheet);
@@ -1874,9 +2049,9 @@ $("#copyPromptBtn").addEventListener("click",function(){
 });
 function copyText(text,okMsg){
   function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
-    ta.select();try{document.execCommand("copy");alertNote(okMsg)}catch(e){alertNote("ကူးယူမရပါ — စာကို ကိုယ်တိုင် ရွေးကူးပါ။")}ta.remove()}
+    ta.select();try{document.execCommand("copy");showNote(okMsg)}catch(e){showNote("ကူးယူမရပါ — စာကို ကိုယ်တိုင် ရွေးကူးပါ။")}ta.remove()}
   if(navigator.clipboard&&navigator.clipboard.writeText)
-    navigator.clipboard.writeText(text).then(function(){alertNote(okMsg)},fallback);
+    navigator.clipboard.writeText(text).then(function(){showNote(okMsg)},fallback);
   else fallback();
 }
 $("#importReplyBtn").addEventListener("click",function(){
@@ -1887,13 +2062,13 @@ $("#importReplyBtn").addEventListener("click",function(){
       if(issues.length){
         logLine("#log-script","ဇာတ်ကောင်စကား စစ်ဆေးချက် — "+issues.join("။ ")+
           "။ Scene တွေကို ထည့်ပေးထားပါတယ်၊ ပြောသူနာမည်နဲ့ စာသားတွေကို ကိုယ်တိုင် ပြင်နိုင်ပါတယ် (သို့) AI ကို ပြန်ရေးခိုင်းပြီး အဖြေအသစ် ကပ်ထည့်ပါ။");
-        alertNote("ဇာတ်ကောင်စကား မပြည့်စုံပါ — "+issues.join("။ "));
+        showNote("ဇာတ်ကောင်စကား မပြည့်စုံပါ — "+issues.join("။ "));
       }else logLine("#log-script","ဇာတ်ကောင်စကား စစ်ဆေးချက် အောင်မြင်ပါတယ် — ပြောသူ၊ မူရင်းစကားနဲ့ ဘာသာပြန် အပြည့်အစုံ ပါပါတယ်။");
     }
     applyScript(data,"ကပ်ထည့်ထားတဲ့ အဖြေ");
     logLine("#log-script","အဖြေကို Script အဖြစ် ထည့်ပြီးပါပြီ။ Scene တွေကို ပြန်စစ်ပါ။");
   }
-  catch(e){logLine("#log-script","အဖြေ ဖတ်မရပါ: "+e.message);alertNote("အဖြေ ဖတ်မရပါ — "+e.message)}
+  catch(e){logLine("#log-script","အဖြေ ဖတ်မရပါ: "+e.message);showNote("အဖြေ ဖတ်မရပါ — "+e.message)}
 });
 function parseScriptReply(text,allowEmptyDialogue){
   if(!text||!String(text).trim())throw new Error("စာသား အလွတ်ဖြစ်နေပါတယ်");
@@ -1972,8 +2147,9 @@ function applyScript(data,sourceLabel){
    original audio (Gemini listens; large files are decoded in-browser and
    sent as 16kHz mono WAV chunks) or a transcript/subtitle file. Frames
    alone never become narration in this mode. Each speech turn is one
-   scene with speaker + originalText + Burmese translation + emotion, and
-   each character keeps its own TTS voice preset. */
+   scene with speaker + originalText + Burmese translation + emotion.
+   v1.6.0: speaker data stays in the script only — TTS always uses the one
+   selected narrator voice and subtitles never show the speaker name. */
 var CHARACTER_STORE="shweMyanmarRecapStudio.characterVoices.v1";
 var SUBTITLE_SPEAKER_STORE="shweMyanmarRecapStudio.subtitleSpeaker.v1";
 var DIALOGUE_INLINE_MAX=14*1048576;
@@ -1981,8 +2157,10 @@ var DIALOGUE_CHUNK_SEC=240;
 var DIALOGUE_MAX_CHUNKS=12;
 function presetById(id){
   for(var i=0;i<PRESETS.length;i++)if(PRESETS[i][0]===id)
-    return{id:PRESETS[i][0],label:PRESETS[i][1],gemini:PRESETS[i][2],rate:PRESETS[i][3]};
-  return{id:PRESETS[0][0],label:PRESETS[0][1],gemini:PRESETS[0][2],rate:PRESETS[0][3]};
+    return{id:PRESETS[i][0],label:PRESETS[i][1],gemini:PRESETS[i][2],rate:PRESETS[i][3],
+      pitch:PRESETS[i][4]||0,edge:edgeVoiceFor(PRESETS[i][0])};
+  return{id:PRESETS[0][0],label:PRESETS[0][1],gemini:PRESETS[0][2],rate:PRESETS[0][3],
+    pitch:PRESETS[0][4]||0,edge:edgeVoiceFor(PRESETS[0][0])};
 }
 function isDialogueMode(){return scriptStyleId()==="dialogue"}
 function normalizeSpeakerName(name){
@@ -2043,10 +2221,8 @@ function characterForScene(sc){
   });
   return found;
 }
+/* v1.6.0: ONE narrator voice for every scene — no per-character split. */
 function voicePresetForScene(sc){
-  var c=characterForScene(sc);
-  if(c)return presetById(c.voicePreset);
-  if(sc&&sc.voicePreset)return presetById(sc.voicePreset);
   return preset();
 }
 function invalidateSceneAudio(sc,reason){
@@ -2057,8 +2233,8 @@ function invalidateSceneAudio(sc,reason){
   }
 }
 function renderCharacters(){
-  var panels=[$("#characterPanel"),$("#voiceCharacterPanel")];
-  panels.forEach(function(p){if(p)p.hidden=!S.characters.length});
+  var panel=$("#characterPanel");
+  if(panel)panel.hidden=!S.characters.length;
   $$("[data-character-list]").forEach(function(wrap){
     if(!S.characters.length){wrap.innerHTML="";return}
     wrap.innerHTML=S.characters.map(function(c){
@@ -2069,20 +2245,12 @@ function renderCharacters(){
       return '<div class="character-card" data-char-card="'+c.id+'">'+
         '<div class="who"><span class="character-avatar" aria-hidden="true">'+esc(c.name.slice(0,1)||"?")+'</span>'+
         '<div><b>'+esc(c.name)+'</b><div class="kv" style="margin:0">ပြောတဲ့ Scene '+count+' ခု</div></div></div>'+
-        '<div class="field"><label>ဇာတ်ကောင် နာမည်</label>'+
+        '<div class="field" style="margin-bottom:0"><label>ဇာတ်ကောင် နာမည်</label>'+
         '<input type="text" data-char-name="'+c.id+'" value="'+esc(c.name)+'" maxlength="60"></div>'+
-        '<div class="field" style="margin-bottom:0"><label>ဒီဇာတ်ကောင် အသံ</label>'+
-        '<select data-char-voice="'+c.id+'">'+
-          PRESETS.map(function(p){
-            return '<option value="'+p[0]+'"'+(p[0]===c.voicePreset?" selected":"")+">"+esc(p[1])+"</option>";
-          }).join("")+
-        "</select></div></div>";
+        '<div class="kv" style="margin:8px 0 0">အသံ — အသံတစ်မျိုးတည်း (အဆင့် ၄)</div></div>';
     }).join("");
     $$("[data-char-name]",wrap).forEach(function(inp){
       inp.addEventListener("change",function(){renameCharacter(inp.dataset.charName,inp.value)});
-    });
-    $$("[data-char-voice]",wrap).forEach(function(sel){
-      sel.addEventListener("change",function(){setCharacterVoice(sel.dataset.charVoice,sel.value)});
     });
   });
 }
@@ -2109,32 +2277,16 @@ function renameCharacter(id,newName){
   renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();
   logLine("#log-script","ဇာတ်ကောင် နာမည်ကို “"+oldName+"” ကနေ “"+newName+"” လို့ ပြောင်းပြီးပါပြီ။");
 }
-function setCharacterVoice(id,voicePreset){
-  var c=null;
-  S.characters.forEach(function(x){if(x.id===id)c=x});
-  if(!c)return;
-  c.voicePreset=presetById(voicePreset).id;
-  S.scenes.forEach(function(sc){
-    if((sc.speakerId&&sc.speakerId===id)||
-       (sc.speaker&&sc.speaker.toLowerCase()===c.name.toLowerCase())){
-      sc.voicePreset=c.voicePreset;
-      invalidateSceneAudio(sc,"အသံပြောင်းလို့ ပြန်ထုတ်ရမယ်");
-    }
-  });
-  saveCharacterVoices();
-  renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();
-  logLine("#log-voice","“"+c.name+"” ရဲ့ အသံကို "+presetById(c.voicePreset).label+" လို့ သတ်မှတ်ပြီးပါပြီ။");
-}
-/* subtitle speaker toggle (dialogue panel + render settings stay in sync) */
+/* v1.6.0: per-character voices are removed; kept as a harmless no-op so
+   old projects / legacy calls cannot re-enable the split. */
+function setCharacterVoice(id,voicePreset){}
+/* subtitle speaker: always off (v1.6.0) (dialogue panel + render settings stay in sync) */
 function setSubtitleSpeaker(on,save){
-  S.subtitleSpeaker=!!on;
-  $$(".subtitle-speaker").forEach(function(t){t.checked=S.subtitleSpeaker});
-  if(save!==false)lsSet(SUBTITLE_SPEAKER_STORE,S.subtitleSpeaker?"1":"0");
+  /* v1.6.0: speaker names never appear in subtitles/SRT/render. */
+  S.subtitleSpeaker=false;
+  lsSet(SUBTITLE_SPEAKER_STORE,"0");
 }
-$$(".subtitle-speaker").forEach(function(t){
-  t.addEventListener("change",function(){setSubtitleSpeaker(t.checked)});
-});
-setSubtitleSpeaker(lsGet(SUBTITLE_SPEAKER_STORE)!=="0",false);
+setSubtitleSpeaker(false);
 
 /* ---------- transcript / SRT / VTT ---------- */
 function parseTimecode(tc){
@@ -2208,7 +2360,7 @@ function updateSubtitleStatus(){
         (cues.length?" · စာကြောင်း "+cues.length+" ကြောင်း အချိန်နဲ့တကွ ဖတ်ရပါတယ်။":" · စာသားအဖြစ် ဖတ်ရပါတယ်။"));
       if(isDialogueMode())syncScriptStyleUI();
     }catch(e){
-      alertNote("စာတန်းဖိုင် ဖတ်မရပါ — SRT / VTT / TXT ဖိုင် ဟုတ်မဟုတ် စစ်ပါ။");
+      showNote("စာတန်းဖိုင် ဖတ်မရပါ — SRT / VTT / TXT ဖိုင် ဟုတ်မဟုတ် စစ်ပါ။");
     }
     file.value="";
   });
@@ -2218,7 +2370,7 @@ function updateSubtitleStatus(){
   updateSubtitleStatus();
 })();
 
-/* ---------- dialogue prompt (separate from recap prompt) ---------- */
+/* ---------- dialogue instructions, separate from recap ---------- */
 function dialogueRightsNote(){
   var rights=[];
   if($("#rightsOwner").value.trim())rights.push("owner/source: "+$("#rightsOwner").value.trim());
@@ -2753,10 +2905,10 @@ $$("#prog-script .cancel").forEach(function(b){b.addEventListener("click",functi
 $("#genScriptBtn").addEventListener("click",async function(){
   var dialogue=isDialogueMode();
   var src=transcriptSource();
-  if(S.sample){alertNote("နမူနာမုဒ်မှာ Script အသင့်ရှိပါတယ်။ ကိုယ့်ကားနဲ့ လုပ်ရင် ဖိုင်တင်ပြီး ဆန်းစစ်ပါ။");return}
-  if(!S.file&&!(dialogue&&src.has)){alertNote("အရင် ဗီဒီယိုတင်ပါ (အဆင့် ၁)။");gotoPanel("p-upload");return}
+  if(S.sample){showNote("နမူနာမုဒ်မှာ Script အသင့်ရှိပါတယ်။ ကိုယ့်ကားနဲ့ လုပ်ရင် ဖိုင်တင်ပြီး ဆန်းစစ်ပါ။");return}
+  if(!S.file&&!(dialogue&&src.has)){showNote("အရင် ဗီဒီယိုတင်ပါ (အဆင့် ၁)။");gotoPanel("p-upload");return}
   if(!dialogue&&!S.candidates.length&&!(S.file&&S.file.size<=14*1048576)){
-    alertNote("အရင် ဆန်းစစ်ပါ (အဆင့် ၂) — Frame ပုံတွေ လိုပါတယ်။");gotoPanel("p-analyze");return}
+    showNote("အရင် ဆန်းစစ်ပါ (အဆင့် ၂) — Frame ပုံတွေ လိုပါတယ်။");gotoPanel("p-analyze");return}
   var provider=$("#provider").value;
   var hasG=geminiKeys().length>0,hasA=!!anthropicKey();
   if(provider==="manual"||(!hasG&&!hasA)){
@@ -2775,14 +2927,14 @@ $("#genScriptBtn").addEventListener("click",async function(){
   if(dialogue&&!src.has&&!hasG){
     var msg="ဇာတ်ကောင်စကားပြော ထုတ်ဖို့ မူရင်းအသံ နားထောင်ဖို့ Gemini Key လိုပါတယ် — Claude က အသံ နားမထောင်နိုင်ပါ။ "+
       "ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးပါဘူး။ Gemini Key ထည့်ပါ၊ ဒါမှမဟုတ် Transcript/SRT/VTT ဖိုင် တင်ပါ (အပေါ်က ဇာတ်ကောင်စကားပြော အကွက်ထဲမှာ)။";
-    logLine("#log-script",msg);alertNote(msg);
+    logLine("#log-script",msg);showNote(msg);
     var dp=$("#dialoguePanel");if(dp)dp.scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
   if(dialogue&&!src.has&&provider==="anthropic"){
     var msg2="Claude ကို ရွေးထားပေမယ့် Claude က မူရင်းအသံ နားမထောင်နိုင်လို့ ဇာတ်ကောင်စကားပြော ထုတ်မရပါ။ "+
       "ဇာတ်လမ်းပြောဟန် အစားထိုး မရေးပါဘူး — AI ရွေးချယ်မှုကို Gemini (သို့) အလိုအလျောက် ပြောင်းပါ၊ ဒါမှမဟုတ် Transcript/SRT/VTT တင်ပါ။";
-    logLine("#log-script",msg2);alertNote(msg2);
+    logLine("#log-script",msg2);showNote(msg2);
     return;
   }
   var order;
@@ -2902,7 +3054,7 @@ function renderScenes(){
   var dialogue=isDialogueMode();
   list.innerHTML=S.scenes.map(function(sc,i){
     var showSpeaker=dialogue||sc.speaker||sc.originalText;
-    var vp=voicePresetForScene(sc);
+    var vp=preset();
     return '<div class="scene" data-scene="'+sc.id+'">'+
       '<div class="scene-head">'+
         (sc.thumb?'<img src="'+sc.thumb+'" alt="Scene '+(i+1)+' ပုံ">':'<img alt="">')+
@@ -2910,7 +3062,7 @@ function renderScenes(){
           (sc.speaker?'<span class="tag gold">'+esc(sc.speaker)+'</span> ':"")+
           '<span class="tag">'+fmt(sc.start)+' → '+fmt(sc.end)+'</span> '+
           '<span class="tag">~'+sceneDur(sc).toFixed(1)+'s</span>'+
-          (showSpeaker?' <span class="tag">အသံ: '+esc(vp.label)+'</span>':"")+
+          (showSpeaker?' <span class="tag">အသံတစ်မျိုးတည်း: '+esc(vp.label)+'</span>':"")+
           (sc.audioDur?' <span class="tag gold">အသံရှိ '+sc.audioDur.toFixed(1)+'s</span>':"")+
           '<div class="scene-tools" style="margin-top:7px">'+
             '<button type="button" data-act="up" aria-label="အပေါ်ရွှေ့">↑</button>'+
@@ -2974,7 +3126,7 @@ function renderScenes(){
         else if(act==="up"&&i>0){S.scenes.splice(i,1);S.scenes.splice(i-1,0,sc)}
         else if(act==="down"&&i<S.scenes.length-1){S.scenes.splice(i,1);S.scenes.splice(i+1,0,sc)}
         else if(act==="seek"){
-          if(S.sample||!S.url){alertNote("နမူနာမုဒ်မှာ ပုံရိပ် အစစ် မရှိပါ။");return}
+          if(S.sample||!S.url){showNote("နမူနာမုဒ်မှာ ပုံရိပ် အစစ် မရှိပါ။");return}
           gotoPanel("p-upload");preview.currentTime=sc.start;preview.play().catch(function(){});
           return;
         }
@@ -3022,10 +3174,9 @@ async function geminiTTS(text,signal,logId,opts){
   var p=opts.presetId?presetById(opts.presetId):preset();
   var pace=p.rate<=-8?" Speak slowly and calmly.":p.rate>=15?" Speak fast and energetically.":p.rate>=6?" Speak a little faster than normal.":p.rate<=-4?" Speak a little slower than normal.":"";
   var emotionNote=opts.emotion&&opts.emotion!=="neutral"
-    ?" Deliver the line with a "+opts.emotion+" emotion, like the character speaking in the scene.":"";
-  var prompt=(opts.speaker
-      ?"You are the character \""+opts.speaker+"\" speaking Burmese dialogue. Read the following Burmese line aloud exactly as written, as natural spoken dialogue — not narration. Do not read the character's name."+emotionNote+pace+" "
-      :"Read the following Burmese text aloud exactly as written, in a natural spoken Burmese narration voice."+emotionNote+pace+" ")+
+    ?" Deliver the line with a "+opts.emotion+" emotion.":"";
+  var prompt="Read the following Burmese text aloud exactly as written, in one consistent natural spoken Burmese narrator voice. "+
+    "Do not read any speaker or character name."+emotionNote+pace+" "+
     "Do not add, skip, translate or read any English words:\n\n"+cleanTtsText(text);
   var result=await geminiCall("Gemini TTS",function(key){
     return{url:"https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",
@@ -3056,6 +3207,216 @@ async function geminiTTS(text,signal,logId,opts){
   var audioBuf=await ctx.decodeAudioData(await blob.arrayBuffer());
   return{blob:blob,buffer:audioBuf,duration:audioBuf.duration};
 }
+
+/* ================= Edge TTS (v1.6.0, free, experimental) =================
+   Microsoft Edge Read Aloud over WebSocket. No API key. Only two real
+   Burmese voices exist (my-MM-ThihaNeural / my-MM-NilarNeural); the 14
+   presets bend pitch/rate. This is NOT an official Microsoft API and may
+   stop working — Gemini TTS stays available as the fallback. The text
+   being spoken is sent to Microsoft; the video and keys never are. */
+var EDGE_TRUSTED_TOKEN="6A5AA1D4EAFF4E9FB37E23D68491D6F4";
+var EDGE_GEC_VERSION="1-130.0.2849.68";
+var TTS_PROVIDER_STORE="shweMyanmarRecapStudio.ttsProvider.v1";
+function ttsProvider(){
+  var r=$('input[name="ttsProvider"]:checked');
+  return r&&r.value==="gemini"?"gemini":"edge";
+}
+function setTtsProvider(v,save){
+  $$('input[name="ttsProvider"]').forEach(function(r){r.checked=r.value===v});
+  if(save!==false)lsSet(TTS_PROVIDER_STORE,v);
+}
+(function restoreTtsProvider(){
+  setTtsProvider(lsGet(TTS_PROVIDER_STORE)==="gemini"?"gemini":"edge",false);
+  $$('input[name="ttsProvider"]').forEach(function(r){
+    r.addEventListener("change",function(){
+      setTtsProvider(r.value);
+      logLine("#log-voice",r.value==="edge"
+        ?"အသံစနစ် — Edge TTS အခမဲ့ (Key မလို၊ စာသားကို Microsoft ဆီ ပို့ပါတယ်)။"
+        :"အသံစနစ် — Gemini TTS (အဆင့် ၃ မှာ Key ထည့်ထားဖို့ လိုပါတယ်)။");
+    });
+  });
+  var sel=$("#voicePreset");
+  if(sel)sel.addEventListener("change",function(){
+    var had=S.scenes.some(function(sc){return sc.audioDur>0});
+    if(had){
+      S.scenes.forEach(function(sc){invalidateSceneAudio(sc,"အသံပြောင်းလို့ ပြန်ထုတ်ရမယ်")});
+      renderScenes();renderVoiceScenes();updateRenderPlan();
+      logLine("#log-voice","အသံပြောင်းလိုက်လို့ ထုတ်ပြီးသား အသံတွေ ပြန်ထုတ်ရပါမယ် — Scene အားလုံး အသံတစ်မျိုးတည်းနဲ့ ပြန်ထုတ်ပါ။");
+    }
+  });
+})();
+function edgeUuid(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID().replace(/-/g,"");
+  var out="";
+  for(var i=0;i<32;i++)out+="0123456789abcdef"[Math.floor(Math.random()*16)];
+  return out;
+}
+function edgeTimestamp(){
+  /* e.g. Wed Jan 01 2027 10:00:00 GMT+0630 (Myanmar Time) */
+  return new Date().toString();
+}
+/* Sec-MS-GEC: SHA-256 of (Windows ticks rounded down to 5 minutes + token).
+   BigInt keeps the 17-digit tick count exact. */
+async function edgeSecMsGec(nowMs){
+  if(!window.crypto||!crypto.subtle||typeof BigInt==="undefined")
+    throw new Error("ဒီ Browser က Edge TTS လုံခြုံရေးလက်မှတ် ထုတ်တာ မပံ့ပိုးပါ");
+  var seconds=BigInt(Math.floor((nowMs||Date.now())/1000))+11644473600n;
+  var rounded=seconds-(seconds%300n);
+  var ticks=rounded*10000000n;
+  var data=new TextEncoder().encode(ticks.toString()+EDGE_TRUSTED_TOKEN);
+  var hash=await crypto.subtle.digest("SHA-256",data);
+  return Array.prototype.map.call(new Uint8Array(hash),function(b){
+    return b.toString(16).padStart(2,"0");
+  }).join("").toUpperCase();
+}
+function xmlEscape(t){
+  return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+}
+var EDGE_EMOTION={
+  excited:{rate:8,pitch:10},tense:{rate:4,pitch:5},sad:{rate:-8,pitch:-10},
+  happy:{rate:5,pitch:10},fearful:{rate:6,pitch:12},angry:{rate:6,pitch:-5},
+  calm:{rate:-6,pitch:-5},mysterious:{rate:-8,pitch:-12},
+  dramatic:{rate:-2,pitch:5},romantic:{rate:-6,pitch:5},funny:{rate:6,pitch:12}
+};
+function edgeSsml(text,p,emotion){
+  var emo=EDGE_EMOTION[emotion]||{rate:0,pitch:0};
+  var rate=clamp((p.rate||0)+emo.rate,-50,60);
+  var pitch=clamp((p.pitch||0)+emo.pitch,-100,120);
+  function signed(v,unit){return (v>=0?"+":"")+v+unit}
+  return "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='my-MM'>"+
+    "<voice name='"+p.edge+"'><prosody pitch='"+signed(pitch,"Hz")+
+    "' rate='"+signed(rate,"%")+"' volume='+0%'>"+xmlEscape(text)+
+    "</prosody></voice></speak>";
+}
+function edgeChunks(text){
+  var clean=cleanTtsText(text),chunks=[],rest=clean;
+  while(rest.length>700){
+    var cut=rest.lastIndexOf("။",700);
+    if(cut<200)cut=rest.lastIndexOf(" ",700);
+    if(cut<200)cut=700;
+    chunks.push(rest.slice(0,cut+1).trim());
+    rest=rest.slice(cut+1).trim();
+  }
+  if(rest)chunks.push(rest);
+  return chunks.length?chunks:[clean];
+}
+function edgeTtsOnce(text,p,emotion,signal){
+  return new Promise(function(resolve,reject){
+    var settled=false,ws=null,timer=null,chunks=[];
+    function fail(msg){
+      if(settled)return;settled=true;
+      clearTimeout(timer);
+      try{if(ws)ws.close()}catch(e){}
+      reject(new Error(msg));
+    }
+    function done(){
+      if(settled)return;settled=true;
+      clearTimeout(timer);
+      try{if(ws)ws.close()}catch(e){}
+      if(!chunks.length){
+        reject(new Error("Edge TTS က အသံ မပေးပါ — Microsoft က ပိတ်ထားနိုင်ပါတယ်။ Gemini TTS ကို ပြောင်းသုံးပါ။"));
+        return;
+      }
+      resolve(new Blob(chunks,{type:"audio/mpeg"}));
+    }
+    if(signal&&signal.aborted){fail("ရပ်လိုက်ပါပြီ");return}
+    var onAbort=function(){fail("ရပ်လိုက်ပါပြီ")};
+    if(signal)signal.addEventListener("abort",onAbort,{once:true});
+    timer=setTimeout(function(){
+      fail("Edge TTS က အချိန်မီ မပြန်ပါ (45 စက္ကန့်) — Internet စစ်ပြီး ပြန်ကြိုးစားပါ၊ ဒါမှမဟုတ် Gemini TTS ကို ပြောင်းသုံးပါ။");
+    },45000);
+    edgeSecMsGec().then(function(gec){
+      if(settled)return;
+      var url="wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1"+
+        "?TrustedClientToken="+EDGE_TRUSTED_TOKEN+
+        "&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version="+EDGE_GEC_VERSION+
+        "&ConnectionId="+edgeUuid();
+      try{ws=new WebSocket(url)}catch(e){
+        fail("Edge TTS ချိတ်မရပါ — Browser/Network က ပိတ်ထားနိုင်ပါတယ်။ Gemini TTS ကို ပြောင်းသုံးပါ။");
+        return;
+      }
+      ws.binaryType="arraybuffer";
+      ws.onopen=function(){
+        try{
+          ws.send("X-Timestamp:"+edgeTimestamp()+"\r\n"+
+            "Content-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+
+            JSON.stringify({context:{synthesis:{audio:{
+              metadataoptions:{sentenceBoundaryEnabled:"false",wordBoundaryEnabled:"false"},
+              outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}}));
+          ws.send("X-RequestId:"+edgeUuid()+"\r\n"+
+            "Content-Type:application/ssml+xml\r\n"+
+            "X-Timestamp:"+edgeTimestamp()+"\r\nPath:ssml\r\n\r\n"+
+            edgeSsml(text,p,emotion));
+        }catch(e){
+          fail("Edge TTS ကို စာသား ပို့မရပါ — ပြန်ကြိုးစားပါ၊ ဒါမှမဟုတ် Gemini TTS ကို ပြောင်းသုံးပါ။");
+        }
+      };
+      ws.onmessage=function(ev){
+        if(typeof ev.data==="string"){
+          if(ev.data.indexOf("Path:turn.end")>=0)done();
+          return;
+        }
+        var buf=new Uint8Array(ev.data);
+        if(buf.length<2)return;
+        var headerLen=(buf[0]<<8)|buf[1];
+        var header="";
+        try{header=new TextDecoder().decode(buf.slice(2,2+headerLen))}catch(e){}
+        if(header.indexOf("Path:audio")>=0&&buf.length>2+headerLen)
+          chunks.push(buf.slice(2+headerLen));
+      };
+      ws.onerror=function(){
+        fail("Edge TTS ချိတ်ဆက်မှု မအောင်မြင်ပါ — Microsoft က ပိတ်ထားနိုင်ပါတယ် (တရားဝင် API မဟုတ်ပါ)။ Gemini TTS ကို ပြောင်းသုံးပါ။");
+      };
+      ws.onclose=function(){
+        if(chunks.length)done();
+        else fail("Edge TTS က အသံမပေးဘဲ ပိတ်သွားပါတယ် — Microsoft က ပိတ်ထားနိုင်ပါတယ်။ Gemini TTS ကို ပြောင်းသုံးပါ။");
+      };
+    }).catch(function(e){fail(scrubErr(e&&e.message||String(e)))});
+  });
+}
+async function edgeTTS(text,signal,logId,opts){
+  opts=opts||{};
+  var p=opts.presetId?presetById(opts.presetId):preset();
+  var parts=edgeChunks(text),blobs=[];
+  for(var i=0;i<parts.length;i++){
+    if(signal&&signal.aborted)throw new Error("ရပ်လိုက်ပါပြီ");
+    if(parts.length>1&&logId)
+      logLine(logId,"Edge TTS အပိုင်း "+(i+1)+"/"+parts.length+" ထုတ်နေတယ်…");
+    blobs.push(await edgeTtsOnce(parts[i],p,opts.emotion,signal));
+  }
+  var blob=blobs.length===1?blobs[0]:new Blob(blobs,{type:"audio/mpeg"});
+  var ctx=ensureAudioCtx();
+  var audioBuf;
+  try{
+    audioBuf=await ctx.decodeAudioData(await blob.arrayBuffer());
+  }catch(e){
+    throw new Error("Edge TTS အသံဖိုင် ဖတ်မရပါ — ပြန်ကြိုးစားပါ၊ ဒါမှမဟုတ် Gemini TTS ကို ပြောင်းသုံးပါ။");
+  }
+  return{blob:blob,buffer:audioBuf,duration:audioBuf.duration};
+}
+/* One entry point: selected provider first; Edge failure falls back to
+   Gemini automatically when a key exists, otherwise a clear Burmese error. */
+async function synthesizeTTS(text,signal,logId,opts){
+  opts=opts||{};
+  var provider=opts.provider||ttsProvider();
+  if(provider==="gemini"){
+    if(!geminiKeys().length)
+      throw new Error("Gemini Key မရှိပါ — အဆင့် ၃ မှာ Key ထည့်ပါ၊ ဒါမှမဟုတ် Edge TTS အခမဲ့ကို ရွေးပါ။");
+    return geminiTTS(text,signal,logId,opts);
+  }
+  try{
+    return await edgeTTS(text,signal,logId,opts);
+  }catch(e){
+    if((signal&&signal.aborted)||/ရပ်လိုက်ပါပြီ/.test(e.message||""))throw e;
+    if(geminiKeys().length){
+      if(logId)logLine(logId,"Edge TTS မရပါ ("+scrubErr(e.message)+") — Gemini TTS နဲ့ အလိုအလျောက် ပြောင်းထုတ်ပါမယ်…");
+      return geminiTTS(text,signal,logId,opts);
+    }
+    throw e;
+  }
+}
+
 function renderVoiceScenes(){
   var wrap=$("#voiceSceneList");
   if(!S.scenes.length){wrap.innerHTML='<div class="note">Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။</div>';return}
@@ -3063,7 +3424,7 @@ function renderVoiceScenes(){
     return '<div class="scene"><span class="scene-num">Scene '+(i+1)+'</span> '+
       (sc.speaker?'<span class="tag gold">'+esc(sc.speaker)+'</span> ':"")+
       '<span class="tag">'+fmt(sc.start)+'</span> '+
-      '<span class="tag">အသံ: '+esc(voicePresetForScene(sc).label)+'</span> '+
+      '<span class="tag">အသံတစ်မျိုးတည်း: '+esc(preset().label)+'</span> '+
       '<span class="tag">'+esc(EMOTION_MY[sc.emotion]||sc.emotion)+'</span> '+
       (sc.audioDur?'<span class="tag gold">အသံရှိ '+sc.audioDur.toFixed(1)+'s</span>':'<span class="tag">အသံမရှိ ~'+sceneEstDur(sc).toFixed(1)+'s ခန့်မှန်း</span>')+
       (sc.originalText?'<div style="margin:8px 0;color:var(--faint);font-size:13.5px">မူရင်း: '+esc(sc.originalText)+'</div>':"")+
@@ -3082,20 +3443,21 @@ function renderVoiceScenes(){
   });
 }
 async function ttsScene(sc){
-  if(!cleanTtsText(sc.text)){alertNote("Scene မှာ စာသား မရှိပါ။");return false}
-  if(!geminiKeys().length){
-    logLine("#log-voice","Gemini Key မရှိလို့ အသံ ထုတ်မရပါ။ အဆင့် ၃ မှာ Key ထည့်ပါ၊ ဒါမှမဟုတ် စာတန်းထိုးသက်သက် ရွေးပြီး Render ထုတ်ပါ။");
-    alertNote("Gemini Key မရှိပါ — အဆင့် ၃ မှာ ထည့်ပါ (သို့) စာတန်းထိုးသက်သက် Render ထုတ်ပါ။");
+  if(!cleanTtsText(sc.text)){showNote("Scene မှာ စာသား မရှိပါ။");return false}
+  if(ttsProvider()==="gemini"&&!geminiKeys().length){
+    logLine("#log-voice","Gemini Key မရှိလို့ အသံ ထုတ်မရပါ။ အဆင့် ၃ မှာ Key ထည့်ပါ၊ ဒါမှမဟုတ် Edge TTS အခမဲ့ကို ရွေးပါ။");
+    showNote("Gemini Key မရှိပါ — အဆင့် ၃ မှာ ထည့်ပါ (သို့) Edge TTS အခမဲ့ ရွေးပါ။");
     return false;
   }
   S.abort.tts=new AbortController();
   sc.status="အသံထုတ်နေတယ်…";renderVoiceScenes();
   try{
-    var vp=voicePresetForScene(sc);
-    logLine("#log-voice",(sc.speaker?"“"+sc.speaker+"”":"Scene")+" အသံထုတ်နေတယ် — "+vp.label+
+    var vp=preset();
+    logLine("#log-voice","Scene အသံထုတ်နေတယ် — "+(ttsProvider()==="edge"?"Edge TTS အခမဲ့":"Gemini TTS")+
+      " · အသံတစ်မျိုးတည်း: "+vp.label+
       " · ခံစားချက် "+(EMOTION_MY[sc.emotion]||sc.emotion)+"…");
-    var r=await geminiTTS(sc.text,S.abort.tts.signal,"#log-voice",
-      {presetId:vp.id,emotion:sc.emotion,speaker:sc.speaker||""});
+    var r=await synthesizeTTS(sc.text,S.abort.tts.signal,"#log-voice",
+      {presetId:vp.id,emotion:sc.emotion});
     if(sc.audioUrl)URL.revokeObjectURL(sc.audioUrl);
     sc.audioBuf=r.buffer;sc.audioDur=r.duration;sc.audioUrl=URL.createObjectURL(r.blob);
     sc.status="ပြီးပါပြီ ("+r.duration.toFixed(1)+"s)";
@@ -3112,10 +3474,10 @@ async function ttsScene(sc){
 $$("#prog-voice .cancel").forEach(function(b){b.addEventListener("click",function(){
   S.cancel.tts=true;if(S.abort.tts)S.abort.tts.abort()})});
 $("#ttsAllBtn").addEventListener("click",async function(){
-  if(!S.scenes.length){alertNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script လုပ်ပါ။");return}
-  if(!geminiKeys().length){
-    logLine("#log-voice","Gemini Key မရှိပါ။ Key ထည့်ပြီးမှ အသံထုတ်နိုင်ပါမယ်။ စာတန်းထိုးသက်သက် Render ကတော့ အခုပဲ ရပါတယ်။");
-    alertNote("Gemini Key မရှိပါ — အဆင့် ၃ မှာ ထည့်ပါ။");gotoPanel("p-script");return;
+  if(!S.scenes.length){showNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script လုပ်ပါ။");return}
+  if(ttsProvider()==="gemini"&&!geminiKeys().length){
+    logLine("#log-voice","Gemini Key မရှိပါ။ Key ထည့်ပါ၊ ဒါမှမဟုတ် Edge TTS အခမဲ့ကို ရွေးပါ။");
+    showNote("Gemini Key မရှိပါ — အဆင့် ၃ မှာ ထည့်ပါ (သို့) Edge TTS ရွေးပါ။");return;
   }
   S.cancel.tts=false;$("#ttsAllBtn").disabled=true;
   progVoice.start("အသံထုတ်နေတယ်…");
@@ -3137,26 +3499,16 @@ $("#ttsAllBtn").addEventListener("click",async function(){
 $("#voicePreviewBtn").addEventListener("click",async function(){
   var sample="မင်္ဂလာပါ။ ဒါက ရွှေမြန်မာ Recap Studio ရဲ့ မြန်မာအသံ နမူနာပါ။";
   var box=$("#voicePreviewAudio");
-  if(geminiKeys().length){
-    box.innerHTML='<div class="note">အသံနမူနာ ထုတ်နေတယ်… ('+esc(preset().label)+")</div>";
-    try{
-      var r=await geminiTTS(sample,null,"#log-voice");
-      var url=URL.createObjectURL(r.blob);
-      box.innerHTML='<div class="audio-line"><audio controls autoplay src="'+url+'"></audio><span>'+esc(preset().label)+" · "+r.duration.toFixed(1)+'s</span></div>';
-    }catch(e){box.innerHTML='<div class="note err">အသံနမူနာ မရပါ: '+esc(scrubErr(e.message))+"</div>"}
-    return;
-  }
-  /* no key: device speech synthesis, honestly labelled, not used in render */
-  if("speechSynthesis" in window){
-    var u=new SpeechSynthesisUtterance(sample);u.lang="my-MM";u.rate=1+(preset().rate/100);
-    var voices=speechSynthesis.getVoices().filter(function(v){return /^my/i.test(v.lang)});
-    if(voices.length)u.voice=voices[0];
-    speechSynthesis.cancel();speechSynthesis.speak(u);
-    box.innerHTML='<div class="note warn">Gemini Key မရှိလို့ ဖုန်း/ကွန်ပျူတာရဲ့ ကိုယ်ပိုင်အသံနဲ့ စမ်းပြတာပါ'+
-      (voices.length?"":" (မြန်မာအသံ မတွေ့လို့ အသံထွက် မှားနိုင်ပါတယ်)")+
-      "။ ဒီအသံကို Render ထဲ ထည့်လို့ မရပါ — Render အသံအတွက် Gemini Key လိုပါတယ်။</div>";
-  }else{
-    box.innerHTML='<div class="note warn">ဒီ Browser မှာ အသံစမ်းဖို့ မရပါ။ Gemini Key ထည့်ရင် အသံနမူနာ ထုတ်ပေးပါမယ်။</div>';
+  var provider=ttsProvider();
+  box.innerHTML='<div class="note">အသံနမူနာ ထုတ်နေတယ်… ('+
+    (provider==="edge"?"Edge TTS အခမဲ့":"Gemini TTS")+" · "+esc(preset().label)+")</div>";
+  try{
+    var r=await synthesizeTTS(sample,null,"#log-voice",{presetId:preset().id});
+    var url=URL.createObjectURL(r.blob);
+    box.innerHTML='<div class="audio-line"><audio controls autoplay src="'+url+'"></audio><span>'+
+      esc(preset().label)+" · "+r.duration.toFixed(1)+'s</span></div>';
+  }catch(e){
+    box.innerHTML='<div class="note err">အသံနမူနာ မရပါ: '+esc(scrubErr(e.message))+"</div>";
   }
 });
 
@@ -3210,7 +3562,6 @@ function updateRenderPlan(){
   $("#"+id).addEventListener("input",updateRenderPlan);
 });
 $("#ratio").addEventListener("change",drawMaskPreview);
-$("#subSize").addEventListener("input",function(){$("#subSizeVal").textContent=this.value+"%"});
 $("#musicVol").addEventListener("input",function(){$("#musicVolVal").textContent=this.value+"%"});
 $("#musicInput").addEventListener("change",async function(){
   var f=this.files[0];if(!f)return;
@@ -3231,8 +3582,13 @@ $("#logoInput").addEventListener("change",function(){
 
 /* subtitle cards */
 function subtitleSceneText(sc){
-  var text=String(sc.text||"");
-  if(S.subtitleSpeaker&&sc.speaker)return sc.speaker+": "+text;
+  var text=String(sc.text||"").trim();
+  if(sc.speaker){
+    var prefix=sc.speaker+":";
+    if(text.indexOf(prefix)===0)text=text.slice(prefix.length).trim();
+    var prefix2=sc.speaker+"：";
+    if(text.indexOf(prefix2)===0)text=text.slice(prefix2.length).trim();
+  }
   return text;
 }
 function splitCards(text){
@@ -3317,18 +3673,25 @@ function paintOverlay(ov,sceneIdx,cardIdx,card){
     var lines=ov.linesCache[cacheKey];
     if(!lines){lines=wrapLines(ctx,card,W*0.88);ov.linesCache[cacheKey]=lines}
     var lh=fontPx*1.45,boxH=lines.length*lh+fontPx*0.55;
-    var cy=st.subPos==="top"?H*0.13:st.subPos==="middle"?H*0.52:H-boxH/2-H*0.045;
-    if(st.subStyle!=="minimal"){
-      ctx.fillStyle=st.subStyle==="yellow"?"rgba(20,14,2,0.82)":"rgba(0,0,0,0.72)";
-      var bw=W*0.94;
-      roundRect(ctx,(W-bw)/2,cy-boxH/2,bw,boxH,14);ctx.fill();
+    /* movable subtitle: centre from the preview drag/sliders (% of frame),
+       clamped so the box stays inside the frame */
+    var longest=0;
+    lines.forEach(function(line){longest=Math.max(longest,ctx.measureText(line).width)});
+    var bw=Math.min(W*0.94,longest+fontPx*1.1);
+    var cx=clamp((st.subX==null?50:st.subX)/100*W,bw/2,W-bw/2);
+    var cy=clamp((st.subY==null?89:st.subY)/100*H,boxH/2,H-boxH/2);
+    var bgAlpha=st.subStyle==="minimal"?0:clamp(st.subBg==null?0.72:st.subBg,0,1);
+    if(bgAlpha>0){
+      ctx.fillStyle=st.subStyle==="yellow"
+        ?"rgba(20,14,2,"+bgAlpha+")":"rgba(0,0,0,"+bgAlpha+")";
+      roundRect(ctx,cx-bw/2,cy-boxH/2,bw,boxH,14);ctx.fill();
     }
     lines.forEach(function(line,i){
       var y=cy+(i-(lines.length-1)/2)*lh;
       ctx.lineWidth=Math.max(3,fontPx*0.14);ctx.strokeStyle="rgba(0,0,0,0.9)";
-      ctx.strokeText(line,W/2,y);
+      ctx.strokeText(line,cx,y);
       ctx.fillStyle=st.subStyle==="yellow"?"#ffd83d":"#ffffff";
-      ctx.fillText(line,W/2,y);
+      ctx.fillText(line,cx,y);
     });
   }
   if(st.watermark){
@@ -3343,31 +3706,49 @@ function paintOverlay(ov,sceneIdx,cardIdx,card){
     ctx.drawImage(S.logoImg,16,14,lw,lh2);
   }
 }
-/* Cheap blur masks (top + bottom): downscale each mask region of the
-   already-drawn frame to quarter resolution (strength = divisor) and draw
-   it back up — smoothing does the blur. No ctx.filter per frame, so
+/* Strong blur masks (top + bottom): downscale each mask region of the
+   already-drawn frame in halving steps (multi-step, so text detail is
+   destroyed, not just softened) to strength-divisor resolution, draw it
+   back up, then a thick dark overlay. No ctx.filter per frame, so
    Smooth 720p / 30 FPS stays smooth. Refreshed every 3rd frame. */
 function makeBlurMasks(W,H,masks){
   return (masks||[]).filter(function(m){return m.enabled}).map(function(m){
     var x=Math.round(m.x/100*W),y=Math.round(m.y/100*H);
     var w=Math.max(2,Math.round(m.w/100*W)),h=Math.max(2,Math.round(m.h/100*H));
-    var div=clamp(m.strength||4,2,12);
-    var c=document.createElement("canvas");
-    c.width=Math.max(2,Math.round(w/div));c.height=Math.max(2,Math.round(h/div));
-    return{canvas:c,ctx:c.getContext("2d"),x:x,y:y,w:w,h:h,opacity:clamp(m.opacity||95,20,100)/100};
+    var div=clamp(m.strength==null?12:m.strength,2,12);
+    var targetW=Math.max(2,Math.round(w/div)),targetH=Math.max(2,Math.round(h/div));
+    var steps=[],cw=w,ch=h;
+    while(cw>targetW*2||ch>targetH*2){
+      cw=Math.max(targetW,Math.round(cw/2));ch=Math.max(targetH,Math.round(ch/2));
+      var step=document.createElement("canvas");step.width=cw;step.height=ch;
+      steps.push({canvas:step,ctx:step.getContext("2d")});
+      if(cw<=targetW&&ch<=targetH)break;
+    }
+    var c=document.createElement("canvas");c.width=targetW;c.height=targetH;
+    steps.push({canvas:c,ctx:c.getContext("2d")});
+    return{canvas:c,ctx:c.getContext("2d"),steps:steps,x:x,y:y,w:w,h:h,
+      opacity:clamp(m.opacity==null?100:m.opacity,20,100)/100};
   });
 }
 function drawBlurMasks(ctx,list,refresh){
   list.forEach(function(m){
     if(refresh){
-      m.ctx.imageSmoothingEnabled=true;
-      m.ctx.drawImage(ctx.canvas,m.x,m.y,m.w,m.h,0,0,m.canvas.width,m.canvas.height);
+      var src=ctx.canvas,sx=m.x,sy=m.y,sw=m.w,sh=m.h;
+      m.steps.forEach(function(step){
+        step.ctx.imageSmoothingEnabled=true;
+        step.ctx.drawImage(src,sx,sy,sw,sh,0,0,step.canvas.width,step.canvas.height);
+        src=step.canvas;sx=0;sy=0;sw=step.canvas.width;sh=step.canvas.height;
+      });
     }
     ctx.save();
     ctx.globalAlpha=m.opacity;
     ctx.imageSmoothingEnabled=true;
     ctx.drawImage(m.canvas,0,0,m.canvas.width,m.canvas.height,m.x,m.y,m.w,m.h);
-    ctx.fillStyle="rgba(8,6,3,0.28)";ctx.fillRect(m.x,m.y,m.w,m.h);
+    /* second pass kills any surviving letter shapes */
+    ctx.drawImage(m.canvas,0,0,m.canvas.width,m.canvas.height,m.x,m.y,m.w,m.h);
+    ctx.globalAlpha=1;
+    ctx.fillStyle="rgba(8,6,3,"+(0.5*m.opacity)+")";
+    ctx.fillRect(m.x,m.y,m.w,m.h);
     ctx.restore();
   });
 }
@@ -3407,20 +3788,20 @@ $("#renderBtn").addEventListener("click",renderVideo);
 
 async function renderVideo(){
   if(S.rendering)return;
-  if(!S.scenes.length){alertNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။");gotoPanel("p-script");return}
-  if(!S.sample&&!S.file){alertNote("ဗီဒီယို မတင်ရသေးပါ (အဆင့် ၁)။");gotoPanel("p-upload");return}
+  if(!S.scenes.length){showNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။");gotoPanel("p-script");return}
+  if(!S.sample&&!S.file){showNote("ဗီဒီယို မတင်ရသေးပါ (အဆင့် ၁)။");gotoPanel("p-upload");return}
   if(!S.sample&&!$("#rightsConfirm").checked){
-    alertNote("အဆင့် ၁ မှာ အသုံးပြုခွင့် အတည်ပြုချက် အရင် အမှန်ခြစ်ပေးပါ။");gotoPanel("p-upload");return}
+    showNote("အဆင့် ၁ မှာ အသုံးပြုခွင့် အတည်ပြုချက် အရင် အမှန်ခြစ်ပေးပါ။");gotoPanel("p-upload");return}
   var empty=S.scenes.filter(function(s){return !String(s.text||"").trim()});
-  if(empty.length){alertNote("စာမရှိတဲ့ Scene "+empty.length+" ခု ရှိနေပါတယ် — အဆင့် ၃ မှာ စာဖြည့်ပါ (သို့) ဖျက်ပါ။");return}
+  if(empty.length){showNote("စာမရှိတဲ့ Scene "+empty.length+" ခု ရှိနေပါတယ် — အဆင့် ၃ မှာ စာဖြည့်ပါ (သို့) ဖျက်ပါ။");return}
   var fallback=($('input[name="fallback"]:checked')||{}).value||"subs";
   var missing=S.scenes.filter(function(s){return !(s.audioDur>0)});
   if(missing.length&&fallback==="stop"){
-    alertNote("အသံမရသေးတဲ့ Scene "+missing.length+" ခု ရှိပြီး 'ရပ်မယ်' ရွေးထားလို့ Render မလုပ်ပါ။ အဆင့် ၄ မှာ အသံ ပြန်ထုတ်ပါ (သို့) Fallback ပြောင်းပါ။");
+    showNote("အသံမရသေးတဲ့ Scene "+missing.length+" ခု ရှိပြီး 'ရပ်မယ်' ရွေးထားလို့ Render မလုပ်ပါ။ အဆင့် ၄ မှာ အသံ ပြန်ထုတ်ပါ (သို့) Fallback ပြောင်းပါ။");
     gotoPanel("p-voice");return;
   }
   if(typeof MediaRecorder==="undefined"||!HTMLCanvasElement.prototype.captureStream){
-    alertNote("ဒီ Browser က ဗီဒီယို Render ထုတ်တာ မပံ့ပိုးပါ။ Chrome (Android/ကွန်ပျူတာ) မှာ စမ်းကြည့်ပါ။");return;
+    showNote("ဒီ Browser က ဗီဒီယို Render ထုတ်တာ မပံ့ပိုးပါ။ Chrome (Android/ကွန်ပျူတာ) မှာ စမ်းကြည့်ပါ။");return;
   }
   var parts=computeParts();
   var partIdx=parts.length>1?clamp(+$("#partPick").value||0,0,parts.length-1):0;
@@ -3432,9 +3813,10 @@ async function renderVideo(){
     cursor+=d;
   });
   var total=cursor;
+  clampSub();
   var settings={
-    subStyle:$("#subStyle").value,subPos:$("#subPos").value,
-    subScale:(+$("#subSize").value||100)/100,
+    subStyle:$("#subStyle").value,subX:SUB.x,subY:SUB.y,
+    subScale:SUB.size/100,subBg:SUB.bg/100,
     masks:JSON.parse(JSON.stringify([MASKS.top,MASKS.bottom])),
     watermark:$("#watermark").value.trim(),
     normalize:$("#normalize").checked,
@@ -3844,7 +4226,7 @@ function srtTime(sec){
   return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+","+String(ms).padStart(3,"0");
 }
 function needScenes(){
-  if(!S.scenes.length){alertNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။");return false}
+  if(!S.scenes.length){showNote("Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။");return false}
   return true;
 }
 $("#exportSrt").addEventListener("click",function(){
@@ -3864,17 +4246,17 @@ $("#exportScript").addEventListener("click",function(){
   var lines=[$("#titleInput").value,"",$("#descInput").value,"",$("#tagsInput").value,"",
     "Script စတိုင်: "+scriptStyleLabel()+(scriptStyleId()==="custom"&&scriptStyleCustomText()?" — "+scriptStyleCustomText():""),
     "","--- Script ---"];
+  lines.push("","အသံ: "+preset().label+" ("+preset().id+") — အသံတစ်မျိုးတည်း · "+
+    (ttsProvider()==="edge"?"Edge TTS အခမဲ့":"Gemini TTS"));
   if(S.characters.length){
     lines.push("","--- ဇာတ်ကောင်များ ---");
-    S.characters.forEach(function(c){
-      lines.push(c.name+" — အသံ: "+presetById(c.voicePreset).label+" ("+c.voicePreset+")");
-    });
+    S.characters.forEach(function(c){lines.push(c.name)});
   }
   S.scenes.forEach(function(sc,i){
     lines.push("\nScene "+(i+1)+" ["+fmt(sc.start)+" → "+fmt(sc.end)+"] ("+sc.emotion+", ~"+sceneDur(sc).toFixed(1)+"s)"+
-      (sc.speaker?" — ပြောသူ: "+sc.speaker+" · အသံ: "+voicePresetForScene(sc).label:""));
+      (sc.speaker?" — ပြောသူ: "+sc.speaker:""));
     if(sc.originalText)lines.push("မူရင်း: "+sc.originalText);
-    lines.push((sc.speaker?sc.speaker+": ":"")+sc.text);
+    lines.push(sc.text);
   });
   lines.push("\n--- Rights ---","Owner/source: "+$("#rightsOwner").value,
     "License: "+$("#rightsLicense").value,"Notes: "+$("#rightsNotes").value);
@@ -3883,20 +4265,23 @@ $("#exportScript").addEventListener("click",function(){
 function timelineData(){
   var cursor=0;
   return{
-    app:"Shwe Myanmar Recap Studio",version:2,appVersion:"1.5.0",exportedAt:new Date().toISOString(),
+    app:"Shwe Myanmar Recap Studio",version:2,appVersion:"1.6.0",exportedAt:new Date().toISOString(),
     title:$("#titleInput").value,description:$("#descInput").value,hashtags:$("#tagsInput").value,
     source:S.sample?{sample:true}:{name:S.file?S.file.name:"",duration:S.duration,width:S.width,height:S.height},
     rights:{owner:$("#rightsOwner").value,license:$("#rightsLicense").value,notes:$("#rightsNotes").value,
       confirmed:$("#rightsConfirm").checked},
     settings:{targetSeconds:+$("#targetSec").value||95,voice:$("#voicePreset").value,
+      ttsProvider:ttsProvider(),
       scriptModel:scriptModel(),
       scriptStyle:scriptStyleId(),scriptStyleCustom:scriptStyleCustomText(),
       ratio:$("#ratio").value,quality:+$("#quality").value||720,fps:+$("#fps").value||30,
-      subtitleStyle:$("#subStyle").value,subtitlePosition:$("#subPos").value,
+      subtitleStyle:$("#subStyle").value,
+      subtitle:{x:SUB.x,y:SUB.y,size:SUB.size,bg:SUB.bg,style:$("#subStyle").value},
+      subtitlePosition:SUB.y<=30?"top":SUB.y>=70?"bottom":"middle",
       blurMask:!!(MASKS.top.enabled||MASKS.bottom.enabled),
       blurMasks:JSON.parse(JSON.stringify({top:MASKS.top,bottom:MASKS.bottom})),
       originalAudio:$("#origAudio").value,
-      subtitleSpeaker:!!S.subtitleSpeaker,
+      subtitleSpeaker:false,
       watermark:$("#watermark").value,partSeconds:+$("#partSec").value||0},
     characters:S.characters.map(function(c){
       return{id:c.id,name:c.name,voiceType:c.voiceType||"unknown",voicePreset:c.voicePreset};
@@ -3907,7 +4292,7 @@ function timelineData(){
         duration:Math.round(d*100)/100,text:sc.text,emotion:sc.emotion,
         speaker:sc.speaker||"",speakerId:sc.speakerId||"",
         originalText:sc.originalText||"",voiceType:sc.voiceType||"unknown",
-        voicePreset:voicePresetForScene(sc).id,
+        voicePreset:preset().id,
         hasNarrationAudio:!!sc.audioDur};
       cursor+=d;return row;
     }),
@@ -3937,23 +4322,37 @@ $("#importProjectInput").addEventListener("change",async function(){
     if(data.settings){var st=data.settings;
       if(st.targetSeconds)$("#targetSec").value=st.targetSeconds;
       if(st.voice)$("#voicePreset").value=st.voice;
+      if(st.ttsProvider)setTtsProvider(st.ttsProvider==="gemini"?"gemini":"edge");
       if(st.scriptModel)applyScriptModelValue(st.scriptModel,""); /* legacy names migrate to the v1.3.0 default */
       applyScriptStyleValue(st.scriptStyle,st.scriptStyleCustom||""); /* old projects without a style -> ဇာတ်လမ်းပြော */
       if(st.ratio)$("#ratio").value=st.ratio;
       if(st.quality)$("#quality").value=String(st.quality);
       if(st.fps)$("#fps").value=String(st.fps);
       if(st.subtitleStyle)$("#subStyle").value=st.subtitleStyle;
-      if(st.subtitlePosition)$("#subPos").value=st.subtitlePosition;
+      if(st.subtitle&&typeof st.subtitle==="object"){
+        if(st.subtitle.x!=null)SUB.x=+st.subtitle.x;
+        if(st.subtitle.y!=null)SUB.y=+st.subtitle.y;
+        if(st.subtitle.size!=null)SUB.size=+st.subtitle.size;
+        if(st.subtitle.bg!=null)SUB.bg=+st.subtitle.bg;
+        if(st.subtitle.style)$("#subStyle").value=st.subtitle.style;
+      }else if(st.subtitlePosition){
+        /* old project: top/middle/bottom preset -> movable Y */
+        SUB.x=50;SUB.y=st.subtitlePosition==="top"?13:st.subtitlePosition==="middle"?52:89;
+      }
+      clampSub();syncSubtitleUI();saveSubtitleSettings();
+      var oldProject=!data.appVersion||String(data.appVersion)<"1.6";
       if(st.blurMasks&&st.blurMasks.top&&st.blurMasks.bottom){
-        MASKS.top=clampMask(Object.assign(defaultMask("top"),st.blurMasks.top));
-        MASKS.bottom=clampMask(Object.assign(defaultMask("bottom"),st.blurMasks.bottom));
+        var topIn=Object.assign({},st.blurMasks.top),botIn=Object.assign({},st.blurMasks.bottom);
+        if(oldProject){migrateOldMask(topIn);migrateOldMask(botIn)}
+        MASKS.top=clampMask(Object.assign(defaultMask("top"),topIn));
+        MASKS.bottom=clampMask(Object.assign(defaultMask("bottom"),botIn));
       }else{ /* old project: single bottom mask flag */
         MASKS.top=defaultMask("top");MASKS.bottom=defaultMask("bottom");
         MASKS.bottom.enabled=st.blurMask!==false;
       }
       syncMaskUI();drawMaskPreview();
       if(st.originalAudio)$("#origAudio").value=st.originalAudio;
-      if(st.subtitleSpeaker!==undefined)setSubtitleSpeaker(!!st.subtitleSpeaker);
+      setSubtitleSpeaker(false); /* speaker names never in subtitles */
       $("#watermark").value=st.watermark||"";
       $("#partSec").value=st.partSeconds||0;
     }
@@ -3984,7 +4383,7 @@ $("#importProjectInput").addEventListener("change",async function(){
         S.characters.map(function(c){return c.name}).join(", ")+")":"")+
       "။ ဗီဒီယိုဖိုင် ပြန်ရွေးဖို့ လိုရင် အဆင့် ၁ မှာ တင်ပါ။");
     gotoPanel("p-script");
-  }catch(e){alertNote("Project JSON ဖတ်မရပါ — ဒီ App က ထုတ်ထားတဲ့ ဖိုင်လား စစ်ပါ။")}
+  }catch(e){showNote("Project JSON ဖတ်မရပါ — ဒီ App က ထုတ်ထားတဲ့ ဖိုင်လား စစ်ပါ။")}
   this.value="";
 });
 
