@@ -9,7 +9,6 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -56,6 +55,10 @@ public class EdgeTtsBridge {
     }
 
     @JavascriptInterface public void synthesize(String requestId, String json) {
+        attempt(requestId, json, false);
+    }
+
+    private void attempt(String requestId, String json, boolean retried) {
         final long started = System.currentTimeMillis();
         try {
             JSONObject o = new JSONObject(json == null ? "{}" : json);
@@ -73,7 +76,7 @@ public class EdgeTtsBridge {
             String connId = UUID.randomUUID().toString().replace("-", "");
             String url = "wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1"
                     + "?TrustedClientToken=" + TOKEN + "&ConnectionId=" + connId
-                    + "&Sec-MS-GEC=" + secMsGec() + "&Sec-MS-GEC-Version=2-" + VERSION;
+                    + "&Sec-MS-GEC=" + EdgeGec.generateNow(TOKEN) + "&Sec-MS-GEC-Version=2-" + VERSION;
             Request req = new Request.Builder().url(url)
                     .header("Pragma", "no-cache")
                     .header("Cache-Control", "no-cache")
@@ -125,6 +128,21 @@ public class EdgeTtsBridge {
                 }
                 @Override public void onFailure(WebSocket webSocket, Throwable t, Response response) {
                     int code = response != null ? response.code() : -1;
+                    if (code == 403 && !retried && audio.size() == 0 && response != null) {
+                        String date = response.header("Date");
+                        if (date != null) {
+                            try {
+                                SimpleDateFormat df = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss zzz", Locale.US);
+                                df.setTimeZone(TimeZone.getTimeZone("UTC"));
+                                long serverSec = df.parse(date).getTime() / 1000L;
+                                long clientSec = System.currentTimeMillis() / 1000L + EdgeGec.clockSkewSeconds;
+                                EdgeGec.clockSkewSeconds += (serverSec - clientSec);
+                                sockets.remove(requestId);
+                                attempt(requestId, json, true);
+                                return;
+                            } catch (Exception ignored) { }
+                        }
+                    }
                     if (audio.size() > 0) { finish(requestId, audio, started, opened[0], webSocket); return; }
                     fail(requestId, "Edge failure http=" + code + " opened=" + opened[0]
                             + " ms=" + (System.currentTimeMillis() - started) + " " + t.getMessage());
@@ -183,16 +201,6 @@ public class EdgeTtsBridge {
         return sb.toString();
     }
 
-    private static String secMsGec() throws Exception {
-        long ticks = System.currentTimeMillis() / 1000L + 11644473600L;
-        ticks -= ticks % 300;
-        ticks *= 10000000L;
-        String str = ticks + TOKEN;
-        byte[] hash = MessageDigest.getInstance("SHA-256").digest(str.getBytes(StandardCharsets.US_ASCII));
-        StringBuilder sb = new StringBuilder();
-        for (byte x : hash) sb.append(String.format("%02X", x));
-        return sb.toString();
-    }
 
     private static String dateString() {
         SimpleDateFormat f = new SimpleDateFormat("EEE MMM dd yyyy HH:mm:ss", Locale.US);
