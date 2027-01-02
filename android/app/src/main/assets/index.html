@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>ရွှေမြန်မာ Recap Studio v1.8.1</title>
+<title>ရွှေမြန်မာ Recap Studio v1.9.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -240,6 +240,8 @@ input[type=file]{padding:11px 14px}
 canvas.render{width:100%;max-height:62vh;object-fit:contain;background:#000;border-radius:16px;
   border:1px solid var(--line);display:none;margin:6px auto}
 canvas.render.on{display:block}
+/* smaller preview while recording = less compositing load on the phone */
+canvas.render.rendering{width:min(100%,340px);max-height:36vh}
 .diag{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px;margin:12px 0}
 .diag div{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
 .diag b{display:block;font-size:16px;color:var(--ink);word-break:break-word}
@@ -413,7 +415,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <div class="appbar-in">
     <div class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-film"/></svg></div>
     <div class="brand-text"><b>ရွှေမြန်မာ Recap Studio</b><span>မြန်မာ Movie Recap ဖန်တီးရန်</span></div>
-    <span class="version-badge">v1.8.1</span>
+    <span class="version-badge">v1.9.0</span>
     <button class="icon-btn" type="button" data-install-open aria-label="ဖုန်းထဲ Install လုပ်ရန်" title="ဖုန်းထဲ Install လုပ်ရန်"><svg class="ic"><use href="#i-install"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="အလင်း/အမှောင် ပြောင်းရန်"><svg class="ic"><use href="#i-theme"/></svg></button>
     <button class="icon-btn" type="button" data-goto="p-settings" aria-label="ဆက်တင်"><svg class="ic"><use href="#i-gear"/></svg></button>
@@ -421,7 +423,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
 </header>
 <div class="wrap">
   <div class="intro">
-    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.8.1</span></h1>
+    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.9.0</span></h1>
     <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်၊ ဇာတ်ကောင်စကားပြောဆိုရင် မူရင်းအသံအပိုင်းတွေ) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ်။ အခမဲ့ Edge TTS သုံးရင် အသံထုတ်မယ့် မြန်မာစာသားကိုပဲ Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယိုဖိုင် မပို့ပါ)။</p>
     <div class="flow">
       <span><b>၁</b> ကားတင်</span><span><b>၂</b> ဆန်းစစ်</span><span><b>၃</b> Script</span>
@@ -431,9 +433,12 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <button class="btn primary" type="button" data-install-open><svg class="ic"><use href="#i-install"/></svg>ဖုန်းထဲ Install လုပ်ရန် — နည်းလမ်းကြည့်မယ်</button>
     </div>
     <details class="whatsnew">
-      <summary>v1.8.1 မှာ အသစ်ပါတာများ</summary>
+      <summary>v1.9.0 မှာ အသစ်ပါတာများ</summary>
       <ul>
-        <li><b>အသံ-ရုပ် ဟန်ချက်လွဲတာ ပြင်ပြီး (v1.8.1)</b> — ရှည် Render (ဥပမာ ၄ မိနစ်) မှာ နောက်ဆုံးတစ်ဝက် အသံစောဝင်ပြီး ရုပ်နောက်ကျသွားတာကို ပြင်ထားပါတယ်။ Scene ပြောင်းတိုင်း ရုပ်ကို သတ်မှတ်စချိန်ဆီ ပြန်ညှိမယ်၊ ရုပ်အပိုင်းက အသံထက် 1.5 ဆ ထက် ရှည်ရင် အသံနဲ့ ကိုက်အောင် ဖြတ်ပြမယ် (Log မှာ ပြမယ်)၊ Render လုပ်နေတုန်း Frame တိုင်းမှာ လွဲချိန်စစ်ပြီး 0.3 စက္ကန့်ထက် လွဲရင် အလိုအလျောက် ပြန်ညှိမယ်။ Render ပြီးရင် <b>အများဆုံး လွဲချိန်</b> ကို ပြပေးပါမယ်။ အသံတွေ ပြန်ထုတ်စရာ မလိုပါ — အရင်အသံတွေနဲ့ပဲ ပြန် Render ထုတ်ရုံပါ။</li>
+        <li><b>Render ပိုချောမွေ့အောင် ပြင်ပြီး (v1.9.0)</b> — အသံနာရီ တစ်လုံးတည်းနဲ့ ရုပ်ကို ချိန်ပါမယ် (AudioContext ကို အရင် Resume စောင့်ပြီး Output Timestamp/Latency နဲ့ တွက်ပါတယ်)။ Scene မပြောင်းခင် နောက်ရုပ်ကို <b>0.25 စက္ကန့် ကြိုဖွင့် (Pre-roll)</b> ထားပြီး Seek ကြာချိန်ကို တိုင်းပြီး Lead ကို အလိုအလျောက် ညှိလို့ ပြောင်းတဲ့အခါ ရုပ်ရပ်တာ လျော့ပါမယ်။ Render တုန်း <b>မျက်နှာပြင် မအိပ်အောင် (Wake Lock)</b> ကြိုးစားပြီး တခြား App သွားမိရင် ကြာချိန်ကို စစ်ဆေးချက်မှာ ပြပါမယ်။ ဖုန်းဝန်များပြီး Frame လွတ်များရင် <b>FPS ကို 30 → 24 → 20 အလိုအလျောက် ချ</b>ပြီး Blur ပြန်ဆွဲတာ၊ Bitrate နဲ့ Preview အရွယ်ကို လျှော့လို့ ထစ်တာ လျော့ပါမယ်။ ပြီးရင် <b>ရုပ်ရပ်ချိန် (Freeze)၊ ပုံထပ် Frame၊ ပုံဆွဲကြာချိန်</b> ကို အမှန်အတိုင်း ပြပေးပါမယ်။ မူရင်းအသံ တိုးတိုး/ပုံမှန် ထားရင်လည်း Ping-Pong ရုပ်နှစ်ခု သုံးနိုင်ပြီး Loop ပြတဲ့ Scene မှာ Zoom ကို ဖြည်းဖြည်း ဆက်ရွေ့ထားလို့ ခုန်မသွားပါ။ အသံတွေ ပြန်ထုတ်စရာ မလိုပါ။</li>
+      </ul>
+      <ul>
+        <li><b>အသံ-ရုပ် ဟန်ချက်လွဲတာ ပြင်ပြီး (v1.8.0)</b> — ရှည် Render (ဥပမာ ၄ မိနစ်) မှာ နောက်ဆုံးတစ်ဝက် အသံစောဝင်ပြီး ရုပ်နောက်ကျသွားတာကို ပြင်ထားပါတယ်။ Scene ပြောင်းတိုင်း ရုပ်ကို သတ်မှတ်စချိန်ဆီ ပြန်ညှိမယ်၊ ရုပ်အပိုင်းက အသံထက် 1.5 ဆ ထက် ရှည်ရင် အသံနဲ့ ကိုက်အောင် ဖြတ်ပြမယ် (Log မှာ ပြမယ်)၊ Render လုပ်နေတုန်း Frame တိုင်းမှာ လွဲချိန်စစ်ပြီး 0.3 စက္ကန့်ထက် လွဲရင် အလိုအလျောက် ပြန်ညှိမယ်။ Render ပြီးရင် <b>အများဆုံး လွဲချိန်</b> ကို ပြပေးပါမယ်။ အသံတွေ ပြန်ထုတ်စရာ မလိုပါ — အရင်အသံတွေနဲ့ပဲ ပြန် Render ထုတ်ရုံပါ။</li>
         <li><b>Edge TTS 403 ပြင်ပြီး (v1.7.1)</b> — Microsoft က လိုအပ်တဲ့ <b>Sec-MS-GEC Token ပုံစံအသစ် (v2)</b> နဲ့ ပြောင်းချိတ်ထားလို့ “403 Forbidden” ဖြစ်နေတာ ပြင်ပြီးပါပြီ။ APK Native Bridge က မရရင် Edge ကိုပဲ Browser WebSocket နဲ့ တစ်ကြိမ် ပြန်ကြိုးစားပါမယ် — <b>Gemini ကို တိတ်တိတ် မပြောင်းပါ</b>၊ မရရင် အရင်အတိုင်း ရပ်ပြီး ရွေးခိုင်းပါမယ်။</li>
         <li><b>Edge TTS ပြင်ဆင်ချက် (v1.7.0)</b> — APK ထဲမှာ Native Bridge ရှိရင် အဲဒီကနေ Edge အသံ ထုတ်ပါမယ်။ Scene တွေ မထုတ်ခင် Edge ကို တစ်ကြိမ် အရင် စစ်ဆေး (Preflight) ပြီး မရရင် <b>Gemini ကို တိတ်တိတ် မပြောင်းဘဲ</b> ရပ်ပြီး “Gemini နဲ့ ဆက်ထုတ်မယ် / ပြန်ကြိုးစားမယ် / ရပ်မယ်” ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံတွေကို မဖျက်ဘဲ အသံမရှိတဲ့ Scene တွေပဲ ပုံမှန် ထုတ်ပေးပြီး Scene တိုင်းမှာ Edge/Gemini ဘယ်ကထုတ်လဲ ပြပါမယ်။</li>
         <li><b>အသံတစ်မျိုးတည်း</b> — ဇာတ်ကောင်အလိုက် အသံမခွဲတော့ဘဲ Scene အားလုံး ရွေးထားတဲ့ အသံတစ်မျိုးတည်းနဲ့ ထုတ်ပါမယ်။ စာတန်းထိုး/SRT/Render မှာ ပြောသူနာမည် လုံးဝ မပြတော့ပါ (ပြောသူအချက်အလက်က Script ထဲမှာပဲ ရှိပါမယ်)။</li>
@@ -757,6 +762,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
         <select id="fps">
           <option value="30" selected>30 FPS (ချောမွေ့)</option>
           <option value="24">24 FPS (စက်အားသက်သာ)</option>
+          <option value="20">20 FPS (စက်အား အသက်သာ)</option>
         </select></div>
     </div>
 
@@ -843,7 +849,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       </div>
     </details>
     <div class="kv" id="renderPlan"></div>
-    <div class="note warn"><b>မထစ်အောင် သတိပြုရန်</b> — Render ထုတ်နေချိန်မှာ ဒီ App ကို ရှေ့မှာပဲ ဖွင့်ထားပါ၊ တခြား App တွေ ပိတ်ထားပါ။ ဖုန်းစက်အားနည်းရင် <b>Smooth 720p</b> နဲ့ <b>24 FPS</b> ကို ရွေးပါ။</div>
+    <div class="note warn"><b>မထစ်အောင် သတိပြုရန်</b> — Render ထုတ်နေချိန်မှာ ဒီ App ကို ရှေ့မှာပဲ ဖွင့်ထားပါ၊ တခြား App တွေ ပိတ်ထားပါ။ ဖုန်းစက်အားနည်းရင် <b>Smooth 720p</b> နဲ့ <b>24 FPS</b> ကို ရွေးပါ။ Render တုန်း မျက်နှာပြင် မအိပ်အောင် Wake Lock ကြိုးစားပေးပြီး Frame လွတ်များရင် FPS ကို 30 → 24 → 20 အလိုအလျောက် ချပေးပါမယ် — ဒါပေမယ့် တခြား App သွားရင် ထစ်နိုင်သေးလို့ ဒီ App ကိုပဲ ရှေ့မှာ ဖွင့်ထားပါ။</div>
 
     <div class="btnrow sticky-cta">
       <button class="btn primary" id="renderBtn" type="button" style="font-size:16px;padding:12px 22px">Render ထုတ်မယ်</button>
@@ -881,8 +887,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <p class="sub">အသွင်အပြင်၊ စာလုံးအရွယ်နဲ့ App အကြောင်း ဒီမှာ ပြောင်းနိုင်ပါတယ်။</p>
 
     <div class="version-hero">
-      <div><div class="v-num">v1.8.1</div><p>ရွှေမြန်မာ Recap Studio</p></div>
-      <p>v1.8.1 မှာ ရှည် Render မှာ အသံ-ရုပ် ဟန်ချက်လွဲတာ (နောက်ဆုံးတစ်ဝက် ရုပ်နောက်ကျတာ) ကို ပြင်ထားပါတယ် — Scene ပြောင်းတိုင်း ပြန်ညှိ၊ ရုပ်ရှည်လွန်းရင် အသံ×1.5 အထိ ဖြတ်ပြ၊ Frame တိုင်း လွဲချိန်စစ်ပြီး ပြန်ညှိ၊ ပြီးရင် အများဆုံး လွဲချိန် ပြပေးပါမယ်။ v1.7.1 မှာ Edge TTS “403 Forbidden” ကို Sec-MS-GEC Token ပုံစံအသစ် (v2) နဲ့ ပြင်ထားပါတယ်။ Edge TTS ကို APK Native Bridge နဲ့ ချိတ်နိုင်ပြီး မရရင် တိတ်တိတ် Gemini မပြောင်းဘဲ ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံ မပျက်ဘဲ ကျန်တဲ့ Scene ပဲ ဆက်ထုတ်နိုင်ပါတယ်။ အသံတစ်မျိုးတည်း၊ စာတန်းထိုးမှာ ပြောသူနာမည် မပြတာ၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
+      <div><div class="v-num">v1.9.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
+      <p>v1.9.0 မှာ Render ထစ်တာ လျှော့ထားပါတယ် — အသံနာရီ တစ်လုံးတည်းနဲ့ ချိန်၊ နောက်ရုပ် 0.25 စက္ကန့် ကြိုဖွင့်၊ Seek Lead တိုင်းညှိ၊ Wake Lock နဲ့ မျက်နှာပြင် မအိပ်အောင် ထား၊ Frame လွတ်များရင် FPS 30 → 24 → 20 အလိုအလျောက် ချ၊ Blur/Bitrate/Preview ဝန်လျှော့၊ ပြီးရင် Freeze/ပုံထပ်/ပုံဆွဲကြာချိန် စစ်ဆေးချက် ပြပေးပါမယ်။ v1.8.0 မှာ ရှည် Render မှာ အသံ-ရုပ် ဟန်ချက်လွဲတာ (နောက်ဆုံးတစ်ဝက် ရုပ်နောက်ကျတာ) ကို ပြင်ထားပါတယ် — Scene ပြောင်းတိုင်း ပြန်ညှိ၊ ရုပ်ရှည်လွန်းရင် အသံ×1.5 အထိ ဖြတ်ပြ၊ Frame တိုင်း လွဲချိန်စစ်ပြီး ပြန်ညှိ၊ ပြီးရင် အများဆုံး လွဲချိန် ပြပေးပါမယ်။ v1.7.1 မှာ Edge TTS “403 Forbidden” ကို Sec-MS-GEC Token ပုံစံအသစ် (v2) နဲ့ ပြင်ထားပါတယ်။ Edge TTS ကို APK Native Bridge နဲ့ ချိတ်နိုင်ပြီး မရရင် တိတ်တိတ် Gemini မပြောင်းဘဲ ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံ မပျက်ဘဲ ကျန်တဲ့ Scene ပဲ ဆက်ထုတ်နိုင်ပါတယ်။ အသံတစ်မျိုးတည်း၊ စာတန်းထိုးမှာ ပြောသူနာမည် မပြတာ၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
     </div>
 
     <div class="install-card" id="installCard">
@@ -930,7 +936,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       </div>
     </div>
     <div class="set-row">
-      <div class="set-text"><b>Render ပုံမှန် ဆက်တင်</b><span>Smooth 720p · 30 FPS — မထစ်အောင် အကြံပြုထားပါတယ်။ အဆင့် ၅ မှာ ပြောင်းနိုင်ပါတယ်။</span></div>
+      <div class="set-text"><b>Render ပုံမှန် ဆက်တင်</b><span>Smooth 720p · 30 FPS — Frame လွတ်များရင် Render တုန်း 24 → 20 FPS အလိုအလျောက် ချပါမယ်။ အဆင့် ၅ မှာ ပြောင်းနိုင်ပါတယ်။</span></div>
       <button class="btn small" type="button" data-goto="p-render">Render သို့ →</button>
     </div>
     <div class="set-row">
@@ -943,7 +949,11 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <label class="check" style="flex:0 0 auto"><input type="checkbox" class="remember-keys" checked><span>မှတ်ထားမယ်</span></label>
       <button class="btn small danger clear-keys" type="button">Key အားလုံး ဖျက်မယ်</button>
     </div>
-    <h3 style="margin:22px 0 8px">v1.8.1 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <h3 style="margin:22px 0 8px">v1.9.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <ul class="changelog">
+      <li><b>Render ချောမွေ့မှု (v1.9.0)</b> — (၁) Render မစခင် AudioContext Resume ကို စောင့်ပြီး Frame အချိန်ကို အသံနာရီ တစ်လုံးတည်း (Output Timestamp + Latency) နဲ့ တွက်ပါတယ်၊ Wall Clock နဲ့ နှစ်လုံး မချိန်တော့ပါ။ (၂) Scene မပြောင်းခင် နောက် Ping-Pong ရုပ်ကို 0.25 စက္ကန့် ကြိုဖွင့်ထားပြီး Seek ကြာချိန်အစစ်ကို တိုင်းပြီး Lead ကို ညှိလို့ ပြောင်းချိန် ရုပ်ရပ်တာ လျော့ပါတယ်။ (၃) Wake Lock နဲ့ မျက်နှာပြင် မအိပ်အောင် ကြိုးစားပြီး App နောက်ကွယ်ရောက်ရင် Timer နဲ့ ဆက်ဆွဲကာ ပြန်လာရင် အလိုအလျောက် ပြန်ညှိပြီး နောက်ကွယ်ကြာချိန်ကို ပြပါတယ်။ (၄) Frame လွတ်/ပုံဆွဲကြာချိန် များရင် Render တုန်းမှာပဲ FPS 30 → 24 → 20 အလိုအလျောက် ချပြီး Blur Refresh၊ Bitrate နဲ့ Preview အရွယ်ကို လျှော့ပါတယ်။ (၅) စစ်ဆေးချက်မှာ Freeze ကြာချိန်၊ ပုံထပ် Frame %၊ ပုံဆွဲကြာချိန် ပျမ်းမျှ/အများဆုံး၊ နောက်ဆုံး FPS နဲ့ Seek Lead ကို အမှန်ပြပါတယ်။ (၆) မူရင်းအသံ တိုးတိုး (Duck) / ပုံမှန် (Keep) ထားရင်လည်း Ping-Pong သုံးနိုင်ပြီး မရရင် Log မှာ သတိပေးပါမယ်။ Loop Scene မှာ Slow Zoom ကို ဆက်တိုက် ရွေ့ထားလို့ Loop အကူးမှာ ခုန်မသွားပါ။ <b>အသံတွေ ပြန်ထုတ်စရာ မလိုပါ။</b></li>
+    </ul>
+    <h3 style="margin:22px 0 8px">v1.8.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
     <ul class="changelog">
       <li><b>အသံ-ရုပ် ဟန်ချက်လွဲတာ ပြင်ပြီး</b> — အရင်က ရုပ်နှုန်း (playbackRate) ကို 1.5 ဆ အထိပဲ တင်လို့ရလို့ ရုပ်အပိုင်းရှည်တဲ့ Scene တွေမှာ ရုပ်နောက်ကျမှုက Scene တိုင်း စုလာပြီး ၄ မိနစ် Render ရဲ့ နောက်ဆုံးတစ်ဝက်မှာ အသံစောဝင်၊ ရုပ်နောက်ကျသွားတာပါ။ အခုဆို (၁) Scene ပြောင်းတိုင်း ရုပ်ကို သတ်မှတ်စချိန်ဆီ ပြန်ညှိပါမယ် (Ping-Pong ပြောင်းတာ (သို့) လွဲချိန် 0.3 စက္ကန့်ထက် များရင် Seek လုပ်တာ)၊ (၂) ရုပ်အပိုင်းက အသံထက် 1.5 ဆ ထက် ရှည်ရင် အသံ×1.5 အထိ ဖြတ်ပြပြီး Log မှာ ဘယ် Scene တွေ ဖြတ်ပြလဲ ပြပါမယ်၊ (၃) Render လုပ်နေတုန်း Frame တိုင်းမှာ လွဲချိန်စစ်ပြီး နည်းနည်းလွဲရင် နှုန်းညှိ၊ 0.3 စက္ကန့်ထက် လွဲရင် အလိုအလျောက် ပြန်ညှိ (Seek) ပါမယ်၊ (၄) Render ပြီးရင် <b>အများဆုံး လွဲချိန်</b> နဲ့ ပြန်ညှိတဲ့ အကြိမ်ရေကို Log နဲ့ စစ်ဆေးချက်မှာ ပြပေးပါမယ်။ <b>အသံတွေ ပြန်ထုတ်စရာ မလိုပါ</b> — ရှိပြီးသား အသံတွေနဲ့ပဲ ပြန် Render ထုတ်ရုံပါ။ Edge TTS (Token v2)၊ အသံတစ်မျိုးတည်း၊ စာတန်းထိုးမှာ ပြောသူနာမည် မပြတာ၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</li>
     </ul>
@@ -1003,7 +1013,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <div class="btnrow"><button class="btn primary" type="button" data-goto="p-upload">ကားတင်ရန် ပြန်သွားမယ်</button></div>
   </section>
 
-  <footer>ရွှေမြန်မာ Recap Studio v1.8.1 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
+  <footer>ရွှေမြန်မာ Recap Studio v1.9.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
   ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — AI သုံးရင် Frame ပုံ / ဗီဒီယိုအသေး / အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ၊ Edge TTS သုံးရင် အသံထုတ်မယ့် စာသားကိုပဲ Microsoft ဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
 </div>
 
@@ -1056,7 +1066,7 @@ var S={
   characters:[],subtitleCues:[],subtitleSpeaker:false,lastScriptStyle:"story",
   cancel:{analyze:false,script:false,tts:false,render:false},
   abort:{script:null,tts:null},
-  audioCtx:null,origSource:null,rendering:false,analyzing:false
+  audioCtx:null,origSource:null,origSource2:null,rendering:false,analyzing:false
 };
 var workVideo=$("#workVideo"),workVideo2=$("#workVideo2"),preview=$("#preview");
 
@@ -1105,7 +1115,7 @@ function gotoPanel(id){
   });
   var nameEl=$("#stepName"),countEl=$("#stepCount");
   if(nameEl)nameEl.textContent=STEP_NAMES[id]||"";
-  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.8.1";
+  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.9.0";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$("#tabs button").forEach(function(b){b.addEventListener("click",function(){gotoPanel(b.dataset.panel)})});
@@ -1865,19 +1875,53 @@ function sceneEstDur(sc){return Math.max(2.5,(sc.text||"").length/CPS)}
 function sceneDur(sc){return sc.audioDur>0?sc.audioDur+0.25:sceneEstDur(sc)+0.25}
 
 /* ================= analyze ================= */
+/* Resolves with the measured seek time in ms (or -1 on timeout/error)
+   so the render engine can adapt its seek lead to this phone. */
 function seekVideo(v,t,timeoutMs){
   return new Promise(function(resolve){
-    var done=false;
-    function finish(){if(done)return;done=true;v.removeEventListener("seeked",finish);resolve()}
-    v.addEventListener("seeked",finish);
-    try{v.currentTime=Math.min(Math.max(0,t),Math.max(0,(v.duration||t)-0.05))}catch(e){finish();return}
-    setTimeout(finish,timeoutMs||4000);
+    var done=false,t0=performance.now();
+    function finish(ok){if(done)return;done=true;v.removeEventListener("seeked",onSeeked);
+      resolve(ok?performance.now()-t0:-1)}
+    function onSeeked(){finish(true)}
+    v.addEventListener("seeked",onSeeked);
+    try{v.currentTime=Math.min(Math.max(0,t),Math.max(0,(v.duration||t)-0.05))}catch(e){finish(false);return}
+    setTimeout(function(){finish(false)},timeoutMs||4000);
   });
 }
 function ensureAudioCtx(){
   if(!S.audioCtx){var AC=window.AudioContext||window.webkitAudioContext;if(AC)S.audioCtx=new AC()}
-  if(S.audioCtx&&S.audioCtx.state==="suspended")S.audioCtx.resume();
+  if(S.audioCtx&&S.audioCtx.state!=="running"&&S.audioCtx.resume)S.audioCtx.resume().catch(function(){});
   return S.audioCtx;
+}
+/* Await the resume: scheduling narration on a suspended context and
+   timing frames from performance.now() is how picture and voice used
+   to start on two different clocks. */
+async function ensureAudioCtxRunning(){
+  var ctx=ensureAudioCtx();
+  if(ctx&&ctx.state!=="running"&&ctx.resume){
+    try{await Promise.race([ctx.resume(),
+      new Promise(function(r){setTimeout(r,2000)})])}catch(e){}
+  }
+  return ctx;
+}
+/* The one render clock (v1.9.0): timeline seconds since t0, derived
+   from the audio context via getOutputTimestamp() + output latency
+   (the sample timeline the recorder hears), never from a separate
+   wall clock that can drift or stall while audio keeps playing. */
+function audioClockElapsed(ctx,t0){
+  try{
+    if(ctx.getOutputTimestamp){
+      var ts=ctx.getOutputTimestamp();
+      if(ts&&ts.contextTime>0&&ts.outputTimestamp>0){
+        var lat=Math.min(0.25,ctx.outputLatency||ctx.baseLatency||0);
+        return ts.contextTime+(performance.now()-ts.outputTimestamp)/1000+lat-t0;
+      }
+    }
+  }catch(e){}
+  return ctx.currentTime-t0;
+}
+function audioLatencyMs(ctx){
+  try{return Math.round(Math.min(0.25,ctx.outputLatency||ctx.baseLatency||0)*1000)}catch(e){return 0}
 }
 $("#analyzeBtn").addEventListener("click",analyze);
 $$("#prog-analyze .cancel").forEach(function(b){b.addEventListener("click",function(){S.cancel.analyze=true})});
@@ -4322,7 +4366,7 @@ function roundRect(ctx,x,y,w,h,r){
   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
 
-/* ================= audio/video sync (v1.8.1) =================
+/* ================= audio/video sync (v1.8.0) =================
    Narration audio is locked to the render timeline; the picture must
    follow it, never the other way round. Root cause of the old drift:
    playbackRate was clamped to [0.5, 1.5], so a source span longer than
@@ -4455,14 +4499,14 @@ async function renderVideo(){
     result=await renderOnce(R,{fps:fps,quality:quality,label:""});
     if(result&&!result.cancelled&&result.blob&&result.blob.size){
       var d=result.diag;
-      var bad=(result.diff!==null&&result.diff>0.25)||d.droppedPct>8;
-      var canRetry=!(fps<=24&&quality<=720);
+      var bad=(result.diff!==null&&result.diff>0.25)||d.droppedPct>8||(d.maxFreezeMs||0)>600;
+      var canRetry=quality>720||((d.finalFps||fps)>24&&fps>24);
       if(bad&&canRetry&&!S.cancel.render){
         logLine("#log-render","ပထမအကြိမ်မှာ Frame "+d.droppedPct.toFixed(1)+"% လွတ်သွား/ကြာချိန်လွဲလို့ Smooth 720p · 24 FPS နဲ့ အလိုအလျောက် ပြန်ထုတ်ပါမယ် (အချိန် ထပ်ကြာပါမယ် — ရပ်ချင်ရင် 'ရပ်မယ်' နှိပ်ပါ)။");
-        var retry=await renderOnce(R,{fps:24,quality:Math.min(quality,720),label:" (Smooth ပြန်ထုတ်)"});
+        var retry=await renderOnce(R,{fps:Math.min(24,d.finalFps||24),quality:Math.min(quality,720),label:" (Smooth ပြန်ထုတ်)"});
         if(retry&&retry.cancelled){result=retry}
         else if(retry&&retry.blob&&retry.blob.size){
-          var score=function(r){return r.diag.droppedPct+(r.diff||0)*40+(r.diag.maxDrift||0)*5};
+          var score=function(r){return r.diag.droppedPct+(r.diff||0)*40+(r.diag.maxDrift||0)*5+(r.diag.maxFreezeMs||0)/200};
           if(score(retry)<=score(result)){
             result=retry;
             logLine("#log-render","Smooth ပြန်ထုတ်တဲ့ ဖိုင်က ပိုချောလို့ အဲဒီဖိုင်ကို သုံးပါမယ်။");
@@ -4477,6 +4521,7 @@ async function renderVideo(){
   }catch(e){
     logLine("#log-render","Render အမှား — "+scrubErr(e&&e.message||String(e)));
   }
+  if(R._cleanupRender)R._cleanupRender();
   S.rendering=false;$("#renderBtn").disabled=false;
 
   if(!result||result.cancelled){
@@ -4508,6 +4553,15 @@ async function renderVideo(){
       (dg.driftSeeks||0)+" ကြိမ် · နှုန်းညှိ "+(dg.driftNudges||0)+" ကြိမ်"+
       (dg.trimmedScenes?" · ရုပ်ဖြတ်ပြတဲ့ Scene "+dg.trimmedScenes+" ခု":"")+
       (dg.maxDrift>0.6?" — လွဲချိန် များနေသေးရင် ဒီ Log ကို Screenshot ပို့ပေးပါ။":" — ဟန်ချက် ကောင်းပါတယ်။"));
+  if(dg.finalFps!==undefined)
+    logLine("#log-render","ချောမွေ့မှု စစ်ဆေးချက် — FPS "+dg.fps+(dg.finalFps!==dg.fps?" → "+dg.finalFps+" (အလိုအလျောက် ချထားပါတယ်)":"")+
+      " · ရုပ်ရပ်ချိန် (Freeze) အများဆုံး "+Math.round(dg.maxFreezeMs||0)+" ms · စုစုပေါင်း "+((dg.freezeTotalMs||0)/1000).toFixed(2)+
+      "s ("+(dg.freezeEvents||0)+" ကြိမ်) · ပုံထပ် Frame "+(dg.duplicatePct||0).toFixed(1)+
+      "% · ပုံဆွဲကြာချိန် ပျမ်းမျှ "+(dg.drawAvgMs||0).toFixed(1)+" ms / အများဆုံး "+Math.round(dg.drawMaxMs||0)+
+      " ms · Seek Lead "+Math.round((dg.seekLeadSec||0)*1000)+" ms"+
+      (dg.audioLatencyMs?" · အသံ Latency "+dg.audioLatencyMs+" ms":"")+
+      (dg.hiddenMs?" · App နောက်ကွယ်ရောက်ချိန် "+(dg.hiddenMs/1000).toFixed(1)+"s (အဲဒီအချိန် ထစ်နိုင်ပါတယ်)":"")+
+      ((dg.maxFreezeMs||0)>600?" — Freeze ကြာနေသေးရင် ဒီ Log ကို Screenshot ပို့ပေးပါ။":""));
   if(dg.droppedPct>8)
     logLine("#log-render","သတိ — Frame လွတ်တာ များနေသေးလို့ ထစ်နိုင်ပါတယ်။ တခြား App တွေ ပိတ်ပြီး Smooth 720p · 24 FPS နဲ့ ပြန်ထုတ်ကြည့်ပါ။");
   logLine("#log-render","အရင်ထစ်တဲ့ဖိုင်နဲ့ နှိုင်းဖို့ ဒီ Project/Video ကိုပဲ ပြန် Render ထုတ်ပြီး စစ်ကြည့်ပါနော်။");
@@ -4526,7 +4580,17 @@ function showDiag(d,diff){
     "<div><b>"+(diff===null||diff===undefined?"—":diff.toFixed(2)+"s")+"</b><span>ကြာချိန် ကွာခြားချက်</span></div>"+
     (d.maxDrift!==undefined?
       "<div><b>"+d.maxDrift.toFixed(2)+"s</b><span>အသံ-ရုပ် အများဆုံး လွဲချိန် · ပြန်ညှိ "+
-      ((d.boundaryResyncs||0)+(d.driftSeeks||0))+" ကြိမ်</span></div>":"");
+      ((d.boundaryResyncs||0)+(d.driftSeeks||0))+" ကြိမ်</span></div>":"")+
+    (d.finalFps!==undefined?
+      "<div><b>"+Math.round(d.maxFreezeMs||0)+" ms</b><span>ရုပ်ရပ်ချိန် အများဆုံး · စုစုပေါင်း "+
+      ((d.freezeTotalMs||0)/1000).toFixed(2)+"s</span></div>"+
+      "<div><b>"+(d.duplicatePct||0).toFixed(1)+"%</b><span>ပုံထပ် Frame</span></div>"+
+      "<div><b>"+(d.drawAvgMs||0).toFixed(1)+" ms</b><span>ပုံဆွဲကြာချိန် ပျမ်းမျှ · အများဆုံး "+
+      Math.round(d.drawMaxMs||0)+" ms</span></div>"+
+      "<div><b>"+d.fps+(d.finalFps!==d.fps?" → "+d.finalFps:"")+" FPS</b><span>"+
+      (d.finalFps!==d.fps?"အလိုအလျောက် ချထားပါတယ်":"FPS မချရပါ")+
+      " · Seek Lead "+Math.round((d.seekLeadSec||0)*1000)+" ms</span></div>"+
+      (d.hiddenMs?"<div><b>"+(d.hiddenMs/1000).toFixed(1)+"s</b><span>App နောက်ကွယ်ရောက်ချိန်</span></div>":""):"");
 }
 
 /* One render pass. Frames are emitted on exact fixed slots (captureStream(0)
@@ -4536,15 +4600,15 @@ function showDiag(d,diff){
    fits it to the narration) instead of jumping every few seconds. */
 async function renderOnce(R,opt){
   var timings=R.timings,total=R.total,mime=R.mime,settings=R.settings;
-  var fps=opt.fps,size=ratioSize(opt.quality),W=size.w,H=size.h;
-  var canvas=$("#renderCanvas");canvas.width=W;canvas.height=H;canvas.classList.add("on");
+  var fps=opt.fps,curFps=fps,size=ratioSize(opt.quality),W=size.w,H=size.h;
+  var canvas=$("#renderCanvas");canvas.width=W;canvas.height=H;canvas.classList.add("on","rendering");
   var ctx=canvas.getContext("2d",{alpha:false});
   var overlay=makeOverlay(W,H,settings);
   var blurMasks=makeBlurMasks(W,H,settings.masks);
   logLine("#log-render","Render ထုတ်နေတယ်"+opt.label+" — "+W+"×"+H+" · "+fps+" FPS");
   progRender.set(0,"Render ပြင်ဆင်နေတယ်…");
 
-  /* v1.8.1 sync windows: trim spans longer than audio*1.5 (logged once) */
+  /* v1.8.0 sync windows: trim spans longer than audio*1.5 (logged once) */
   var trimmedScenes=[];
   timings.forEach(function(tm,i){
     tm.win=syncWindow(tm.sc,tm.dur);
@@ -4557,11 +4621,72 @@ async function renderOnce(R,opt){
       ") ရဲ့ ရုပ်အပိုင်းက အသံထက် 1.5 ဆ ထက် ရှည်နေလို့ အသံ×1.5 အထိ ဖြတ်ပြပါမယ် — "+
       "ဒါမှ ရုပ်နောက်ကျမှု Scene တိုင်း စုမလာဘဲ အသံနဲ့ ကိုက်နေပါမယ်။ အသံကို မထိပါ။");
   }
-  var vids=[workVideo,workVideo2],activeIdx=0,preparedFor=-1,pingpong=false;
-  var curScene=0,emitted=1,dropped=0,lastSlot=0,frameCount=0;
+  var vids=[workVideo,workVideo2],activeIdx=0,preparedFor=-1,prerolledFor=-1,pingpong=false;
+  var curScene=0,emitted=0,dropped=0,frameCount=0;
   var maxGapMs=1000/fps,loops=0,boundarySeeks=0,lastProg=0;
   var maxDrift=0,lastDrift=0,driftSeeks=0,driftNudges=0,boundaryResyncs=0;
   var lastHardSeekAt=-10,lastPrepareRetryAt=-10;
+  /* v1.9.0 smoothness state */
+  var seekLeadSec=0.08,seekSamples=0;      /* adaptive, measured below */
+  var blurEvery=opt.quality>=1080?4:3;     /* load: blur refresh cadence */
+  var fpsDrops=0,winStart=0,winEmitted=0,winDropped=0,winDrawMs=0,winDrawN=0;
+  var drawTotalMs=0,drawMaxMs=0,drawN=0;
+  var dupFrames=0,lastVidTime=-1,lastVidScene=-1;
+  var freezeRunStart=-1,freezeEvents=0,freezeTotalMs=0,maxFreezeMs=0;
+  var hiddenMs=0,hiddenAt=0,wakeLock=null,wakeWarned=false;
+  var origGains=null,origLevel=settings.origMode==="duck"?0.06:0.55;
+  var actx=null,scheduleTick=null;
+  function noteSeek(ms){
+    if(!(ms>0)||ms>1500)return;
+    var sec=clamp(ms/1000,0.03,0.35);
+    seekLeadSec=seekSamples?seekLeadSec*0.6+sec*0.4:sec;
+    seekSamples++;
+  }
+  function seekLead(tm){return tm.win.rate*seekLeadSec}
+  /* idle element is parked one pre-roll before the scene start and
+     starts playing 0.25s early, so the decoder is already moving
+     when the boundary swaps to it (no freeze on the first frames) */
+  var PREROLL=0.25;
+  function prerollPos(tm){return Math.max(0,tm.win.srcStart-tm.win.rate*PREROLL)}
+  function prerollDur(tm){return Math.max(0,(tm.win.srcStart-prerollPos(tm))/Math.max(0.1,tm.win.rate))}
+  function updateOrigGains(){
+    if(!origGains||!actx)return;
+    origGains.forEach(function(g,i){
+      try{g.gain.setTargetAtTime(i===activeIdx?origLevel:0,actx.currentTime,0.03)}catch(e){}
+    });
+  }
+  async function acquireWakeLock(){
+    if(wakeLock||!navigator.wakeLock||document.hidden)return;
+    try{
+      wakeLock=await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release",function(){wakeLock=null});
+    }catch(e){
+      if(!wakeWarned){wakeWarned=true;
+        logLine("#log-render","မျက်နှာပြင် မအိပ်အောင် Wake Lock ယူမရပါ — Render တုန်း မျက်နှာပြင်ကို ကိုယ်တိုင် ဖွင့်ထားပေးပါ။");}
+    }
+  }
+  function onVisibility(){
+    if(document.hidden){
+      hiddenAt=performance.now();
+    }else{
+      if(hiddenAt){
+        var away=performance.now()-hiddenAt;hiddenAt=0;hiddenMs+=away;
+        if(away>800)logLine("#log-render","App နောက်ကွယ် "+(away/1000).toFixed(1)+
+          "s ရောက်သွားပါတယ် — အဲဒီအချိန်မှာ Frame ထစ်နိုင်ပြီး အခု အသံနဲ့ ပြန်ညှိပါမယ်။");
+        lastHardSeekAt=-10; /* allow an immediate resync seek */
+      }
+      acquireWakeLock();
+    }
+    if(scheduleTick)scheduleTick();
+  }
+  document.addEventListener("visibilitychange",onVisibility);
+  acquireWakeLock();
+  function cleanupRender(){
+    document.removeEventListener("visibilitychange",onVisibility);
+    if(wakeLock){try{wakeLock.release()}catch(e){}wakeLock=null}
+    canvas.classList.remove("rendering");
+  }
+  R._cleanupRender=cleanupRender;
   function rateFor(tm){return tm.win.rate}
   function continuous(i){
     if(i<=0)return false;
@@ -4581,22 +4706,39 @@ async function renderOnce(R,opt){
     if(!pingpong)return;
     for(var j=curScene+1;j<timings.length;j++){
       if(continuous(j))continue;
-      var idle=vids[1-activeIdx];
+      var idle=vids[1-activeIdx],tm=timings[j],until=tm.offset-t;
       if(preparedFor===j){
-        /* prepared seek missed / drifted: retry once while there is
-           still time before the boundary */
-        if(timings[j].offset-t<2&&t-lastPrepareRetryAt>0.8&&!idle.seeking&&
-           Math.abs(idle.currentTime-timings[j].win.srcStart)>SYNC_SEEK_DRIFT){
+        if(prerolledFor===j)return;
+        if(until<=prerollDur(tm)+0.02){
+          /* pre-roll: start the idle decoder early so it is already
+             moving at the boundary instead of freezing on frame one */
+          prerolledFor=j;
+          idle.playbackRate=rateFor(tm);
+          idle.play().catch(function(){});
+          return;
+        }
+        /* prepared seek missed / drifted: retry while there is still
+           time before the pre-roll point */
+        if(until<2&&t-lastPrepareRetryAt>0.8&&!idle.seeking&&
+           Math.abs(idle.currentTime-prerollPos(tm))>SYNC_SEEK_DRIFT){
           lastPrepareRetryAt=t;
-          idle.pause();idle.playbackRate=rateFor(timings[j]);
-          seekVideo(idle,timings[j].win.srcStart,2000);
+          idle.pause();idle.playbackRate=rateFor(tm);
+          seekVideo(idle,prerollPos(tm),2000).then(noteSeek);
         }
         return;
       }
-      if(timings[j].offset-t<3){
-        preparedFor=j;
-        idle.pause();idle.playbackRate=rateFor(timings[j]);
-        seekVideo(idle,timings[j].win.srcStart,2500);
+      if(until<3){
+        preparedFor=j;prerolledFor=-1;
+        idle.pause();idle.playbackRate=rateFor(tm);
+        if(until<=prerollDur(tm)+0.05){
+          /* scene too short to park first: seek straight to the start
+             (plus measured lead) and play now */
+          prerolledFor=j;
+          seekVideo(idle,tm.win.srcStart+seekLead(tm),2000).then(function(ms){
+            noteSeek(ms);idle.play().catch(function(){})});
+        }else{
+          seekVideo(idle,prerollPos(tm),2500).then(noteSeek);
+        }
       }
       return;
     }
@@ -4607,15 +4749,16 @@ async function renderOnce(R,opt){
     var tm=timings[idx];
     if(pingpong&&idx>0&&!continuous(idx)&&preparedFor===idx){
       vids[activeIdx].pause();
-      activeIdx=1-activeIdx;preparedFor=-1;
+      activeIdx=1-activeIdx;preparedFor=-1;prerolledFor=-1;
+      updateOrigGains();
       var v=activeVid();
       var drift=v.currentTime-tm.win.srcStart;
       noteDrift(drift);
       if(Math.abs(drift)>SYNC_SEEK_DRIFT&&!v.seeking){
         /* scene-boundary resync: prepared element is off target */
         boundaryResyncs++;boundarySeeks++;lastHardSeekAt=t;
-        seekVideo(v,tm.win.srcStart+tm.win.rate*0.08,1500)
-          .then(function(){v.play().catch(function(){})});
+        seekVideo(v,tm.win.srcStart+seekLead(tm),1500)
+          .then(function(ms){noteSeek(ms);v.play().catch(function(){})});
       }
       v.playbackRate=rateFor(tm);v.play().catch(function(){});
     }else{
@@ -4626,8 +4769,8 @@ async function renderOnce(R,opt){
         /* scene-boundary resync: never carry lag into the next scene */
         boundaryResyncs++;boundarySeeks++;lastHardSeekAt=t;
         v2.playbackRate=rateFor(tm);
-        seekVideo(v2,tm.win.srcStart+tm.win.rate*0.08,1500)
-          .then(function(){v2.play().catch(function(){})});
+        seekVideo(v2,tm.win.srcStart+seekLead(tm),1500)
+          .then(function(ms){noteSeek(ms);v2.play().catch(function(){})});
       }else{
         v2.playbackRate=syncCorrection(tm.win,drift2).rate;
         if(v2.paused)v2.play().catch(function(){});
@@ -4647,9 +4790,9 @@ async function renderOnce(R,opt){
     if(fix.action==="seek"){
       if(t-lastHardSeekAt<0.6&&Math.abs(drift)<=1)return;
       lastHardSeekAt=t;driftSeeks++;
-      var target=syncExpected(tm.win,sceneElapsed)+tm.win.rate*0.08;
+      var target=syncExpected(tm.win,sceneElapsed)+seekLead(tm);
       target=clamp(target,tm.win.srcStart,Math.max(tm.win.srcStart,tm.win.srcEnd-0.05));
-      seekVideo(v,target,1200).then(function(){v.play().catch(function(){})});
+      seekVideo(v,target,1200).then(function(ms){noteSeek(ms);v.play().catch(function(){})});
       v.playbackRate=tm.win.rate;
     }else{
       if(fix.action==="nudge"&&Math.abs(v.playbackRate-fix.rate)>0.02)driftNudges++;
@@ -4669,19 +4812,23 @@ async function renderOnce(R,opt){
       if(tm.win.looping&&v.readyState>=2&&!v.seeking&&
          v.currentTime>=tm.win.srcEnd-0.05&&sceneElapsed<tm.dur-0.6){
         loops++;
-        seekVideo(v,tm.win.srcStart,1200).then(function(){v.play().catch(function(){})});
+        seekVideo(v,tm.win.srcStart+seekLead(tm),1200)
+          .then(function(ms){noteSeek(ms);v.play().catch(function(){})});
       }else{
         correctDrift(v,tm,sceneElapsed,t);
       }
       if(v.paused&&v.readyState>=2)v.play().catch(function(){});
       if(v.videoWidth){
-        var zoom=1+0.05*(sceneElapsed/Math.max(1,tm.dur));
-        drawCover(ctx,v,v.videoWidth,v.videoHeight,W,H,zoom);
+        /* slow zoom on a continuous 14s in/out cycle: it never resets
+           at a scene boundary or a loop point, so looping footage
+           does not visibly jump */
+        var phase=(t%14)/14,tri=phase<0.5?phase*2:2-phase*2;
+        drawCover(ctx,v,v.videoWidth,v.videoHeight,W,H,1+0.04*tri);
       }else{
         ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
       }
     }
-    if(blurMasks.length)drawBlurMasks(ctx,blurMasks,frameCount%3===0);
+    if(blurMasks.length)drawBlurMasks(ctx,blurMasks,frameCount%blurEvery===0);
     var cardIdx=clamp(Math.floor(sceneElapsed/tm.dur*tm.cards.length),0,tm.cards.length-1);
     var key=idx+":"+cardIdx;
     if(overlay.key!==key){
@@ -4691,30 +4838,58 @@ async function renderOnce(R,opt){
     ctx.drawImage(overlay.canvas,0,0);
   }
 
-  /* pre-seek before the recorder starts — no seek waits inside the loop */
+  /* Audio first (v1.9.0): await the resume so narration and picture
+     start on the one audio clock, not on performance.now(). */
+  actx=await ensureAudioCtxRunning();
+  if(!actx){cleanupRender();throw new Error("AudioContext မရပါ — Browser က အသံစနစ် ပိတ်ထားနိုင်ပါတယ်။")}
+  if(actx.state!=="running")
+    logLine("#log-render","သတိ — အသံစနစ် (AudioContext) က "+actx.state+" ဖြစ်နေပါတယ်။ မျက်နှာပြင်ကို တစ်ချက် ထိပြီး Render ပြန်နှိပ်ရင် ပိုကောင်းပါတယ်။");
+
+  /* Original audio (duck/keep) now routes BOTH ping-pong elements
+     through their own gain (idle = 0), so scene changes stay
+     seek-free in every original-audio mode, not only when muted. */
+  var origSrcOk=[false,false];
+  if(!S.sample&&settings.origMode!=="mute"){
+    try{
+      if(!S.origSource)S.origSource=actx.createMediaElementSource(workVideo);
+      origSrcOk[0]=true;
+    }catch(e){
+      logLine("#log-render","မူရင်းအသံ ချိတ်မရပါ — မူရင်းအသံ မပါဘဲ ဆက်ထုတ်ပါမယ်။ ("+scrubErr(e.message)+")");
+    }
+    try{
+      if(!S.origSource2)S.origSource2=actx.createMediaElementSource(workVideo2);
+      origSrcOk[1]=true;
+    }catch(e){origSrcOk[1]=false}
+  }
+
+  /* pre-seek before the recorder starts — no seek waits inside the loop.
+     Both elements park at their pre-roll position (0.25s early). */
   if(!S.sample){
     workVideo.pause();workVideo.playbackRate=rateFor(timings[0]);
-    if(settings.origMode==="mute"){
-      workVideo.muted=true;workVideo2.muted=true;
-      try{
-        if(workVideo2.getAttribute("src")!==S.url)workVideo2.src=S.url;
-        pingpong=await waitCanPlay(workVideo2,3000);
-      }catch(e){pingpong=false}
-    }else{
-      workVideo.muted=false;
+    workVideo.muted=settings.origMode==="mute"||!origSrcOk[0];
+    workVideo2.muted=settings.origMode==="mute"||!origSrcOk[1];
+    workVideo.volume=1;workVideo2.volume=1;
+    try{
+      if(workVideo2.getAttribute("src")!==S.url)workVideo2.src=S.url;
+      pingpong=await waitCanPlay(workVideo2,3000);
+    }catch(e){pingpong=false}
+    if(pingpong&&settings.origMode!=="mute"&&!origSrcOk[1]){
+      pingpong=false;
+      logLine("#log-render","သတိ — မူရင်းအသံ ထားတဲ့ မုဒ်မှာ ဒုတိယရုပ်ကို အသံချိတ်မရလို့ Ping-Pong မသုံးနိုင်ပါ။ Scene ပြောင်းချိန် ရုပ် ခဏရပ်နိုင်ပါတယ် — ချောချင်ရင် မူရင်းအသံကို 'ပိတ်ထားမယ်' ရွေးပါ။");
     }
-    await seekVideo(workVideo,timings[0].win.srcStart,3000);
+    if(!pingpong&&timings.length>1)
+      logLine("#log-render","သတိ — Ping-Pong ရုပ်နှစ်ခု သုံးမရပါ။ Scene ပြောင်းတိုင်း Seek လုပ်ရလို့ ခဏရပ်နိုင်ပါတယ်။");
+    noteSeek(await seekVideo(workVideo,prerollPos(timings[0]),3000));
     await waitCanPlay(workVideo,2000);
     if(pingpong&&timings.length>1&&!continuous(1)){
       workVideo2.pause();workVideo2.playbackRate=rateFor(timings[1]);
-      await seekVideo(workVideo2,timings[1].win.srcStart,3000);
+      noteSeek(await seekVideo(workVideo2,prerollPos(timings[1]),3000));
       preparedFor=1;
     }
   }
-  if(S.cancel.render)return{cancelled:true};
+  if(S.cancel.render){cleanupRender();return{cancelled:true}}
 
-  /* audio graph — narration locked to t0 */
-  var actx=ensureAudioCtx();
+  /* audio graph — narration locked to t0 on the audio clock */
   var dest=actx.createMediaStreamDestination();
   var master=actx.createGain();master.gain.value=0.95;
   var tail=master;
@@ -4725,7 +4900,31 @@ async function renderOnce(R,opt){
     master.connect(comp);tail=comp;
   }
   tail.connect(dest);
-  var t0=actx.currentTime+0.3;
+
+  /* recorder first, then schedule: t0 is chosen after all setup so
+     narration can never start before the recorder exists.
+     Bitrate is trimmed (load) — encoder overload was a stutter cause. */
+  var stream=canvas.captureStream(0);
+  var vtrack=stream.getVideoTracks()[0];
+  var manual=!!(vtrack&&typeof vtrack.requestFrame==="function");
+  if(!manual){
+    stream=canvas.captureStream(fps);
+    vtrack=stream.getVideoTracks()[0];
+  }
+  dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
+  var chunks=[],recorder;
+  var vbps=Math.round((opt.quality>=1080?8000000:opt.quality>=720?4500000:2500000)*
+    clamp(fps/30,0.67,1));
+  try{
+    recorder=new MediaRecorder(stream,mime.mime?
+      {mimeType:mime.mime,videoBitsPerSecond:vbps,audioBitsPerSecond:128000}:undefined);
+  }catch(e){
+    recorder=new MediaRecorder(stream);
+  }
+  recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  var stopped=new Promise(function(res){recorder.onstop=res});
+
+  var t0=actx.currentTime+0.5;
   var sources=[];
   timings.forEach(function(tm){
     if(tm.sc.audioBuf){
@@ -4763,101 +4962,165 @@ async function renderOnce(R,opt){
     });
     logLine("#log-render","နမူနာအတွက် နောက်ခံတေးသံကို Browser က ဖန်တီးပေးထားပါတယ်။");
   }
-  var origGain=null;
-  if(!S.sample&&settings.origMode!=="mute"){
-    try{
-      if(!S.origSource)S.origSource=actx.createMediaElementSource(workVideo);
-      origGain=actx.createGain();
-      origGain.gain.value=settings.origMode==="duck"?0.06:0.55;
-      S.origSource.connect(origGain);origGain.connect(master);
-    }catch(e){
-      logLine("#log-render","မူရင်းအသံ ချိတ်မရပါ — အသံမပါဘဲ ဆက်ထုတ်ပါမယ်။ ("+scrubErr(e.message)+")");
+  if(!S.sample&&settings.origMode!=="mute"&&origSrcOk[0]){
+    origGains=[actx.createGain(),actx.createGain()];
+    origGains[0].gain.value=origLevel;
+    origGains[1].gain.value=0;
+    try{S.origSource.connect(origGains[0]);origGains[0].connect(master)}catch(e){}
+    if(origSrcOk[1]){
+      try{S.origSource2.connect(origGains[1]);origGains[1].connect(master)}catch(e){}
+    }
+  }
+  function disconnectOrig(){
+    if(!origGains)return;
+    try{S.origSource.disconnect(origGains[0])}catch(e){}
+    try{S.origSource2.disconnect(origGains[1])}catch(e){}
+    origGains.forEach(function(g){try{g.disconnect()}catch(e){}});
+    origGains=null;
+  }
+  async function waitAudioClock(until){
+    var wallDeadline=performance.now()+3500;
+    while(actx.currentTime<until&&!S.cancel.render&&performance.now()<wallDeadline){
+      await new Promise(function(r){
+        setTimeout(r,clamp((until-actx.currentTime)*1000,1,50))});
     }
   }
 
-  /* recorder — manual fixed-slot capture when the browser supports it */
-  var stream=canvas.captureStream(0);
-  var vtrack=stream.getVideoTracks()[0];
-  var manual=!!(vtrack&&typeof vtrack.requestFrame==="function");
-  if(!manual){
-    stream=canvas.captureStream(fps);
-    vtrack=stream.getVideoTracks()[0];
+  /* pre-roll the first scene too: decoder already moving at t0 */
+  if(!S.sample){
+    await waitAudioClock(t0-prerollDur(timings[0]));
+    if(!S.cancel.render)activeVid().play().catch(function(){});
   }
-  dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
-  var chunks=[],recorder;
-  var vbps=opt.quality>=1080?10000000:opt.quality>=720?6000000:3500000;
-  try{
-    recorder=new MediaRecorder(stream,mime.mime?
-      {mimeType:mime.mime,videoBitsPerSecond:vbps,audioBitsPerSecond:160000}:undefined);
-  }catch(e){
-    recorder=new MediaRecorder(stream);
-  }
-  recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-  var stopped=new Promise(function(res){recorder.onstop=res});
-
+  await waitAudioClock(t0);
   drawFrame(0);
-  var startAtPerf=performance.now()+(t0-actx.currentTime)*1000;
-  await new Promise(function(r){
-    setTimeout(r,Math.max(0,startAtPerf-performance.now()));
-  });
   if(S.cancel.render){
     sources.forEach(function(s){try{s.stop()}catch(e){}});
-    if(origGain){try{S.origSource.disconnect(origGain)}catch(e){}try{origGain.disconnect()}catch(e){}}
+    disconnectOrig();
     try{master.disconnect()}catch(e){}
+    cleanupRender();
     return{cancelled:true};
   }
   recorder.start(1000);
-  if(!S.sample)activeVid().play().catch(function(){});
-  if(manual)vtrack.requestFrame();
+  var startWall=performance.now();
 
   await new Promise(function(resolve){
-    var deadline=startAtPerf+(total+2)*1000;
+    var done=false,rafId=null,timerId=null;
+    var nextFrameAt=0,lastEmitAt=-1;
+    scheduleTick=function(){
+      if(done)return;
+      if(rafId!==null)cancelAnimationFrame(rafId);
+      if(timerId!==null)clearTimeout(timerId);
+      rafId=timerId=null;
+      /* rAF stops while hidden; a timer keeps some frames flowing
+         and the audio clock keeps elapsed honest either way */
+      if(document.hidden)timerId=setTimeout(tick,Math.max(16,1000/curFps));
+      else rafId=requestAnimationFrame(tick);
+    };
+    function closeFreeze(endAt){
+      if(freezeRunStart<0)return;
+      var durMs=(endAt-freezeRunStart)*1000;
+      if(durMs>=200){
+        freezeEvents++;freezeTotalMs+=durMs;
+        if(durMs>maxFreezeMs)maxFreezeMs=durMs;
+      }
+      freezeRunStart=-1;
+    }
     function tick(){
+      if(done)return;
+      rafId=timerId=null;
       var now=performance.now();
-      var elapsed=(now-startAtPerf)/1000;
-      if(S.cancel.render||elapsed>=total+0.1||now>deadline){resolve();return}
-      var slot=Math.floor(Math.min(elapsed,total)*fps);
-      if(slot>lastSlot){
-        var gapSlots=slot-lastSlot;
-        dropped+=gapSlots-1;
-        if(gapSlots*1000/fps>maxGapMs)maxGapMs=gapSlots*1000/fps;
-        lastSlot=slot;
-        drawFrame(slot/fps);
+      var elapsed=audioClockElapsed(actx,t0);
+      var awayMs=hiddenMs+(hiddenAt?now-hiddenAt:0);
+      var deadline=startWall+(total+8)*1000+Math.min(awayMs,120000);
+      if(S.cancel.render||elapsed>=total+0.05||now>deadline){
+        closeFreeze(lastEmitAt>=0?lastEmitAt:elapsed);
+        done=true;scheduleTick=null;resolve();return;
+      }
+      /* auto FPS drop 30 -> 24 -> 20 when this phone cannot keep up:
+         judged on dropped frames and measured draw time, in-pass,
+         instead of re-rendering the whole video afterwards */
+      if(elapsed-winStart>=2&&elapsed>1){
+        var winExpected=winEmitted+winDropped;
+        var winDropPct=winExpected?100*winDropped/winExpected:0;
+        var winDrawAvg=winDrawN?winDrawMs/winDrawN:0;
+        if(curFps>20&&(winDropPct>8||winDrawAvg>0.85*1000/curFps)){
+          var newFps=curFps>24?24:20;
+          logLine("#log-render","ဖုန်းဝန်များနေလို့ FPS ကို "+curFps+" → "+newFps+
+            " အလိုအလျောက် ချလိုက်ပါတယ် (Frame လွတ် "+winDropPct.toFixed(1)+
+            "% · ပုံဆွဲ ပျမ်းမျှ "+winDrawAvg.toFixed(1)+" ms) — ဒါမှ ဆက်ပြီး မထစ်ဘဲ ချောပါမယ်။");
+          curFps=newFps;fpsDrops++;
+          blurEvery=curFps<=20?10:6;
+          nextFrameAt=elapsed+1/curFps;
+        }
+        winStart=elapsed;winEmitted=0;winDropped=0;winDrawMs=0;winDrawN=0;
+      }
+      if(elapsed>=nextFrameAt){
+        var missed=Math.max(0,Math.floor((elapsed-nextFrameAt)*curFps+0.001));
+        dropped+=missed;winDropped+=missed;
+        if(lastEmitAt>=0&&(elapsed-lastEmitAt)*1000>maxGapMs)
+          maxGapMs=(elapsed-lastEmitAt)*1000;
+        var drawT0=performance.now();
+        drawFrame(clamp(elapsed,0,total));
         if(manual)vtrack.requestFrame();
-        emitted++;frameCount++;
+        var drawMs=performance.now()-drawT0;
+        drawTotalMs+=drawMs;drawN++;winDrawMs+=drawMs;winDrawN++;
+        if(drawMs>drawMaxMs)drawMaxMs=drawMs;
+        if(!S.sample){
+          var vt=activeVid().currentTime;
+          if(emitted>0&&curScene===lastVidScene&&Math.abs(vt-lastVidTime)<0.001){
+            dupFrames++;
+            if(freezeRunStart<0)freezeRunStart=lastEmitAt;
+          }else{
+            closeFreeze(lastEmitAt>=0?lastEmitAt:elapsed);
+          }
+          lastVidTime=vt;lastVidScene=curScene;
+        }
+        emitted++;winEmitted++;frameCount++;
+        lastEmitAt=elapsed;
+        nextFrameAt+=(missed+1)/curFps;
+        if(nextFrameAt<=elapsed)nextFrameAt=elapsed+1/curFps;
       }
       if(now-lastProg>250){
         lastProg=now;
         progRender.set(clamp(elapsed/total*100,0,100),
-          "Scene "+(curScene+1)+"/"+timings.length+" · "+fmt(elapsed)+" / "+fmt(total)+
+          "Scene "+(curScene+1)+"/"+timings.length+" · "+fmt(Math.max(0,elapsed))+" / "+fmt(total)+
+          (curFps!==fps?" · "+curFps+" FPS":"")+
           (S.sample?"":" · အသံ-ရုပ် လွဲ "+Math.abs(lastDrift).toFixed(2)+"s")+opt.label);
       }
-      requestAnimationFrame(tick);
+      scheduleTick();
     }
-    requestAnimationFrame(tick);
+    scheduleTick();
   });
 
   var cancelled=S.cancel.render;
   try{if(recorder.state!=="inactive")recorder.stop()}catch(e){}
   await stopped;
   sources.forEach(function(s){try{s.stop()}catch(e){}});
-  if(origGain){try{S.origSource.disconnect(origGain)}catch(e){}try{origGain.disconnect()}catch(e){}}
+  disconnectOrig();
   try{master.disconnect()}catch(e){}
   if(!S.sample){
     workVideo.pause();workVideo2.pause();
     workVideo.muted=true;workVideo2.muted=true;
     workVideo.playbackRate=1;workVideo2.playbackRate=1;
   }
+  cleanupRender();
   if(cancelled)return{cancelled:true};
   var blob=new Blob(chunks,{type:mime.mime?mime.mime.split(";")[0]:"video/webm"});
   var url=blob.size?URL.createObjectURL(blob):null;
   var measured=url?await probeDuration(url):null;
-  var diag={fps:fps,quality:opt.quality,width:W,height:H,emitted:emitted,
+  var diag={fps:fps,finalFps:curFps,fpsDrops:fpsDrops,quality:opt.quality,width:W,height:H,emitted:emitted,
     dropped:dropped,droppedPct:100*dropped/Math.max(1,emitted+dropped),
     maxGapMs:Math.round(maxGapMs),effFps:emitted/Math.max(0.1,total),
-    manual:manual,loops:loops,boundarySeeks:boundarySeeks,
+    manual:manual,loops:loops,boundarySeeks:boundarySeeks,pingpong:pingpong,
     maxDrift:maxDrift,driftSeeks:driftSeeks,driftNudges:driftNudges,
-    boundaryResyncs:boundaryResyncs,trimmedScenes:trimmedScenes.length};
+    boundaryResyncs:boundaryResyncs,trimmedScenes:trimmedScenes.length,
+    dupFrames:dupFrames,duplicatePct:100*dupFrames/Math.max(1,emitted),
+    freezeEvents:freezeEvents,freezeTotalMs:Math.round(freezeTotalMs),
+    maxFreezeMs:Math.round(maxFreezeMs),
+    drawAvgMs:drawN?drawTotalMs/drawN:0,drawMaxMs:drawMaxMs,
+    seekLeadSec:seekLeadSec,audioLatencyMs:audioLatencyMs(actx),
+    hiddenMs:Math.round(hiddenMs+(hiddenAt?performance.now()-hiddenAt:0)),
+    videoBitrate:vbps};
   return{blob:blob,url:url,measured:measured,
     diff:measured?Math.abs(measured-total):null,diag:diag};
 }
@@ -4890,7 +5153,10 @@ function renderOutputs(){
       (o.diag?'<br>Frame — ပစ်မှတ် '+o.diag.fps+' FPS · ထုတ်ပြီး '+o.diag.emitted+
         ' · လွတ် '+o.diag.droppedPct.toFixed(1)+'% · အများဆုံး ကွာဟချက် '+o.diag.maxGapMs+' ms':'')+
       (o.diag&&o.diag.maxDrift!==undefined?'<br>အသံ-ရုပ် — အများဆုံး လွဲချိန် '+o.diag.maxDrift.toFixed(2)+
-        's · ပြန်ညှိ '+((o.diag.boundaryResyncs||0)+(o.diag.driftSeeks||0))+' ကြိမ်':'')+'</div>'+
+        's · ပြန်ညှိ '+((o.diag.boundaryResyncs||0)+(o.diag.driftSeeks||0))+' ကြိမ်':'')+
+      (o.diag&&o.diag.finalFps!==undefined?'<br>ချောမွေ့မှု — Freeze အများဆုံး '+Math.round(o.diag.maxFreezeMs||0)+
+        ' ms · ပုံထပ် '+(o.diag.duplicatePct||0).toFixed(1)+'% · ပုံဆွဲ ပျမ်းမျှ '+(o.diag.drawAvgMs||0).toFixed(1)+
+        ' ms · FPS '+o.diag.fps+(o.diag.finalFps!==o.diag.fps?' → '+o.diag.finalFps:''):'')+'</div>'+
       '<div class="btnrow" style="margin:6px 0 0"><a class="btn primary small" href="'+o.url+'" download="'+esc(o.name)+'">ဒေါင်းလုဒ် လုပ်မယ်</a></div></div>';
   }).join("");
 }
@@ -4969,7 +5235,7 @@ $("#exportScript").addEventListener("click",function(){
 function timelineData(){
   var cursor=0;
   return{
-    app:"Shwe Myanmar Recap Studio",version:2,appVersion:"1.7.1",exportedAt:new Date().toISOString(),
+    app:"Shwe Myanmar Recap Studio",version:2,appVersion:"1.9.0",exportedAt:new Date().toISOString(),
     title:$("#titleInput").value,description:$("#descInput").value,hashtags:$("#tagsInput").value,
     source:S.sample?{sample:true}:{name:S.file?S.file.name:"",duration:S.duration,width:S.width,height:S.height},
     rights:{owner:$("#rightsOwner").value,license:$("#rightsLicense").value,notes:$("#rightsNotes").value,
