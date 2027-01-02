@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>ရွှေမြန်မာ Recap Studio v1.9.0</title>
+<title>ရွှေမြန်မာ Recap Studio v1.10.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -415,7 +415,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
   <div class="appbar-in">
     <div class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-film"/></svg></div>
     <div class="brand-text"><b>ရွှေမြန်မာ Recap Studio</b><span>မြန်မာ Movie Recap ဖန်တီးရန်</span></div>
-    <span class="version-badge">v1.9.0</span>
+    <span class="version-badge">v1.10.0</span>
     <button class="icon-btn" type="button" data-install-open aria-label="ဖုန်းထဲ Install လုပ်ရန်" title="ဖုန်းထဲ Install လုပ်ရန်"><svg class="ic"><use href="#i-install"/></svg></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="အလင်း/အမှောင် ပြောင်းရန်"><svg class="ic"><use href="#i-theme"/></svg></button>
     <button class="icon-btn" type="button" data-goto="p-settings" aria-label="ဆက်တင်"><svg class="ic"><use href="#i-gear"/></svg></button>
@@ -423,7 +423,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
 </header>
 <div class="wrap">
   <div class="intro">
-    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.9.0</span></h1>
+    <h1>ရွှေမြန်မာ <span class="gold">Recap Studio</span> <span class="version-badge" style="vertical-align:middle">v1.10.0</span></h1>
     <p>ဗီဒီယိုတင် → ဆန်းစစ် → မြန်မာ Script ဖန်တီး → အသံထုတ် → နောက်ဆုံးဗီဒီယို Render ထုတ်တာအထိ ဒီနေရာမှာပဲ တိုက်ရိုက် Run လို့ရပါတယ်။ ဆန်းစစ်တာနဲ့ Render ထုတ်တာကို သင့်ဖုန်း/ကွန်ပျူတာ Browser ထဲမှာပဲ လုပ်ပါတယ်။ AI Key သုံးရင်တော့ Frame ပုံတွေ (ဗီဒီယိုအသေးဆိုရင် ဖိုင်ကိုယ်တိုင်၊ ဇာတ်ကောင်စကားပြောဆိုရင် မူရင်းအသံအပိုင်းတွေ) ကို သင်ရွေးတဲ့ Gemini/Claude ဆီ တိုက်ရိုက်ပို့ပါတယ်။ အခမဲ့ Edge TTS သုံးရင် အသံထုတ်မယ့် မြန်မာစာသားကိုပဲ Microsoft ဆီ ပို့ပါတယ် (ဗီဒီယိုဖိုင် မပို့ပါ)။</p>
     <div class="flow">
       <span><b>၁</b> ကားတင်</span><span><b>၂</b> ဆန်းစစ်</span><span><b>၃</b> Script</span>
@@ -433,8 +433,9 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <button class="btn primary" type="button" data-install-open><svg class="ic"><use href="#i-install"/></svg>ဖုန်းထဲ Install လုပ်ရန် — နည်းလမ်းကြည့်မယ်</button>
     </div>
     <details class="whatsnew">
-      <summary>v1.9.0 မှာ အသစ်ပါတာများ</summary>
+      <summary>v1.10.0 မှာ အသစ်ပါတာများ</summary>
       <ul>
+        <li><b>အစပိုင်းပဲ ထပ်နေတာ ပြင်ပြီး (v1.10.0)</b> — AI က Scene အချိန်ကို <b>83 / "83" / "1:23" / "00:01:23.500"</b> ဘယ်ပုံစံနဲ့ ပြန်ပြန် မှန်မှန် ဖတ်ပါမယ် (အရင်က "1:23" လို စာသားဆိုရင် 0 ဖြစ်သွားပြီး အစပိုင်းပဲ အကြိမ်ကြိမ် ထပ်နေတာပါ)။ အသံအပိုင်းခွဲပြီး နားထောင်ရင်လည်း အပိုင်းအတွင်း အချိန်ကို App ကိုယ်တိုင် အတိအကျ ပေါင်းပေးပါမယ်။ Scene အချိန်တွေ ထပ်နေ/မှားနေရင် <b>အစဉ်လိုက် အလိုအလျောက် ပြန်စီ</b>ပေးပြီး Render မလုပ်ခင် <b>မူရင်း ဘယ်လောက် ဖုံးလွှမ်းလဲ (%)၊ ကျော်သွားတဲ့ အပိုင်းနဲ့ ထပ်နေတဲ့ Scene</b> ရှိရင် သတိပေးပါမယ် — မူရင်း တစ်ဝက်ကျော် ကျော်သွားရင် တစ်ခါ ရပ်ပြီး သတိပေးပါမယ်။ အသံ (TTS) ရဲ့ ရှေ့/နောက် တိတ်ဆိတ်ချိန်ကို ဖြတ်ထုတ်ပြီး Scene ကြား <b>0.25 စက္ကန့်</b> ပဲ ထားကာ Scene တိုင်း အသံအတိုးအကျယ် ညှိပေးလို့ တိတ်ဆိတ်ချိန် အများကြီး မပါတော့ပါ။ <b>အသံတွေ ပြန်ထုတ်စရာ မလိုပါ</b> — ရှိပြီးသား Project/အသံနဲ့ပဲ ပြန် Render ထုတ်ရုံပါ။ APK က <b>လက်မှတ်တစ်ခုတည်း အမြဲသုံးလို့</b> v1.9.0 ပေါ် Update တင်ရင် အဟောင်းကို ဖျက်စရာ မလိုဘဲ သိမ်းထားတာတွေ ဆက်ရှိနေပါမယ်။</li>
         <li><b>Render ပိုချောမွေ့အောင် ပြင်ပြီး (v1.9.0)</b> — အသံနာရီ တစ်လုံးတည်းနဲ့ ရုပ်ကို ချိန်ပါမယ် (AudioContext ကို အရင် Resume စောင့်ပြီး Output Timestamp/Latency နဲ့ တွက်ပါတယ်)။ Scene မပြောင်းခင် နောက်ရုပ်ကို <b>0.25 စက္ကန့် ကြိုဖွင့် (Pre-roll)</b> ထားပြီး Seek ကြာချိန်ကို တိုင်းပြီး Lead ကို အလိုအလျောက် ညှိလို့ ပြောင်းတဲ့အခါ ရုပ်ရပ်တာ လျော့ပါမယ်။ Render တုန်း <b>မျက်နှာပြင် မအိပ်အောင် (Wake Lock)</b> ကြိုးစားပြီး တခြား App သွားမိရင် ကြာချိန်ကို စစ်ဆေးချက်မှာ ပြပါမယ်။ ဖုန်းဝန်များပြီး Frame လွတ်များရင် <b>FPS ကို 30 → 24 → 20 အလိုအလျောက် ချ</b>ပြီး Blur ပြန်ဆွဲတာ၊ Bitrate နဲ့ Preview အရွယ်ကို လျှော့လို့ ထစ်တာ လျော့ပါမယ်။ ပြီးရင် <b>ရုပ်ရပ်ချိန် (Freeze)၊ ပုံထပ် Frame၊ ပုံဆွဲကြာချိန်</b> ကို အမှန်အတိုင်း ပြပေးပါမယ်။ မူရင်းအသံ တိုးတိုး/ပုံမှန် ထားရင်လည်း Ping-Pong ရုပ်နှစ်ခု သုံးနိုင်ပြီး Loop ပြတဲ့ Scene မှာ Zoom ကို ဖြည်းဖြည်း ဆက်ရွေ့ထားလို့ ခုန်မသွားပါ။ အသံတွေ ပြန်ထုတ်စရာ မလိုပါ။</li>
       </ul>
       <ul>
@@ -825,7 +826,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     </div>
     <div>
       <label class="check"><input type="checkbox" id="normalize" checked>
-        <span><b>အသံအတိုးအကျယ် ညှိမယ်</b> — Compressor နဲ့ အသံမကွဲအောင် ထိန်းမယ်</span></label>
+        <span><b>အသံအတိုးအကျယ် ညှိမယ်</b> — Scene တိုင်း အကျယ် တစ်ပြေးညီ ညှိပြီး Compressor နဲ့ အသံမကွဲအောင် ထိန်းမယ် (TTS တိတ်ဆိတ်ချိန်လည်း ဖြတ်ထုတ်ပါမယ်)</span></label>
     </div>
 
     <div class="grid3 compact3" style="margin-top:14px">
@@ -887,8 +888,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <p class="sub">အသွင်အပြင်၊ စာလုံးအရွယ်နဲ့ App အကြောင်း ဒီမှာ ပြောင်းနိုင်ပါတယ်။</p>
 
     <div class="version-hero">
-      <div><div class="v-num">v1.9.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
-      <p>v1.9.0 မှာ Render ထစ်တာ လျှော့ထားပါတယ် — အသံနာရီ တစ်လုံးတည်းနဲ့ ချိန်၊ နောက်ရုပ် 0.25 စက္ကန့် ကြိုဖွင့်၊ Seek Lead တိုင်းညှိ၊ Wake Lock နဲ့ မျက်နှာပြင် မအိပ်အောင် ထား၊ Frame လွတ်များရင် FPS 30 → 24 → 20 အလိုအလျောက် ချ၊ Blur/Bitrate/Preview ဝန်လျှော့၊ ပြီးရင် Freeze/ပုံထပ်/ပုံဆွဲကြာချိန် စစ်ဆေးချက် ပြပေးပါမယ်။ v1.8.0 မှာ ရှည် Render မှာ အသံ-ရုပ် ဟန်ချက်လွဲတာ (နောက်ဆုံးတစ်ဝက် ရုပ်နောက်ကျတာ) ကို ပြင်ထားပါတယ် — Scene ပြောင်းတိုင်း ပြန်ညှိ၊ ရုပ်ရှည်လွန်းရင် အသံ×1.5 အထိ ဖြတ်ပြ၊ Frame တိုင်း လွဲချိန်စစ်ပြီး ပြန်ညှိ၊ ပြီးရင် အများဆုံး လွဲချိန် ပြပေးပါမယ်။ v1.7.1 မှာ Edge TTS “403 Forbidden” ကို Sec-MS-GEC Token ပုံစံအသစ် (v2) နဲ့ ပြင်ထားပါတယ်။ Edge TTS ကို APK Native Bridge နဲ့ ချိတ်နိုင်ပြီး မရရင် တိတ်တိတ် Gemini မပြောင်းဘဲ ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံ မပျက်ဘဲ ကျန်တဲ့ Scene ပဲ ဆက်ထုတ်နိုင်ပါတယ်။ အသံတစ်မျိုးတည်း၊ စာတန်းထိုးမှာ ပြောသူနာမည် မပြတာ၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
+      <div><div class="v-num">v1.10.0</div><p>ရွှေမြန်မာ Recap Studio</p></div>
+      <p>v1.10.0 မှာ Scene အချိန် မှားဖတ်မိလို့ အစပိုင်းပဲ ထပ်နေတာကို ပြင်ထားပါတယ် — အချိန်ပုံစံ အမျိုးမျိုး (83 / "1:23" / "00:01:23.500") မှန်မှန် ဖတ်၊ အသံအပိုင်းခွဲချိန် အတိအကျ ပေါင်း၊ အချိန်ထပ်/မှားရင် အစဉ်လိုက် ပြန်စီ၊ Render မလုပ်ခင် မူရင်း ဖုံးလွှမ်းမှု (%) စစ်ပြီး ကျော်သွား/ထပ်နေရင် သတိပေး၊ TTS တိတ်ဆိတ်ချိန် ဖြတ်ပြီး Scene ကြား 0.25 စက္ကန့်ပဲ ထား၊ Scene တိုင်း အသံအတိုးအကျယ် ညှိပေးပါမယ်။ အသံတွေ ပြန်ထုတ်စရာ မလိုပါ။ APK လက်မှတ်တစ်ခုတည်း အမြဲသုံးလို့ Update တင်ရင် ဖျက်စရာ မလိုဘဲ သိမ်းထားတာတွေ ဆက်ရှိနေပါမယ်။ v1.9.0 မှာ Render ထစ်တာ လျှော့ထားပါတယ် — အသံနာရီ တစ်လုံးတည်းနဲ့ ချိန်၊ နောက်ရုပ် 0.25 စက္ကန့် ကြိုဖွင့်၊ Seek Lead တိုင်းညှိ၊ Wake Lock နဲ့ မျက်နှာပြင် မအိပ်အောင် ထား၊ Frame လွတ်များရင် FPS 30 → 24 → 20 အလိုအလျောက် ချ၊ Blur/Bitrate/Preview ဝန်လျှော့၊ ပြီးရင် Freeze/ပုံထပ်/ပုံဆွဲကြာချိန် စစ်ဆေးချက် ပြပေးပါမယ်။ v1.8.0 မှာ ရှည် Render မှာ အသံ-ရုပ် ဟန်ချက်လွဲတာ (နောက်ဆုံးတစ်ဝက် ရုပ်နောက်ကျတာ) ကို ပြင်ထားပါတယ် — Scene ပြောင်းတိုင်း ပြန်ညှိ၊ ရုပ်ရှည်လွန်းရင် အသံ×1.5 အထိ ဖြတ်ပြ၊ Frame တိုင်း လွဲချိန်စစ်ပြီး ပြန်ညှိ၊ ပြီးရင် အများဆုံး လွဲချိန် ပြပေးပါမယ်။ v1.7.1 မှာ Edge TTS “403 Forbidden” ကို Sec-MS-GEC Token ပုံစံအသစ် (v2) နဲ့ ပြင်ထားပါတယ်။ Edge TTS ကို APK Native Bridge နဲ့ ချိတ်နိုင်ပြီး မရရင် တိတ်တိတ် Gemini မပြောင်းဘဲ ရွေးခိုင်းပါမယ်။ ရပြီးသား အသံ မပျက်ဘဲ ကျန်တဲ့ Scene ပဲ ဆက်ထုတ်နိုင်ပါတယ်။ အသံတစ်မျိုးတည်း၊ စာတန်းထိုးမှာ ပြောသူနာမည် မပြတာ၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</p>
     </div>
 
     <div class="install-card" id="installCard">
@@ -949,6 +950,14 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
       <label class="check" style="flex:0 0 auto"><input type="checkbox" class="remember-keys" checked><span>မှတ်ထားမယ်</span></label>
       <button class="btn small danger clear-keys" type="button">Key အားလုံး ဖျက်မယ်</button>
     </div>
+    <h3 style="margin:22px 0 8px">v1.10.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
+    <ul class="changelog">
+      <li><b>Scene အချိန် မှန်မှန် ဖတ်ပြီ</b> — အရင်က AI က အချိန်ကို "1:23" လို စာသားနဲ့ ပြန်ရင် ဂဏန်းပြောင်းမရဘဲ 0 ဖြစ်သွားလို့ Scene တိုင်း အစပိုင်းကပဲ ပြန်စနေပြီး မူရင်း တစ်ဝက်ခန့် လုံးဝ မပါလာတာပါ။ အခုဆို <b>83၊ "83"၊ "1:23"၊ "00:01:23.500"</b> (မြန်မာဂဏန်းပါ) အကုန် စက္ကန့်အဖြစ် မှန်မှန် ဖတ်ပါမယ်။ Project JSON အဟောင်း ပြန်တင်ရင်လည်း အတူတူပဲ ဖတ်ပါမယ်။</li>
+      <li><b>အသံအပိုင်းခွဲချိန် အတိအကျ</b> — ဖိုင်ကြီးလို့ အသံကို အပိုင်းခွဲပြီး Gemini ကို နားထောင်ခိုင်းရင် AI ကို အပိုင်းအတွင်း အချိန် (0 ကနေ စတာ) ပဲ ပြန်ခိုင်းပြီး App က အပိုင်းစချိန်ကို အတိအကျ ပေါင်းပေးပါမယ် — AI ကိုယ်တိုင် ပေါင်းမှားလို့ အချိန် လွဲတာ မဖြစ်တော့ပါ။</li>
+      <li><b>ဖုံးလွှမ်းမှု စစ်ဆေးချက် + သတိပေးချက်</b> — Script ရလာရင်ရော Render မလုပ်ခင်မှာပါ Scene တွေက မူရင်းကို ဘယ်လောက် ဖုံးလွှမ်းလဲ (%)၊ ထပ်နေတဲ့ Scene ဘယ်နှစ်ခု၊ ကျော်သွားတဲ့ အပိုင်း ဘယ်လောက် ရှိလဲ စစ်ပါမယ်။ အချိန်တွေ အများကြီး ထပ်/မှားနေရင် စာအရှည် အချိုးအတိုင်း <b>အစဉ်လိုက် အလိုအလျောက် ပြန်စီ</b>ပေးပြီး မူရင်း တစ်ဝက်ကျော် ကျော်သွားနေရင် Render ကို တစ်ခါ ရပ်ပြီး သတိပေးပါမယ် (ဆက်ထုတ်ချင်ရင် Render ခလုတ် ထပ်နှိပ်ပါ)။ Render အစီအစဉ်မှာလည်း ဖုံးလွှမ်းမှု % ကို ပြထားပါမယ်။</li>
+      <li><b>တိတ်ဆိတ်ချိန် လျှော့ + အသံညှိ</b> — TTS အသံတိုင်းရဲ့ ရှေ့/နောက် တိတ်ဆိတ်ချိန်ကို တိုင်းပြီး ဖြတ်ထုတ်ပါမယ်၊ Scene ကြား ကွာဟချိန်က <b>0.25 စက္ကန့်</b> ပဲ ရှိပါမယ်။ "အသံအတိုးအကျယ် ညှိမယ်" ဖွင့်ထားရင် Scene တိုင်းရဲ့ အသံကို တစ်ပြေးညီ အကျယ်ဖြစ်အောင် ညှိပြီး Compressor နဲ့ မကွဲအောင် ထိန်းပါမယ်။ Render Log မှာ ဖြတ်ထုတ်လိုက်တဲ့ တိတ်ဆိတ်ချိန် စုစုပေါင်းကို ပြပေးပါမယ်။ <b>အသံတွေ ပြန်ထုတ်စရာ မလိုပါ။</b></li>
+      <li><b>လက်မှတ်တစ်ခုတည်း အမြဲသုံး</b> — APK က လက်မှတ်တစ်ခုတည်း အမြဲသုံးလို့ ဒီ Update ကို v1.9.0 ပေါ် တန်းတင်လို့ရပြီး အဟောင်းကို ဖျက်စရာ မလိုပါ၊ သိမ်းထားတာတွေ (Key၊ ဆက်တင်) ဆက်ရှိနေပါမယ်။ Render ချောမွေ့မှု (v1.9.0)၊ အသံ-ရုပ် ဟန်ချက် (v1.8.0)၊ Edge TTS၊ အသံတစ်မျိုးတည်း၊ Blur Mask နဲ့ စာတန်းထိုး နေရာရွှေ့တာ အရင်အတိုင်းပဲ ဖြစ်ပါတယ်။</li>
+    </ul>
     <h3 style="margin:22px 0 8px">v1.9.0 — ဘာတွေ ပြောင်းသွားလဲ</h3>
     <ul class="changelog">
       <li><b>Render ချောမွေ့မှု (v1.9.0)</b> — (၁) Render မစခင် AudioContext Resume ကို စောင့်ပြီး Frame အချိန်ကို အသံနာရီ တစ်လုံးတည်း (Output Timestamp + Latency) နဲ့ တွက်ပါတယ်၊ Wall Clock နဲ့ နှစ်လုံး မချိန်တော့ပါ။ (၂) Scene မပြောင်းခင် နောက် Ping-Pong ရုပ်ကို 0.25 စက္ကန့် ကြိုဖွင့်ထားပြီး Seek ကြာချိန်အစစ်ကို တိုင်းပြီး Lead ကို ညှိလို့ ပြောင်းချိန် ရုပ်ရပ်တာ လျော့ပါတယ်။ (၃) Wake Lock နဲ့ မျက်နှာပြင် မအိပ်အောင် ကြိုးစားပြီး App နောက်ကွယ်ရောက်ရင် Timer နဲ့ ဆက်ဆွဲကာ ပြန်လာရင် အလိုအလျောက် ပြန်ညှိပြီး နောက်ကွယ်ကြာချိန်ကို ပြပါတယ်။ (၄) Frame လွတ်/ပုံဆွဲကြာချိန် များရင် Render တုန်းမှာပဲ FPS 30 → 24 → 20 အလိုအလျောက် ချပြီး Blur Refresh၊ Bitrate နဲ့ Preview အရွယ်ကို လျှော့ပါတယ်။ (၅) စစ်ဆေးချက်မှာ Freeze ကြာချိန်၊ ပုံထပ် Frame %၊ ပုံဆွဲကြာချိန် ပျမ်းမျှ/အများဆုံး၊ နောက်ဆုံး FPS နဲ့ Seek Lead ကို အမှန်ပြပါတယ်။ (၆) မူရင်းအသံ တိုးတိုး (Duck) / ပုံမှန် (Keep) ထားရင်လည်း Ping-Pong သုံးနိုင်ပြီး မရရင် Log မှာ သတိပေးပါမယ်။ Loop Scene မှာ Slow Zoom ကို ဆက်တိုက် ရွေ့ထားလို့ Loop အကူးမှာ ခုန်မသွားပါ။ <b>အသံတွေ ပြန်ထုတ်စရာ မလိုပါ။</b></li>
@@ -1013,7 +1022,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:26px 10px 0
     <div class="btnrow"><button class="btn primary" type="button" data-goto="p-upload">ကားတင်ရန် ပြန်သွားမယ်</button></div>
   </section>
 
-  <footer>ရွှေမြန်မာ Recap Studio v1.9.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
+  <footer>ရွှေမြန်မာ Recap Studio v1.10.0 — ကိုယ်ပိုင် (သို့) ခွင့်ပြုချက်ရှိတဲ့ ရုပ်သံအတွက်သာ သုံးပါ။<br>
   ဗီဒီယိုနဲ့ Key တွေကို Server ဆီ မပို့ပါ — AI သုံးရင် Frame ပုံ / ဗီဒီယိုအသေး / အသံအပိုင်းတွေကို သင်ရွေးတဲ့ AI ကုမ္ပဏီဆီ၊ Edge TTS သုံးရင် အသံထုတ်မယ့် စာသားကိုပဲ Microsoft ဆီ တိုက်ရိုက်ပို့ပါတယ်။</footer>
 </div>
 
@@ -1115,7 +1124,7 @@ function gotoPanel(id){
   });
   var nameEl=$("#stepName"),countEl=$("#stepCount");
   if(nameEl)nameEl.textContent=STEP_NAMES[id]||"";
-  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.9.0";
+  if(countEl)countEl.textContent=idx>=0?(STEP_NUMS[idx]+" / ၅"):"v1.10.0";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$("#tabs button").forEach(function(b){b.addEventListener("click",function(){gotoPanel(b.dataset.panel)})});
@@ -1872,7 +1881,200 @@ function mkScene(start,end,text,emotion){
     thumb:null,audioUrl:null,audioBuf:null,audioDur:0,audioProvider:"",audioTransport:"",status:""};
 }
 function sceneEstDur(sc){return Math.max(2.5,(sc.text||"").length/CPS)}
-function sceneDur(sc){return sc.audioDur>0?sc.audioDur+0.25:sceneEstDur(sc)+0.25}
+/* ================= timestamps + coverage (v1.10.0) =================
+   Root cause of "the first seconds loop for minutes": the AI sometimes
+   returns start as a STRING like "1:23"; +("1:23") is NaN, so every such
+   scene silently became start=0 and the render replayed the opening.
+   parseTimestamp accepts 83, "83", "83.5", "1:23", "00:01:23.500"
+   (Burmese digits too) and returns null for anything unreadable, so bad
+   times are detected and repaired instead of collapsing to 0. */
+/* TS-HELPERS-START */
+function parseTimestamp(v){
+  if(v===null||v===undefined||v==="")return null;
+  if(typeof v==="number")return isFinite(v)&&v>=0?v:null;
+  var s=String(v).trim()
+    .replace(/[\u1040-\u1049]/g,function(d){return String(d.charCodeAt(0)-0x1040)});
+  var m=/(\d+):(\d{1,2}):(\d{1,2})(?:[.,](\d{1,3}))?/.exec(s)||
+        /(\d+):(\d{1,2})(?:[.,](\d{1,3}))?/.exec(s);
+  if(m){
+    var frac=m[m.length-1]?parseFloat("0."+m[m.length-1]):0;
+    if(m.length===5)return (+m[1])*3600+(+m[2])*60+(+m[3])+frac;
+    return (+m[1])*60+(+m[2])+frac;
+  }
+  m=/^(\d+(?:[.,]\d+)?)\s*(?:s|sec|secs|second|seconds)?$/i.exec(s);
+  if(m)return parseFloat(m[1].replace(",","."));
+  return null;
+}
+function segTimeRaw(s,key){
+  if(!s)return undefined;
+  if(key==="start"){
+    if(s.start!==undefined)return s.start;
+    if(s.startTime!==undefined)return s.startTime;
+    if(s.timestamp!==undefined)return s.timestamp;
+    if(s.time!==undefined)return s.time;
+    if(s.sourceStart!==undefined)return s.sourceStart;
+    return undefined;
+  }
+  if(s.end!==undefined)return s.end;
+  if(s.endTime!==undefined)return s.endTime;
+  if(s.sourceEnd!==undefined)return s.sourceEnd;
+  return undefined;
+}
+/* How much of the source the scenes actually show. The shown span of a
+   scene is capped at narration*1.5 (the render trim), so a scene whose
+   end is "the next scene" far away does not fake coverage of the gap. */
+function coverageReport(scenes,duration){
+  var dur=+duration||0,n=scenes.length;
+  var invalid=0,nonIncreasing=0,prevStart=null,intervals=[],starts=[];
+  scenes.forEach(function(sc){
+    var st=parseTimestamp(sc.start),en=parseTimestamp(sc.end);
+    if(st===null||(dur>0&&st>=dur)){invalid++;return}
+    if(prevStart!==null&&st<=prevStart+0.01)nonIncreasing++;
+    prevStart=st;starts.push(st);
+    var shown=Math.max(0.5,(sc.audioDur>0?sc.audioDur:sceneEstDur(sc))*1.5);
+    var span=en!==null&&en>st?Math.min(en-st,shown):shown;
+    intervals.push([st,Math.min(dur>0?dur:st+span,st+span)]);
+  });
+  intervals.sort(function(a,b){return a[0]-b[0]});
+  var covered=0,sumLen=0,gaps=[],curS=null,curE=null;
+  intervals.forEach(function(iv){
+    sumLen+=iv[1]-iv[0];
+    if(curS===null){curS=iv[0];curE=iv[1];return}
+    if(iv[0]<=curE){if(iv[1]>curE)curE=iv[1]}
+    else{gaps.push([curE,iv[0]]);covered+=curE-curS;curS=iv[0];curE=iv[1]}
+  });
+  if(curS!==null)covered+=curE-curS;
+  var sortedStarts=starts.slice().sort(function(a,b){return a-b});
+  var repeated=0;
+  for(var i=1;i<sortedStarts.length;i++)
+    if(sortedStarts[i]-sortedStarts[i-1]<2)repeated++;
+  var maxStart=sortedStarts.length?sortedStarts[sortedStarts.length-1]:0;
+  /* Coverage = how much of the source timeline the scenes reach across.
+     A recap legitimately shows only seconds from each part, so counting
+     shown seconds would always look tiny; instead each scene covers up
+     to the next scene, with any single jump capped so a huge skipped
+     stretch still counts as missing. Collapsed starts (all near 0)
+     cover almost nothing; well-spread starts cover almost everything. */
+  var gapCap=Math.max(30,dur*0.12),reach=0,biggestGap=0;
+  for(var gi=0;gi<sortedStarts.length;gi++){
+    var nxt=gi+1<sortedStarts.length?sortedStarts[gi+1]:null;
+    if(nxt!==null){
+      biggestGap=Math.max(biggestGap,nxt-sortedStarts[gi]);
+      reach+=Math.min(nxt-sortedStarts[gi],gapCap);
+    }else reach+=Math.min(gapCap,Math.max(5,(dur>0?dur:sortedStarts[gi]+10)-sortedStarts[gi]));
+  }
+  var tailGap=dur>0?Math.max(0,dur-maxStart):0;
+  var coveragePct=dur>0?Math.min(100,100*reach/dur):100;
+  var issues=[];
+  if(invalid)issues.push("အချိန် ဖတ်မရ/မူရင်းထက် ကျော်နေတဲ့ Scene "+invalid+" ခု");
+  if(repeated>=3)issues.push("စချိန် ထပ်နေတဲ့ Scene "+repeated+" ခု (အစပိုင်း ထပ်ပြနိုင်ပါတယ်)");
+  if(dur>30&&n>=4&&coveragePct<50)
+    issues.push("မူရင်းရဲ့ "+Math.round(coveragePct)+"% ပဲ ပါပြီး တစ်ဝက်ကျော် ကျော်သွားနေပါတယ်");
+  if(dur>30&&biggestGap>Math.max(60,dur*0.35))
+    issues.push("အလယ်မှာ "+fmt(biggestGap)+" ခန့် ကျော်သွားတဲ့ အပိုင်း ရှိပါတယ်");
+  if(dur>60&&n>=6&&maxStart<dur*0.5)
+    issues.push("နောက်ဆုံး Scene က မူရင်း "+fmt(maxStart)+" မှာပဲ ရှိလို့ နောက်တစ်ဝက် မပါပါ");
+  var warn=issues.length>0;
+  var needsRepair=dur>0&&n>=3&&(
+    invalid>=Math.max(2,n*0.3)||
+    repeated>=Math.max(3,n*0.4)||
+    nonIncreasing>=Math.max(3,n*0.5)||
+    (n>=6&&dur>60&&maxStart<dur*0.2)||
+    (coveragePct<25&&repeated>=Math.max(2,n*0.25)));
+  return{duration:dur,count:n,invalid:invalid,repeated:repeated,
+    nonIncreasing:nonIncreasing,coveredSec:covered,coveragePct:coveragePct,
+    repeatedSec:Math.max(0,sumLen-covered),biggestGap:biggestGap,
+    tailGap:tailGap,maxStart:maxStart,issues:issues,warn:warn,
+    needsRepair:needsRepair};
+}
+/* Spread scenes across the whole source in their existing order,
+   proportional to narration length, when their starts are unusable. */
+function resequenceScenes(scenes,duration,dialogue){
+  var dur=+duration||0;if(!dur||!scenes.length)return 0;
+  var weights=scenes.map(function(sc){
+    return Math.max(1,sc.audioDur>0?sc.audioDur:sceneEstDur(sc))});
+  var total=weights.reduce(function(a,w){return a+w},0),cum=0;
+  var starts=scenes.map(function(sc,i){
+    var st=dur*0.98*cum/total;cum+=weights[i];return Math.round(st*10)/10});
+  scenes.forEach(function(sc,i){
+    sc.start=starts[i];
+    var next=i+1<scenes.length?starts[i+1]:dur;
+    if(dialogue){
+      var span=Math.max(1,Math.min(sceneEstDur(sc),Math.max(1,next-sc.start)));
+      sc.end=Math.round(Math.min(dur,sc.start+span)*10)/10;
+    }else sc.end=Math.round(next*10)/10;
+    if(sc.end<=sc.start)sc.end=Math.round(Math.min(dur,sc.start+1)*10)/10;
+  });
+  return scenes.length;
+}
+/* Fill a few unreadable starts by position between valid neighbours. */
+function fillMissingStarts(scenes,duration){
+  var dur=+duration||0,n=scenes.length,fixed=0;
+  scenes.forEach(function(sc,i){
+    if(parseTimestamp(sc.start)!==null){sc.start=parseTimestamp(sc.start);return}
+    var prev=null,next=null;
+    for(var j=i-1;j>=0;j--){var pv=parseTimestamp(scenes[j].start);
+      if(pv!==null){prev=pv;break}}
+    for(var k=i+1;k<n;k++){var nv=parseTimestamp(scenes[k].start);
+      if(nv!==null){next=nv;break}}
+    if(prev!==null&&next!==null&&next>prev)sc.start=prev+(next-prev)/2;
+    else if(dur>0)sc.start=dur*(i+0.5)/n;
+    else sc.start=prev!==null?prev+5:i*5;
+    sc.start=Math.round(sc.start*10)/10;fixed++;
+  });
+  return fixed;
+}
+function validateAndRepairScenes(scenes,duration,dialogue){
+  var before=coverageReport(scenes,duration),repaired=0;
+  if(before.needsRepair)repaired=resequenceScenes(scenes,duration,dialogue);
+  else if(before.invalid)repaired=fillMissingStarts(scenes,duration);
+  var after=repaired?coverageReport(scenes,duration):before;
+  return{before:before,after:after,repaired:repaired};
+}
+/* ---- TTS silence trim + loudness (v1.10.0) ---- */
+var AUDIO_ANALYSIS=(typeof WeakMap!=="undefined")?new WeakMap():null;
+function analyzeAudioBuffer(buf){
+  if(!buf||!buf.duration)return null;
+  if(AUDIO_ANALYSIS&&AUDIO_ANALYSIS.has(buf))return AUDIO_ANALYSIS.get(buf);
+  var sr=buf.sampleRate,len=buf.length,step=Math.max(1,Math.floor(len/1500000));
+  var chans=[];for(var c=0;c<buf.numberOfChannels;c++)chans.push(buf.getChannelData(c));
+  var peak=0,sumSq=0,count=0;
+  for(var i=0;i<len;i+=step){
+    var v=0;for(var c2=0;c2<chans.length;c2++)v=Math.max(v,Math.abs(chans[c2][i]));
+    if(v>peak)peak=v;sumSq+=v*v;count++;
+  }
+  var rms=count?Math.sqrt(sumSq/count):0;
+  var thr=Math.max(0.008,peak*0.03),first=-1,last=-1;
+  for(var j=0;j<len;j+=step){
+    var v2=0;for(var c3=0;c3<chans.length;c3++)v2=Math.max(v2,Math.abs(chans[c3][j]));
+    if(v2>thr){if(first<0)first=j;last=j}
+  }
+  var trimStart=0,trimEnd=buf.duration;
+  if(first>=0&&last>first){
+    trimStart=Math.max(0,first/sr-0.03);
+    trimEnd=Math.min(buf.duration,last/sr+0.03);
+    if(trimEnd-trimStart<0.2){trimStart=0;trimEnd=buf.duration}
+  }
+  /* loudness: aim RMS ~ -16 dBFS, never push peak past 0.89 */
+  var gain=1;
+  if(rms>0.001&&peak>0.01){
+    gain=Math.min(0.16/rms,0.89/peak);
+    gain=Math.max(0.4,Math.min(3,gain));
+  }
+  var info={trimStart:trimStart,trimEnd:trimEnd,trimDur:trimEnd-trimStart,
+    silenceTrimmed:Math.max(0,buf.duration-(trimEnd-trimStart)),
+    peak:peak,rms:rms,gain:gain};
+  if(AUDIO_ANALYSIS)AUDIO_ANALYSIS.set(buf,info);
+  return info;
+}
+function sceneAudioInfo(sc){return sc&&sc.audioBuf?analyzeAudioBuffer(sc.audioBuf):null}
+/* TS-HELPERS-END */
+var SCENE_GAP_SEC=0.25;
+function sceneDur(sc){
+  var info=sceneAudioInfo(sc);
+  if(info)return info.trimDur+SCENE_GAP_SEC;
+  return sc.audioDur>0?sc.audioDur+SCENE_GAP_SEC:sceneEstDur(sc)+SCENE_GAP_SEC;
+}
 
 /* ================= analyze ================= */
 /* Resolves with the measured seek time in ms (or -1 on timeout/error)
@@ -2092,7 +2294,7 @@ function buildPrompt(){
     "- Write in natural SPOKEN Burmese (မြန်မာစကားပြော) a narrator would say aloud, not formal written Burmese. Avoid English words except unavoidable proper names. Burmese only.\n"+
     "- Target narration length: about "+target+" seconds, about "+Math.round(target*CPS)+" characters total at ~"+CPS+" chars/second. Aim for about "+segCount+" segments, each 5-9 seconds (about "+Math.round(7.5*CPS)+" characters).\n"+
     "- FIRST segment is a hook for the first 10 seconds, in the chosen style: gripping question/danger/secret without spoiling the ending. Then tell the story chronologically.\n"+
-    "- Every segment \"start\" MUST be an integer chosen from: "+JSON.stringify(starts)+"\n"+
+    "- Every segment \"start\" MUST be a NUMBER of seconds (e.g. 83, never a string like \"1:23\") chosen from: "+JSON.stringify(starts)+"\n"+
     "- Starts strictly increasing, spread across the whole film including near the end. Prefer high-energy shots: "+(top||"(none)")+"\n"+
     "- Describe only what is visible/heard around each start. Never invent dialogue, names, places or events not supported by frames/transcript.\n"+
     '- "emotion" one of: '+EMOTIONS.join(", ")+".\n"+
@@ -2167,25 +2369,29 @@ function applyScript(data,sourceLabel){
     });
   }
   var segs=(data.segments||data.scenes||[]).slice()
-    .map(function(s){return{start:Math.max(0,+s.start||0),
-      end:(s.end===undefined||s.end===null||s.end==="")?null:Math.max(0,+s.end||0),
+    .map(function(s){return{start:parseTimestamp(segTimeRaw(s,"start")),
+      end:parseTimestamp(segTimeRaw(s,"end")),
       text:String(s.text||s.narration||"").trim(),
       speaker:normalizeSpeakerName(s.speaker||s.character||s.name||""),
       originalText:String(s.originalText||s.original||"").trim(),
       voiceType:["male","female","child","unknown"].indexOf(s.voiceType)>=0?s.voiceType:"unknown",
       voicePreset:s.voicePreset||"",
       emotion:EMOTIONS.indexOf(s.emotion)>=0?s.emotion:"neutral"}})
-    .filter(function(s){return s.text})
-    .sort(function(a,b){return a.start-b.start});
+    .filter(function(s){return s.text});
   if(!segs.length)throw new Error("စာသားပါတဲ့ segment မရှိပါ");
+  /* v1.10.0: validate timestamps/coverage; repair unusable starts by
+     resequencing proportionally instead of looping the opening. */
+  var covFix=validateAndRepairScenes(segs,S.duration,dialogue);
+  segs.sort(function(a,b){return a.start-b.start});
   S.scenes=segs.map(function(s,i){
     var next=segs[i+1];
     var est=Math.max(2.5,s.text.length/CPS*1.15);
     var end;
-    if(s.end&&s.end>s.start)end=s.end;
+    if(s.end!==null&&s.end!==undefined&&s.end>s.start)end=s.end;
     else if(dialogue)end=Math.min(next?next.start:s.start+est,s.start+est);
     else end=next?next.start:Math.min(S.duration||s.start+est,s.start+est);
-    if(end<=s.start)end=s.start+est;
+    if(S.duration)end=Math.min(end,S.duration);
+    if(end<=s.start)end=Math.min(S.duration||s.start+est,s.start+est);
     var sc=mkScene(Math.round(s.start*10)/10,Math.round(end*10)/10,s.text,s.emotion);
     sc.speaker=s.speaker;sc.originalText=s.originalText;
     sc.voiceType=s.voiceType;sc.voicePreset=s.voicePreset;
@@ -2201,6 +2407,17 @@ function applyScript(data,sourceLabel){
   var tags=data.hashtags||data.tags||[];
   if(Array.isArray(tags)&&tags.length)$("#tagsInput").value=tags.join(" ");
   renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();markDone("p-script");
+  if(covFix.repaired)
+    logLine("#log-script","Scene အချိန်တွေ ထပ်/မှားနေလို့ ("+covFix.before.issues.join("၊ ")+
+      ") အစဉ်လိုက် အလိုအလျောက် ပြန်စီပေးထားပါတယ် — မူရင်း ဖုံးလွှမ်းမှု "+
+      Math.round(covFix.after.coveragePct)+"% ဖြစ်သွားပါပြီ။ Scene စချိန်တွေကို ပြန်စစ်ပါ။");
+  else if(covFix.after.warn)
+    logLine("#log-script","သတိ — Scene အချိန် စစ်ဆေးချက်: "+covFix.after.issues.join("၊ ")+
+      "။ မူရင်း ဖုံးလွှမ်းမှု "+Math.round(covFix.after.coveragePct)+
+      "% ပါ။ လိုရင် Scene စချိန်တွေကို ကိုယ်တိုင် ပြင်ပါ (သို့) Script ပြန်ဖန်တီးပါ။");
+  else if(S.duration)
+    logLine("#log-script","Scene အချိန် စစ်ဆေးချက် အောင်မြင်ပါတယ် — မူရင်း ဖုံးလွှမ်းမှု "+
+      Math.round(covFix.after.coveragePct)+"%။");
   logLine("#log-script",(sourceLabel||"Script")+" — Scene "+S.scenes.length+" ခု၊ ခန့်မှန်းကြာချိန် "+
     fmt(S.scenes.reduce(function(a,s){return a+sceneDur(s)},0))+
     (dialogue&&S.characters.length?" · ဇာတ်ကောင် "+S.characters.length+" ယောက် ("+
@@ -2355,13 +2572,7 @@ function setSubtitleSpeaker(on,save){
 setSubtitleSpeaker(false);
 
 /* ---------- transcript / SRT / VTT ---------- */
-function parseTimecode(tc){
-  var m=/(\d+):(\d{1,2}):(\d{1,2})[,.](\d{1,3})/.exec(tc)||
-        /(\d{1,2}):(\d{1,2})[,.](\d{1,3})/.exec(tc);
-  if(!m)return null;
-  if(m.length===5)return (+m[1])*3600+(+m[2])*60+(+m[3])+(+m[4])/1000;
-  return (+m[1])*60+(+m[2])+(+m[3])/1000;
-}
+function parseTimecode(tc){return parseTimestamp(tc)}
 function cleanCueText(text){
   return String(text||"").replace(/<[^>]+>/g," ").replace(/\{[^}]*\}/g," ")
     .replace(/\s+/g," ").trim();
@@ -2449,9 +2660,11 @@ function buildDialoguePrompt(opts){
   var src=transcriptSource();
   var chunkNote="";
   if(opts.chunkStart!==undefined){
-    chunkNote="You are hearing ONLY the audio chunk from "+opts.chunkStart+"s to "+opts.chunkEnd+
-      "s of the film. Report start/end as ABSOLUTE seconds from the start of the film "+
-      "(add "+opts.chunkStart+" to times inside this chunk).\n";
+    var chunkLen=Math.max(0,(+opts.chunkEnd||0)-(+opts.chunkStart||0));
+    chunkNote="You are hearing ONLY one audio chunk of the film, "+chunkLen.toFixed(1)+
+      " seconds long. Report start/end as RELATIVE seconds INSIDE this chunk only, "+
+      "from 0 to "+chunkLen.toFixed(1)+" (do NOT add any offset; the app adds the exact "+
+      "chunk offset itself).\n";
   }
   var sourceBlock="";
   if(src.cues.length){
@@ -2481,7 +2694,8 @@ function buildDialoguePrompt(opts){
     "- NEVER narrate or describe the scene. Forbidden in \"text\": တွေ့ရပါတယ်, မြင်တွေ့ရပါတယ်, မြင်ရပါတယ်, ဒီအခန်းမှာ, ဇာတ်လမ်းထဲမှာ, ပုံရိပ်ထဲမှာ, ကြည့်ရှုသူ, \"he/she said\", stage directions, and any sentence about what is happening on screen. If nobody speaks, there is no segment.\n"+
     "- Do NOT write a hook, intro, recap, summary or ending line. There is no target narration length: cover every intelligible speech turn in the provided source, in order.\n"+
     "- Do not put the speaker's name inside \"text\"; the name belongs only in \"speaker\".\n"+
-    "- \"start\" and \"end\" are the seconds when this line is spoken (decimals allowed), start < end, strictly increasing.\n"+
+    "- \"start\" and \"end\" are NUMBERS of seconds when this line is spoken (decimals allowed, e.g. 83.5 — never strings like \"1:23\"), start < end, strictly increasing."+
+    (opts.chunkStart!==undefined?" Times are relative to this chunk (0 = chunk start).":"")+"\n"+
     "- \"emotion\" one of: "+EMOTIONS.join(", ")+", matching how the line is delivered.\n"+
     "- \"voiceType\" is male, female, child or unknown, judged from the voice/transcript; use unknown when unsure.\n"+
     "- Avoid English words in \"text\" except unavoidable proper names. Burmese only in \"text\", \"title\" and \"description\".\n"+
@@ -2528,7 +2742,9 @@ function validateDialogueData(data){
     NARRATION_PHRASES.forEach(function(ph){
       if(text.toLowerCase().indexOf(ph)>=0&&narration.indexOf(ph)<0)narration.push(ph);
     });
-    if(!( +s.end> +s.start)&&s.end!==undefined&&s.end!==null&&s.end!=="")
+    var stv=parseTimestamp(segTimeRaw(s,"start")),env=parseTimestamp(segTimeRaw(s,"end"));
+    if(stv===null)issues.push("အပိုင်း "+(i+1)+" ရဲ့ စချိန် ဖတ်မရပါ");
+    else if(env!==null&&!(env>stv))
       issues.push("အပိုင်း "+(i+1)+" ရဲ့ ဆုံးချိန်က စချိန်ထက် မကြီးပါ");
   });
   if(noSpeaker)issues.push("ပြောသူနာမည် (speaker) မပါတဲ့ အပိုင်း "+noSpeaker+" ခု ရှိပါတယ်");
@@ -2591,7 +2807,7 @@ async function extractAudioChunks(signal){
   for(var start=0;start<dur;start+=DIALOGUE_CHUNK_SEC){
     var end=Math.min(dur,start+DIALOGUE_CHUNK_SEC);
     var slice=mono.subarray(Math.floor(start*rate),Math.floor(end*rate));
-    chunks.push({start:Math.round(start),end:Math.round(end),
+    chunks.push({start:Math.round(start*1000)/1000,end:Math.round(end*1000)/1000,
       b64:samplesToWavBase64(slice,rate)});
     if(signal&&signal.aborted)throw cancelledError();
   }
@@ -2616,8 +2832,20 @@ function mergeDialogueChunks(parts){
       }
     });
     (data.segments||[]).forEach(function(s){
-      var start=+s.start||0,end=+s.end||0;
-      if(offset>0&&start<offset-5){start+=offset;if(end>0)end+=offset}
+      var start=parseTimestamp(segTimeRaw(s,"start")),end=parseTimestamp(segTimeRaw(s,"end"));
+      if(start===null)start=0;
+      /* v1.10.0: model reports RELATIVE chunk times; add the exact
+         offset here. If it reported absolute times anyway (inside
+         [offset, offset+chunkLen]), keep them as they are. */
+      var chunkLen=part.chunkEnd!==undefined?Math.max(0,part.chunkEnd-offset):0;
+      var looksAbsolute=offset>0&&start>=offset-0.5&&
+        (chunkLen===0||start<=offset+chunkLen+2);
+      if(offset>0&&!looksAbsolute){start+=offset;if(end!==null)end+=offset}
+      if(chunkLen>0){
+        start=Math.max(offset,Math.min(offset+chunkLen,start));
+        if(end!==null)end=Math.max(start,Math.min(offset+chunkLen,end));
+      }
+      if(end===null)end=0;
       merged.segments.push({speaker:s.speaker||s.character||s.name||"",
         start:start,end:end,originalText:s.originalText||s.original||"",
         text:s.text||"",emotion:s.emotion||"neutral",voiceType:s.voiceType||"unknown"});
@@ -2731,7 +2959,8 @@ async function geminiDialogue(signal){
       {inline_data:{mime_type:"audio/wav",data:chunks[i].b64}},
       {text:buildDialoguePrompt({chunkStart:chunks[i].start,chunkEnd:chunks[i].end})}
     ],signal,"Gemini Dialogue");
-    parts2.push({offset:chunks[i].start,data:parseScriptReply(reply,true)});
+    parts2.push({offset:chunks[i].start,chunkEnd:chunks[i].end,
+      data:parseScriptReply(reply,true)});
     logLine("#log-script","အသံအပိုင်း "+(i+1)+" ပြီးပါပြီ — စကားပြော "+(parts2[i].data.segments||[]).length+" ကြောင်း ရပါတယ်။");
   }
   var merged=mergeDialogueChunks(parts2);
@@ -3944,12 +4173,16 @@ async function ttsScene(sc,opts){
     var r=await synthesizeTTS(sc.text,signal,"#log-voice",
       {presetId:vp.id,emotion:sc.emotion,provider:provider,explicit:!!opts.explicit});
     if(sc.audioUrl)URL.revokeObjectURL(sc.audioUrl);
-    sc.audioBuf=r.buffer;sc.audioDur=r.duration;sc.audioUrl=URL.createObjectURL(r.blob);
+    sc.audioBuf=r.buffer;sc.audioUrl=URL.createObjectURL(r.blob);
+    var ainfo=sceneAudioInfo(sc);
+    sc.audioDur=ainfo?ainfo.trimDur:r.duration;
     sc.audioProvider=r.provider||provider;
     sc.audioTransport=r.transport||"";
-    sc.status="ပြီးပါပြီ · "+providerLabel(sc.audioProvider)+" ("+r.duration.toFixed(1)+"s)";
+    sc.status="ပြီးပါပြီ · "+providerLabel(sc.audioProvider)+" ("+sc.audioDur.toFixed(1)+"s)";
     logLine("#log-voice",label+" အသံ ရပါပြီ — "+providerLabel(sc.audioProvider)+
-      " · "+r.duration.toFixed(2)+" စက္ကန့်။");
+      " · "+sc.audioDur.toFixed(2)+" စက္ကန့်"+
+      (ainfo&&ainfo.silenceTrimmed>0.3
+        ?" (တိတ်ဆိတ်ချိန် "+ainfo.silenceTrimmed.toFixed(2)+" စက္ကန့် ဖြတ်ထုတ်ထားပါတယ်)":"")+"။");
     renderScenes();renderVoiceScenes();updateRenderPlan();
     return{ok:true,provider:sc.audioProvider};
   }catch(e){
@@ -4141,9 +4374,12 @@ function updateRenderPlan(){
   var total=S.scenes.reduce(function(a,s){return a+sceneDur(s)},0);
   var withAudio=S.scenes.filter(function(s){return s.audioDur>0}).length;
   var size=ratioSize();
+  var cov=S.scenes.length&&S.duration&&!S.sample?coverageReport(S.scenes,S.duration):null;
   $("#renderPlan").innerHTML=S.scenes.length?
     "အစီအစဉ် — Scene <b>"+S.scenes.length+"</b> ခု · စုစုပေါင်း <b>"+fmt(total)+"</b> · အသံပါတာ <b>"+withAudio+"/"+S.scenes.length+
-    "</b> · "+$("#ratio").value+" ("+size.w+"×"+size.h+") · "+($("#fps").value||30)+" FPS · Render ကြာချိန် ≈ <b>"+fmt(total)+"</b> (Real-time)":
+    "</b> · "+$("#ratio").value+" ("+size.w+"×"+size.h+") · "+($("#fps").value||30)+" FPS · Render ကြာချိန် ≈ <b>"+fmt(total)+"</b> (Real-time)"+
+    (cov?" · မူရင်း ဖုံးလွှမ်းမှု <b>"+Math.round(cov.coveragePct)+"%</b>"+
+      (cov.warn?" · <b>သတိ:</b> "+esc(cov.issues.join("၊ ")):""):""):
     "Scene မရှိသေးပါ — အဆင့် ၃ မှာ Script အရင် လုပ်ပါ။";
   var wrap=$("#partPickWrap"),pick=$("#partPick");
   if(parts.length>1){
@@ -4459,6 +4695,33 @@ async function renderVideo(){
     showNote("အသံမရသေးတဲ့ Scene "+missing.length+" ခု ရှိပြီး 'ရပ်မယ်' ရွေးထားလို့ Render မလုပ်ပါ။ အဆင့် ၄ မှာ အသံ ပြန်ထုတ်ပါ (သို့) Fallback ပြောင်းပါ။");
     gotoPanel("p-voice");return;
   }
+  /* v1.10.0 pre-render coverage check: repair unusable starts, warn
+     (once, then a second tap proceeds) if much of the source is
+     skipped or repeated — instead of wasting a full render. */
+  var covReport=null;
+  if(!S.sample&&S.duration){
+    var covFix=validateAndRepairScenes(S.scenes,S.duration,isDialogueMode());
+    if(covFix.repaired){
+      renderScenes();renderVoiceScenes();updateRenderPlan();
+      logLine("#log-render","Scene အချိန်တွေ ထပ်/မှားနေလို့ အစဉ်လိုက် အလိုအလျောက် ပြန်စီပေးထားပါတယ် — "+
+        "မူရင်း ဖုံးလွှမ်းမှု "+Math.round(covFix.after.coveragePct)+"% ဖြစ်သွားပါပြီ။");
+    }
+    covReport=covFix.after;
+    if(covReport.warn){
+      var covKey=S.scenes.map(function(x){return x.start}).join(",")+"|"+covReport.issues.join(";");
+      if(S._covWarnKey!==covKey){
+        S._covWarnKey=covKey;
+        logLine("#log-render","သတိ — Render မလုပ်ခင် စစ်ဆေးချက်: "+covReport.issues.join("၊ ")+
+          "။ မူရင်း ဖုံးလွှမ်းမှု "+Math.round(covReport.coveragePct)+
+          "% ပဲ ရှိပါတယ်။ ဒီအတိုင်း ဆက်ထုတ်ချင်ရင် Render ခလုတ် ထပ်နှိပ်ပါ၊ "+
+          "မဟုတ်ရင် အဆင့် ၃ မှာ Scene စချိန်တွေ ပြင်ပါ (သို့) Script ပြန်ဖန်တီးပါ။");
+        showNote("သတိ — "+covReport.issues.join("၊ ")+"။ ဆက်ထုတ်ချင်ရင် Render ထပ်နှိပ်ပါ။");
+        return;
+      }
+      logLine("#log-render","သတိပေးချက်ကို သိပြီး ဆက်ထုတ်ပါမယ် — မူရင်း ဖုံးလွှမ်းမှု "+
+        Math.round(covReport.coveragePct)+"%။");
+    }else S._covWarnKey="";
+  }
   if(typeof MediaRecorder==="undefined"||!HTMLCanvasElement.prototype.captureStream){
     showNote("ဒီ Browser က ဗီဒီယို Render ထုတ်တာ မပံ့ပိုးပါ။ Chrome (Android/ကွန်ပျူတာ) မှာ စမ်းကြည့်ပါ။");return;
   }
@@ -4483,7 +4746,11 @@ async function renderVideo(){
     origMode:$("#origAudio").value
   };
   if(fallback==="original"&&missing.length&&settings.origMode==="mute")settings.origMode="keep";
+  var silenceTrimmed=0;
+  scenes.forEach(function(sc){var inf=sceneAudioInfo(sc);
+    if(inf)silenceTrimmed+=inf.silenceTrimmed});
   var R={timings:timings,total:total,scenes:scenes,parts:parts,partIdx:partIdx,
+    coveragePct:covReport?covReport.coveragePct:null,silenceTrimmed:silenceTrimmed,
     missing:missing,fallback:fallback,mime:pickMime(),settings:settings};
   var fps=clamp(+$("#fps").value||30,12,30),quality=+$("#quality").value||720;
 
@@ -4492,6 +4759,10 @@ async function renderVideo(){
   logLine("#log-render","Render စပါပြီ — "+$("#ratio").value+" · "+scenes.length+" Scene · "+
     fmt(total)+" · ဖိုင် "+R.mime.label+
     (missing.length?" · အသံမပါ Scene "+missing.length+" ခုကို "+(fallback==="original"?"မူရင်းအသံနဲ့":"စာတန်းထိုးသက်သက်နဲ့")+" ထုတ်ပါမယ်":" · အသံအပြည့်ပါပါတယ်"));
+  if(covReport)logLine("#log-render","မူရင်း ဖုံးလွှမ်းမှု "+Math.round(covReport.coveragePct)+
+    "% · Scene ကြား ကွာဟချိန် 0.25 စက္ကန့်"+
+    (silenceTrimmed>0.5?" · TTS တိတ်ဆိတ်ချိန် "+silenceTrimmed.toFixed(1)+" စက္ကန့် ဖြတ်ထုတ်ထားပါတယ်":"")+
+    (settings.normalize?" · Scene တိုင်း အသံအတိုးအကျယ် ညှိထားပါတယ်":"")+"။");
   logLine("#log-render","ဒီ App ကို ရှေ့မှာပဲ ဖွင့်ထားပါ၊ တခြား App တွေ ပိတ်ထားပါ — နောက်ကွယ်ရောက်ရင် ပုံရိပ် ထစ်သွားနိုင်ပါတယ်။");
 
   var result=null;
@@ -4590,7 +4861,11 @@ function showDiag(d,diff){
       "<div><b>"+d.fps+(d.finalFps!==d.fps?" → "+d.finalFps:"")+" FPS</b><span>"+
       (d.finalFps!==d.fps?"အလိုအလျောက် ချထားပါတယ်":"FPS မချရပါ")+
       " · Seek Lead "+Math.round((d.seekLeadSec||0)*1000)+" ms</span></div>"+
-      (d.hiddenMs?"<div><b>"+(d.hiddenMs/1000).toFixed(1)+"s</b><span>App နောက်ကွယ်ရောက်ချိန်</span></div>":""):"");
+      (d.hiddenMs?"<div><b>"+(d.hiddenMs/1000).toFixed(1)+"s</b><span>App နောက်ကွယ်ရောက်ချိန်</span></div>":""):"")+
+    (d.coveragePct!==null&&d.coveragePct!==undefined?
+      "<div><b>"+Math.round(d.coveragePct)+"%</b><span>မူရင်း ဖုံးလွှမ်းမှု"+
+      (d.silenceTrimmed>0.5?" · တိတ်ဆိတ်ချိန် "+d.silenceTrimmed.toFixed(1)+"s ဖြတ်ထုတ်ထား":"")+
+      "</span></div>":"");
 }
 
 /* One render pass. Frames are emitted on exact fixed slots (captureStream(0)
@@ -4929,8 +5204,21 @@ async function renderOnce(R,opt){
   timings.forEach(function(tm){
     if(tm.sc.audioBuf){
       var src=actx.createBufferSource();src.buffer=tm.sc.audioBuf;
-      var g=actx.createGain();g.gain.value=1;
-      src.connect(g);g.connect(master);src.start(t0+tm.offset);sources.push(src);
+      var info=sceneAudioInfo(tm.sc);
+      var g=actx.createGain();
+      var gv=settings.normalize&&info?info.gain:1;
+      var at=t0+tm.offset;
+      /* 5ms fades so trimmed edges never click */
+      g.gain.setValueAtTime(0.0001,at);
+      g.gain.linearRampToValueAtTime(gv,at+0.005);
+      if(info&&info.trimDur>0.05){
+        g.gain.setValueAtTime(gv,Math.max(at+0.005,at+info.trimDur-0.005));
+        g.gain.linearRampToValueAtTime(0.0001,at+info.trimDur);
+      }
+      src.connect(g);g.connect(master);
+      if(info)src.start(at,info.trimStart,info.trimDur);
+      else src.start(at);
+      sources.push(src);
     }
   });
   var musicGain=null;
@@ -5119,6 +5407,7 @@ async function renderOnce(R,opt){
     maxFreezeMs:Math.round(maxFreezeMs),
     drawAvgMs:drawN?drawTotalMs/drawN:0,drawMaxMs:drawMaxMs,
     seekLeadSec:seekLeadSec,audioLatencyMs:audioLatencyMs(actx),
+    coveragePct:R.coveragePct,silenceTrimmed:R.silenceTrimmed||0,
     hiddenMs:Math.round(hiddenMs+(hiddenAt?performance.now()-hiddenAt:0)),
     videoBitrate:vbps};
   return{blob:blob,url:url,measured:measured,
@@ -5235,7 +5524,7 @@ $("#exportScript").addEventListener("click",function(){
 function timelineData(){
   var cursor=0;
   return{
-    app:"Shwe Myanmar Recap Studio",version:2,appVersion:"1.9.0",exportedAt:new Date().toISOString(),
+    app:"Shwe Myanmar Recap Studio",version:2,appVersion:"1.10.0",exportedAt:new Date().toISOString(),
     title:$("#titleInput").value,description:$("#descInput").value,hashtags:$("#tagsInput").value,
     source:S.sample?{sample:true}:{name:S.file?S.file.name:"",duration:S.duration,width:S.width,height:S.height},
     rights:{owner:$("#rightsOwner").value,license:$("#rightsLicense").value,notes:$("#rightsNotes").value,
@@ -5334,8 +5623,8 @@ $("#importProjectInput").addEventListener("change",async function(){
       if(made&&c.id)made.id=c.id;
     });
     S.scenes=(data.scenes||[]).map(function(s){
-      var sc=mkScene(s.sourceStart!==undefined?s.sourceStart:(s.start||0),
-        s.sourceEnd!==undefined?s.sourceEnd:(s.end||0),s.text||"",s.emotion||"neutral");
+      var sc=mkScene(parseTimestamp(segTimeRaw(s,"start")),
+        parseTimestamp(segTimeRaw(s,"end")),s.text||"",s.emotion||"neutral");
       sc.speaker=normalizeSpeakerName(s.speaker||s.character||"");
       sc.originalText=s.originalText||s.original||"";
       sc.voiceType=s.voiceType||"unknown";
@@ -5350,6 +5639,22 @@ $("#importProjectInput").addEventListener("change",async function(){
     });
     ensureCharactersFromScenes();
     saveCharacterVoices();
+    var impDur=S.duration||(data.source&&+data.source.duration)||0;
+    var impFix=validateAndRepairScenes(S.scenes,impDur,
+      S.scenes.some(function(x){return x.speaker||x.originalText}));
+    S.scenes.sort(function(a,b){return a.start-b.start});
+    S.scenes.forEach(function(sc,i){
+      if(!(sc.end>sc.start)){
+        var nx=S.scenes[i+1];
+        sc.end=nx?nx.start:Math.min(impDur||sc.start+10,sc.start+10);
+      }
+      sc.thumb=nearestThumb(sc.start);
+    });
+    if(impFix.repaired)
+      logLine("#log-render","Project ထဲက Scene အချိန်တွေ ထပ်/မှားနေလို့ အစဉ်လိုက် အလိုအလျောက် ပြန်စီပေးထားပါတယ် — "+
+        "မူရင်း ဖုံးလွှမ်းမှု "+Math.round(impFix.after.coveragePct)+"%။");
+    else if(impFix.after.warn)
+      logLine("#log-render","သတိ — Project Scene အချိန် စစ်ဆေးချက်: "+impFix.after.issues.join("၊ ")+"။");
     renderCharacters();renderScenes();renderVoiceScenes();updateRenderPlan();
     logLine("#log-render","Project ပြန်တင်ပြီးပါပြီ — Scene "+S.scenes.length+" ခု"+
       (S.characters.length?" · ဇာတ်ကောင် "+S.characters.length+" ယောက် ("+
